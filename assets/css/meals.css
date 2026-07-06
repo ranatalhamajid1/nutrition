@@ -1,0 +1,712 @@
+/* ============================================
+   NutriVerse — Meals & Recipes Page
+   ============================================ */
+
+/* ── Page Hero / Intro ── */
+.meals-hero {
+  background: var(--primary-gradient);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl) var(--space-xl);
+  margin-bottom: var(--space-xl);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.5s ease;
+}
+.meals-hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 400px;
+  height: 400px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 50%;
+}
+.meals-hero::after {
+  content: '';
+  position: absolute;
+  bottom: -60%;
+  left: -10%;
+  width: 300px;
+  height: 300px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+}
+.meals-hero h2 {
+  font-size: var(--font-2xl);
+  font-weight: var(--fw-bold);
+  color: white;
+  margin-bottom: var(--space-sm);
+  position: relative;
+  z-index: 1;
+}
+.meals-hero p {
+  font-size: var(--font-sm);
+  color: rgba(255,255,255,0.85);
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+.meals-hero-stats {
+  display: flex;
+  gap: var(--space-xl);
+  margin-top: var(--space-lg);
+  position: relative;
+  z-index: 1;
+}
+.meals-hero-stat {
+  text-align: center;
+}
+.meals-hero-stat .stat-num {
+  font-size: var(--font-2xl);
+  font-weight: var(--fw-bold);
+  display: block;
+}
+.meals-hero-stat .stat-lbl {
+  font-size: var(--font-xs);
+  opacity: 0.8;
+}
+
+/* ── Search Bar ── */
+.meals-search-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+  animation: fadeInUp 0.5s ease 0.1s both;
+}
+.meals-search-bar .search-wrapper {
+  flex: 1;
+  position: relative;
+}
+.meals-search-bar .search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 18px;
+  pointer-events: none;
+}
+.meals-search-bar input {
+  width: 100%;
+  padding: 12px 16px 12px 44px;
+  font-size: var(--font-sm);
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.meals-search-bar input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+}
+.meals-search-bar input::placeholder {
+  color: var(--text-muted);
+}
+.meals-search-bar .results-count {
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ── Filter Tabs ── */
+.filter-tabs {
+  display: flex;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-xl);
+  overflow-x: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  animation: fadeInUp 0.5s ease 0.15s both;
+}
+.filter-tabs::-webkit-scrollbar { display: none; }
+
+.filter-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  font-size: var(--font-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.filter-tab:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-lighter);
+}
+.filter-tab.active {
+  background: var(--primary-gradient);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.3);
+}
+.filter-tab .tab-emoji {
+  font-size: 16px;
+}
+.filter-tab .tab-count {
+  background: rgba(255,255,255,0.25);
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-xs);
+  font-weight: var(--fw-bold);
+}
+.filter-tab:not(.active) .tab-count {
+  background: var(--border-light);
+  color: var(--text-muted);
+}
+
+/* ── Section Titles ── */
+.section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+}
+.section-title-row h3 {
+  font-size: var(--font-xl);
+  font-weight: var(--fw-bold);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.section-title-row .section-count {
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+  font-weight: var(--fw-regular);
+}
+
+/* ── Meal Plan Cards ── */
+.meal-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+}
+
+.meal-plan-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  animation: fadeInUp 0.5s ease both;
+  position: relative;
+}
+.meal-plan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+.meal-plan-card .card-accent {
+  height: 5px;
+  background: var(--primary-gradient);
+}
+.meal-plan-card[data-category="pakistani"] .card-accent { background: linear-gradient(135deg, #16a34a, #059669); }
+.meal-plan-card[data-category="indian"] .card-accent { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.meal-plan-card[data-category="mediterranean"] .card-accent { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+.meal-plan-card[data-category="keto"] .card-accent { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+.meal-plan-card[data-category="diabetic"] .card-accent { background: linear-gradient(135deg, #ef4444, #dc2626); }
+.meal-plan-card[data-category="weight-loss"] .card-accent { background: linear-gradient(135deg, #14b8a6, #0d9488); }
+.meal-plan-card[data-category="muscle-gain"] .card-accent { background: linear-gradient(135deg, #f97316, #ea580c); }
+
+.meal-plan-header {
+  padding: var(--space-lg);
+  cursor: pointer;
+  position: relative;
+}
+.meal-plan-header:hover {
+  background: var(--surface-hover);
+}
+.meal-plan-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.meal-plan-emoji {
+  font-size: 36px;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-lighter);
+  border-radius: var(--radius-lg);
+  flex-shrink: 0;
+}
+.meal-plan-card[data-category="indian"] .meal-plan-emoji { background: var(--warning-bg); }
+.meal-plan-card[data-category="mediterranean"] .meal-plan-emoji { background: var(--info-bg); }
+.meal-plan-card[data-category="keto"] .meal-plan-emoji { background: #f3e8ff; }
+.meal-plan-card[data-category="diabetic"] .meal-plan-emoji { background: var(--danger-bg); }
+.meal-plan-card[data-category="weight-loss"] .meal-plan-emoji { background: #f0fdfa; }
+.meal-plan-card[data-category="muscle-gain"] .meal-plan-emoji { background: #fff7ed; }
+[data-theme="dark"] .meal-plan-card[data-category="keto"] .meal-plan-emoji { background: #2e1065; }
+[data-theme="dark"] .meal-plan-card[data-category="weight-loss"] .meal-plan-emoji { background: #042f2e; }
+[data-theme="dark"] .meal-plan-card[data-category="muscle-gain"] .meal-plan-emoji { background: #431407; }
+
+.meal-plan-info {
+  flex: 1;
+  min-width: 0;
+}
+.meal-plan-name {
+  font-size: var(--font-lg);
+  font-weight: var(--fw-bold);
+  color: var(--text);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+.meal-plan-desc {
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+.meal-plan-expand-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-base), background var(--transition-fast);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.meal-plan-card.expanded .meal-plan-expand-icon {
+  transform: rotate(180deg);
+  background: var(--primary-lighter);
+  color: var(--primary);
+}
+.meal-plan-expand-icon svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+.meal-plan-card.expanded .meal-plan-expand-icon svg {
+  color: var(--primary);
+}
+
+/* Calorie + macros row */
+.meal-plan-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.calorie-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  background: var(--primary-lighter);
+  color: var(--primary-dark);
+  border-radius: var(--radius-full);
+  font-size: var(--font-xs);
+  font-weight: var(--fw-bold);
+}
+.calorie-badge .cal-icon {
+  font-size: 14px;
+}
+
+/* Macro Badges */
+.macro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: var(--fw-semibold);
+}
+.macro-badge.carbs {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+.macro-badge.protein {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+.macro-badge.fat {
+  background: #fefce8;
+  color: #a16207;
+}
+[data-theme="dark"] .macro-badge.carbs { background: #172554; color: #60a5fa; }
+[data-theme="dark"] .macro-badge.protein { background: #450a0a; color: #fca5a5; }
+[data-theme="dark"] .macro-badge.fat { background: #422006; color: #fcd34d; }
+
+.category-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: var(--fw-semibold);
+  background: var(--border-light);
+  color: var(--text-secondary);
+}
+
+/* ── Expandable Meal Schedule ── */
+.meal-plan-details {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.meal-plan-card.expanded .meal-plan-details {
+  max-height: 800px;
+}
+.meal-schedule {
+  padding: 0 var(--space-lg) var(--space-lg);
+  border-top: 1px solid var(--border-light);
+}
+.meal-schedule-title {
+  font-size: var(--font-sm);
+  font-weight: var(--fw-bold);
+  color: var(--text);
+  padding: var(--space-md) 0 var(--space-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.meal-schedule-title .schedule-icon {
+  font-size: 16px;
+}
+
+.meal-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px dashed var(--border-light);
+}
+.meal-item:last-child {
+  border-bottom: none;
+}
+.meal-time-label {
+  font-size: var(--font-xs);
+  font-weight: var(--fw-bold);
+  color: var(--primary);
+  min-width: 80px;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+.meal-foods {
+  flex: 1;
+}
+.meal-food-item {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+  padding: 2px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.meal-food-item .food-emoji {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.meal-plan-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-light);
+}
+.meal-plan-footer .target-label {
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.meal-plan-footer .target-label strong {
+  color: var(--text);
+}
+.save-plan-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  font-size: var(--font-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--primary);
+  background: var(--primary-lighter);
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.save-plan-btn:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* ── Recipe Cards Grid ── */
+.recipes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+.recipe-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  animation: fadeInUp 0.5s ease both;
+  display: flex;
+  flex-direction: column;
+}
+.recipe-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+.recipe-image-placeholder {
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  position: relative;
+  overflow: hidden;
+}
+.recipe-image-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+}
+.recipe-card[data-category="pakistani"] .recipe-image-placeholder { background: linear-gradient(135deg, #dcfce7, #bbf7d0); }
+.recipe-card[data-category="indian"] .recipe-image-placeholder { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+.recipe-card[data-category="mediterranean"] .recipe-image-placeholder { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+.recipe-card[data-category="keto"] .recipe-image-placeholder { background: linear-gradient(135deg, #ede9fe, #ddd6fe); }
+.recipe-card[data-category="diabetic"] .recipe-image-placeholder { background: linear-gradient(135deg, #fce7f3, #fbcfe8); }
+.recipe-card[data-category="weight-loss"] .recipe-image-placeholder { background: linear-gradient(135deg, #ccfbf1, #99f6e4); }
+.recipe-card[data-category="muscle-gain"] .recipe-image-placeholder { background: linear-gradient(135deg, #ffedd5, #fed7aa); }
+
+[data-theme="dark"] .recipe-card[data-category="pakistani"] .recipe-image-placeholder { background: linear-gradient(135deg, #052e16, #14532d); }
+[data-theme="dark"] .recipe-card[data-category="indian"] .recipe-image-placeholder { background: linear-gradient(135deg, #451a03, #78350f); }
+[data-theme="dark"] .recipe-card[data-category="mediterranean"] .recipe-image-placeholder { background: linear-gradient(135deg, #172554, #1e3a5f); }
+[data-theme="dark"] .recipe-card[data-category="keto"] .recipe-image-placeholder { background: linear-gradient(135deg, #2e1065, #3b0764); }
+[data-theme="dark"] .recipe-card[data-category="diabetic"] .recipe-image-placeholder { background: linear-gradient(135deg, #500724, #831843); }
+[data-theme="dark"] .recipe-card[data-category="weight-loss"] .recipe-image-placeholder { background: linear-gradient(135deg, #042f2e, #134e4a); }
+[data-theme="dark"] .recipe-card[data-category="muscle-gain"] .recipe-image-placeholder { background: linear-gradient(135deg, #431407, #7c2d12); }
+
+.recipe-body {
+  padding: var(--space-lg);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.recipe-name {
+  font-size: var(--font-base);
+  font-weight: var(--fw-bold);
+  color: var(--text);
+  margin-bottom: var(--space-sm);
+  line-height: 1.3;
+}
+
+.recipe-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+  flex-wrap: wrap;
+}
+.recipe-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+}
+.recipe-meta-item .meta-icon {
+  font-size: 14px;
+}
+
+.recipe-macros {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  flex-wrap: wrap;
+}
+
+/* Ingredients expandable */
+.recipe-ingredients {
+  margin-top: auto;
+}
+.recipe-ingredients-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 12px;
+  font-size: var(--font-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.recipe-ingredients-toggle:hover {
+  background: var(--primary-lighter);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.recipe-ingredients-toggle svg {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--transition-base);
+}
+.recipe-card.ingredients-open .recipe-ingredients-toggle svg {
+  transform: rotate(180deg);
+}
+
+.ingredients-list {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.recipe-card.ingredients-open .ingredients-list {
+  max-height: 300px;
+}
+.ingredients-list ul {
+  padding: var(--space-md) 0;
+}
+.ingredients-list li {
+  font-size: var(--font-xs);
+  color: var(--text-secondary);
+  padding: 3px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ingredients-list li::before {
+  content: '•';
+  color: var(--primary);
+  font-weight: var(--fw-bold);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.recipe-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--border-light);
+}
+.recipe-footer .category-tag {
+  font-size: 10px;
+}
+
+/* ── No Results ── */
+.no-results {
+  text-align: center;
+  padding: var(--space-3xl) var(--space-xl);
+  animation: fadeIn 0.4s ease;
+}
+.no-results .no-results-icon {
+  font-size: 64px;
+  margin-bottom: var(--space-lg);
+  opacity: 0.5;
+}
+.no-results h3 {
+  font-size: var(--font-xl);
+  font-weight: var(--fw-semibold);
+  margin-bottom: var(--space-sm);
+}
+.no-results p {
+  color: var(--text-muted);
+  margin-bottom: var(--space-lg);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1200px) {
+  .meal-plans-grid {
+    grid-template-columns: 1fr;
+  }
+  .recipes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .meals-hero {
+    padding: var(--space-xl) var(--space-lg);
+  }
+  .meals-hero h2 {
+    font-size: var(--font-xl);
+  }
+  .meals-hero-stats {
+    gap: var(--space-lg);
+  }
+  .meals-search-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .meals-search-bar .results-count {
+    text-align: center;
+  }
+  .filter-tabs {
+    gap: 6px;
+  }
+  .filter-tab {
+    padding: 6px 14px;
+    font-size: var(--font-xs);
+  }
+  .meal-plans-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+  .recipes-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+  .meal-plan-top {
+    flex-wrap: wrap;
+  }
+  .meal-time-label {
+    min-width: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  .meals-hero-stats {
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+  .meal-plan-meta {
+    gap: 4px;
+  }
+  .recipe-meta {
+    gap: var(--space-sm);
+  }
+}

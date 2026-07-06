@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portfolio | NutriVerse</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥗</text></svg>">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+<body>
+
+  <!-- Page Wrapper -->
+  <div class="page-wrapper">
+    
+    <!-- Sidebar Overlay for Mobile -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="sidebar-logo">
+          <div class="logo-icon">🥗</div>
+          <div class="logo-text">Nutri<span>Verse</span></div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <!-- Main Navigation Section -->
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-title">Main</div>
+          <a href="index.html" class="nav-item">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+        </div>
+
+        <!-- Clinical Practice Section -->
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-title">Clinical Practice</div>
+          <a href="diet-planner.html" class="nav-item">
+            <span class="nav-icon">📋</span>
+            <span>Diet Planner</span>
+          </a>
+          <a href="calculators.html" class="nav-item">
+            <span class="nav-icon">🧮</span>
+            <span>Calculators</span>
+          </a>
+          <a href="simulation.html" class="nav-item">
+            <span class="nav-icon">🏥</span>
+            <span>Case Simulation</span>
+          </a>
+        </div>
+
+        <!-- Daily Tools Section -->
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-title">Daily Tools</div>
+          <a href="meals.html" class="nav-item">
+            <span class="nav-icon">🍎</span>
+            <span>Meals & Recipes</span>
+          </a>
+          <a href="tracking.html" class="nav-item">
+            <span class="nav-icon">⏰</span>
+            <span>Daily Tracking</span>
+          </a>
+        </div>
+
+        <!-- Academic Community Section -->
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-title">Academic Community</div>
+          <a href="portfolio.html" class="nav-item active">
+            <span class="nav-icon">🎓</span>
+            <span>Student Portfolio</span>
+          </a>
+          <a href="forum.html" class="nav-item">
+            <span class="nav-icon">💬</span>
+            <span>Community Forum</span>
+          </a>
+          <a href="leaderboard.html" class="nav-item">
+            <span class="nav-icon">🏆</span>
+            <span>Leaderboard</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Sidebar User Profile Footer -->
+      <div class="sidebar-footer">
+        <div class="sidebar-user" onclick="window.location.href='portfolio.html'">
+          <div class="avatar user-display-avatar">TK</div>
+          <div class="user-info">
+            <div class="user-name user-display-name">Talha Khan</div>
+            <div class="user-role user-display-role">Nutrition Student</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      
+      <!-- Top Header -->
+      <header class="header">
+        <div class="header-left">
+          <button id="hamburgerBtn" class="hamburger" aria-label="Open Navigation Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div class="page-title">Student Portfolio</div>
+        </div>
+
+        <div class="header-right">
+          <!-- Theme Toggle Switch -->
+          <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark/Light Mode"></button>
+          
+          <!-- Notifications Icon -->
+          <button class="header-icon-btn" aria-label="View Notifications">
+            <span>🔔</span>
+            <div class="notification-dot"></div>
+          </button>
+
+          <!-- Floating User Avatar -->
+          <div class="avatar user-display-avatar" onclick="window.location.href='portfolio.html'" style="cursor: pointer;">TK</div>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Content Wrapper -->
+      <div class="content-wrapper">
+        
+        <!-- Profile Hero Card -->
+        <div class="profile-hero">
+          <div id="userProfileAvatar" class="profile-avatar">TK</div>
+          <h1 id="userProfileName" class="profile-name">Talha Khan</h1>
+          <div id="userProfileRole" class="profile-role">Nutrition Student</div>
+          <div id="userProfileBio" class="profile-bio"></div>
+          <div id="userProfileJoinDate" class="profile-join-date">Joined March 1, 2025</div>
+
+          <!-- Edit Profile Button -->
+          <button id="editProfileBtn" class="profile-edit-btn">
+            <span>✏️</span> Edit Profile
+          </button>
+
+          <!-- Level Badge -->
+          <div class="level-badge-container">
+            <div class="level-badge">
+              <span class="level-icon">🎓</span>
+              <span>Level <span id="userLevelText">5</span></span>
+            </div>
+          </div>
+
+          <!-- XP Progress Bar -->
+          <div class="xp-bar-container">
+            <div class="xp-bar-label">
+              <span id="currentXpText">1,250 XP</span>
+              <span id="nextLevelXpText">1,700 XP</span>
+            </div>
+            <div class="xp-bar">
+              <div id="userXpFill" class="xp-bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- User Stats Row -->
+          <div class="profile-stats">
+            <div class="profile-stat-item">
+              <div id="xpStat" class="profile-stat-value">1,250</div>
+              <div class="profile-stat-label">Total XP</div>
+            </div>
+            <div class="profile-stat-item">
+              <div id="levelStat" class="profile-stat-value">5</div>
+              <div class="profile-stat-label">Academic Level</div>
+            </div>
+            <div class="profile-stat-item">
+              <div id="streakStat" class="profile-stat-value">7</div>
+              <div class="profile-stat-label">Daily Streak</div>
+            </div>
+            <div class="profile-stat-item">
+              <div id="plansStat" class="profile-stat-value">0</div>
+              <div class="profile-stat-label">Plans Saved</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edit Profile Modal -->
+        <div id="editProfileModal" class="modal-overlay">
+          <div class="modal">
+            <div class="modal-header">
+              <h3>Edit Profile</h3>
+              <button id="closeEditModal" class="btn-ghost btn-icon" aria-label="Close modal">✕</button>
+            </div>
+            <div class="modal-body">
+              <form id="editProfileForm">
+                <div class="form-group">
+                  <label class="form-label">Full Name <span class="required">*</span></label>
+                  <input id="editName" type="text" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email Address</label>
+                  <input id="editEmail" type="email" class="form-control" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Role / Title</label>
+                  <select id="editRole" class="form-control">
+                    <option value="Nutrition Student">Nutrition Student</option>
+                    <option value="Dietetics Intern">Dietetics Intern</option>
+                    <option value="Clinical Nutritionist">Clinical Nutritionist</option>
+                    <option value="Sports Nutritionist">Sports Nutritionist</option>
+                    <option value="Registered Dietitian">Registered Dietitian</option>
+                    <option value="Research Scholar">Research Scholar</option>
+                    <option value="Faculty Member">Faculty Member</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Bio</label>
+                  <textarea id="editBio" class="form-control" rows="3" placeholder="A short bio about yourself..."></textarea>
+                </div>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button id="cancelEditProfile" class="btn btn-secondary">Cancel</button>
+              <button id="saveEditProfile" class="btn btn-primary">Save Changes</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skills Section -->
+        <section class="portfolio-section">
+          <h2 class="portfolio-section-title"><span class="section-icon">🧠</span> Academic Skills</h2>
+          <div class="skills-grid">
+            <div class="skill-badge mastered">
+              <span class="skill-icon">🧬</span> Clinical Nutrition
+            </div>
+            <div class="skill-badge mastered">
+              <span class="skill-icon">📋</span> Diet Planning
+            </div>
+            <div class="skill-badge mastered">
+              <span class="skill-icon">🧮</span> Macro Calculation
+            </div>
+            <div class="skill-badge mastered">
+              <span class="skill-icon">🩺</span> Patient Assessment
+            </div>
+            <div class="skill-badge mastered">
+              <span class="skill-icon">🍛</span> Food Exchange
+            </div>
+            <div class="skill-badge mastered">
+              <span class="skill-icon">🍽️</span> Meal Planning
+            </div>
+            <div class="skill-badge mastered">
+              <span class="skill-icon">⚖️</span> BMI & Body Composition Analysis
+            </div>
+            <div class="skill-badge mastered">
+              <span class="skill-icon">🏋️</span> Sports Nutrition
+            </div>
+          </div>
+        </section>
+
+        <!-- Level Progress Details -->
+        <section class="portfolio-section">
+          <h2 class="portfolio-section-title"><span class="section-icon">📈</span> Leveling Progress</h2>
+          <div class="leveling-card">
+            <div class="leveling-header">
+              <div class="leveling-current">
+                <div id="levelingCircle" class="level-circle">5</div>
+                <div class="level-info">
+                  <h3 id="levelingTitle">Clinical Apprentice</h3>
+                  <p>Earn XP by planning diets, logging trackers, and solving patient cases.</p>
+                </div>
+              </div>
+              <div class="leveling-xp-needed">
+                <div id="levelingXpNeeded" class="xp-value">450</div>
+                <div class="xp-label">XP to Next Level</div>
+              </div>
+            </div>
+            
+            <div class="level-progress-bar">
+              <div id="levelingProgressFill" class="level-progress-fill" style="width: 0%;"></div>
+            </div>
+            
+            <div class="level-thresholds" id="levelThresholdsGrid">
+              <!-- Threshold list generated dynamically -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section class="portfolio-section">
+          <h2 class="portfolio-section-title"><span class="section-icon">🏆</span> Badges & Achievements</h2>
+          <div class="achievements-grid" id="achievementsList">
+            <!-- Achievements loaded dynamically -->
+          </div>
+        </section>
+
+        <!-- Clinical Case Studies Section -->
+        <section class="portfolio-section">
+          <h2 class="portfolio-section-title"><span class="section-icon">🏥</span> Case Study Evaluation History</h2>
+          <div class="case-studies-list" id="caseStudiesList">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+
+        <!-- Saved SOAP Chart Notes Section -->
+        <section class="portfolio-section">
+          <h2 class="portfolio-section-title"><span class="section-icon">📝</span> Saved SOAP Chart Notes</h2>
+          <div class="case-studies-list" id="soapNotesList">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section class="portfolio-section">
+          <h2 class="portfolio-section-title"><span class="section-icon">📜</span> Academic Certifications</h2>
+          <div class="certifications-grid">
+            
+            <div class="certificate-card">
+              <div class="certificate-icon">🎓</div>
+              <h3 class="certificate-name">Basic Nutrition Assessment</h3>
+              <p class="certificate-issuer">NutriVerse Academy</p>
+              <div class="certificate-date">Issued: May 15, 2025</div>
+              <div class="certificate-badge">✓ Verified Level 1</div>
+            </div>
+
+            <div class="certificate-card">
+              <div class="certificate-icon">📋</div>
+              <h3 class="certificate-name">Clinical Diet Planning</h3>
+              <p class="certificate-issuer">NutriVerse Academy</p>
+              <div class="certificate-date">Issued: May 20, 2025</div>
+              <div class="certificate-badge">✓ Verified Level 2</div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Shared Scripts -->
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/app.js"></script>
+  
+  <!-- Page Specific Script -->
+  <script src="assets/js/portfolio.js"></script>
+</body>
+</html>

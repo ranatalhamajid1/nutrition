@@ -1,0 +1,177 @@
+/* ============================================
+   NutriVerse — Design Tokens
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+
+:root {
+  /* ── Primary Palette (Healthfirst Green) ── */
+  --primary: #7ab730;
+  --primary-hover: #659a27;
+  --primary-light: #dcedc8;
+  --primary-lighter: #f1f8e9;
+  --primary-dark: #558b2f;
+  --primary-gradient: linear-gradient(135deg, #7ab730 0%, #8bc34a 100%);
+  --primary-gradient-hover: linear-gradient(135deg, #659a27 0%, #7ab730 100%);
+
+  /* ── Accent Colors ── */
+  --accent-teal: #4db6ac;
+  --accent-emerald: #81c784;
+  --accent-lime: #aed581;
+  --accent-violet: #ba68c8;
+  --accent-rose: #e57373;
+  --accent-amber: #ffb74d;
+
+  /* ── Semantic Colors ── */
+  --success: #66bb6a;
+  --success-bg: #e8f5e9;
+  --warning: #ffa726;
+  --warning-bg: #fff3e0;
+  --danger: #ef5350;
+  --danger-bg: #ffebee;
+  --info: #29b6f6;
+  --info-bg: #e1f5fe;
+
+  /* ── Surface & Background ── */
+  --bg: #fdfdfd;
+  --bg-secondary: #f4f7f6;
+  --surface: #ffffff;
+  --surface-hover: #f9fbf9;
+  --surface-glass: rgba(255, 255, 255, 0.85);
+  --surface-glass-strong: rgba(255, 255, 255, 0.95);
+  --border: #e0e6ed;
+  --border-light: #f1f4f8;
+  --divider: #ecf0f3;
+
+  /* ── Text ── */
+  --text: #333333;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --text-inverse: #ffffff;
+  --text-on-primary: #ffffff;
+
+  /* ── Typography ── */
+  --font-family: 'Poppins', sans-serif;
+  --font-heading: 'Nunito', 'Poppins', sans-serif;
+  --font-xs: 0.75rem;
+  --font-sm: 0.875rem;
+  --font-base: 1rem;
+  --font-lg: 1.125rem;
+  --font-xl: 1.25rem;
+  --font-2xl: 1.5rem;
+  --font-3xl: 2rem;
+  --font-4xl: 2.5rem;
+  --font-5xl: 3rem;
+  --line-height: 1.7;
+  --line-height-tight: 1.3;
+  --line-height-heading: 1.2;
+  --letter-spacing: 0em;
+  --letter-spacing-tight: -0.01em;
+
+  /* ── Font Weights ── */
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  /* ── Spacing ── */
+  --space-xs: 0.35rem;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: 1.75rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 3.5rem;
+  --space-3xl: 5rem;
+
+  /* ── Border Radius (Healthfirst relies on softer borders) ── */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+
+  /* ── Shadows (Softer, organic shadows) ── */
+  --shadow-xs: 0 2px 4px rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 4px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 16px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.08);
+  --shadow-xl: 0 24px 48px rgba(0, 0, 0, 0.1);
+  --shadow-glow: 0 0 20px rgba(122, 183, 48, 0.2);
+  --shadow-glow-strong: 0 0 40px rgba(122, 183, 48, 0.3);
+  --shadow-card: 0 10px 30px rgba(0,0,0,0.03);
+  --shadow-card-hover: 0 15px 45px rgba(122, 183, 48, 0.1);
+
+  /* ── Transitions ── */
+  --transition-fast: 200ms ease-in-out;
+  --transition-base: 300ms ease-in-out;
+  --transition-slow: 500ms ease-in-out;
+  --transition-spring: 600ms cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* ── Z-Index Scale ── */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sidebar: 300;
+  --z-overlay: 400;
+  --z-modal: 500;
+  --z-toast: 600;
+
+  /* ── Layout ── */
+  --sidebar-width: 290px;
+  --sidebar-collapsed: 80px;
+  --header-height: 80px;
+  --max-content-width: 1400px;
+
+  /* ── Glass Effect ── */
+  --glass-blur: blur(15px);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.5);
+  --glass-bg: rgba(255, 255, 255, 0.85);
+}
+
+/* ── Dark Mode Tokens (Muted Earthy Dark) ── */
+[data-theme="dark"] {
+  --primary: #8bc34a;
+  --primary-hover: #9ccc65;
+  --primary-light: #33691e;
+  --primary-lighter: #1b5e20;
+  --primary-dark: #c5e1a5;
+  --primary-gradient: linear-gradient(135deg, #8bc34a 0%, #aed581 100%);
+  --primary-gradient-hover: linear-gradient(135deg, #9ccc65 0%, #c5e1a5 100%);
+
+  --success-bg: #1b5e20;
+  --warning-bg: #e65100;
+  --danger-bg: #b71c1c;
+  --info-bg: #01579b;
+
+  --bg: #121412;
+  --bg-secondary: #1a1d1a;
+  --surface: #222622;
+  --surface-hover: #2d332d;
+  --surface-glass: rgba(34, 38, 34, 0.85);
+  --surface-glass-strong: rgba(34, 38, 34, 0.95);
+  --border: #333a33;
+  --border-light: #282d28;
+  --divider: #394039;
+
+  --text: #e8eae8;
+  --text-secondary: #a3aba3;
+  --text-muted: #737c73;
+  --text-inverse: #121412;
+
+  --shadow-xs: 0 2px 4px rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 4px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 24px 48px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 20px rgba(139, 195, 74, 0.15);
+  --shadow-glow-strong: 0 0 40px rgba(139, 195, 74, 0.25);
+  --shadow-card: 0 10px 30px rgba(0,0,0,0.3);
+  --shadow-card-hover: 0 15px 45px rgba(0,0,0,0.5);
+
+  --glass-blur: blur(15px);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.05);
+  --glass-bg: rgba(34, 38, 34, 0.85);
+}

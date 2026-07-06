@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Leaderboard | NutriVerse</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥗</text></svg>">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/leaderboard.css">
+</head>
+<body>
+
+  <!-- Page Wrapper -->
+  <div class="page-wrapper">
+    
+    <!-- Sidebar Overlay for Mobile -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="sidebar-logo">
+          <div class="logo-icon">🥗</div>
+          <div class="logo-text">Nutri<span>Verse</span></div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <!-- Main Navigation Section -->
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-title">Main</div>
+          <a href="index.html" class="nav-item">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+        </div>
+
+        <!-- Clinical Practice Section -->
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-title">Clinical Practice</div>
+          <a href="diet-planner.html" class="nav-item">
+            <span class="nav-icon">📋</span>
+            <span>Diet Planner</span>
+          </a>
+          <a href="calculators.html" class="nav-item">
+            <span class="nav-icon">🧮</span>
+            <span>Calculators</span>
+          </a>
+          <a href="simulation.html" class="nav-item">
+            <span class="nav-icon">🏥</span>
+            <span>Case Simulation</span>
+          </a>
+        </div>
+
+        <!-- Daily Tools Section -->
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-title">Daily Tools</div>
+          <a href="meals.html" class="nav-item">
+            <span class="nav-icon">🍎</span>
+            <span>Meals & Recipes</span>
+          </a>
+          <a href="tracking.html" class="nav-item">
+            <span class="nav-icon">⏰</span>
+            <span>Daily Tracking</span>
+          </a>
+        </div>
+
+        <!-- Academic Community Section -->
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-title">Academic Community</div>
+          <a href="portfolio.html" class="nav-item">
+            <span class="nav-icon">🎓</span>
+            <span>Student Portfolio</span>
+          </a>
+          <a href="forum.html" class="nav-item">
+            <span class="nav-icon">💬</span>
+            <span>Community Forum</span>
+          </a>
+          <a href="leaderboard.html" class="nav-item active">
+            <span class="nav-icon">🏆</span>
+            <span>Leaderboard</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Sidebar User Profile Footer -->
+      <div class="sidebar-footer">
+        <div class="sidebar-user" onclick="window.location.href='portfolio.html'">
+          <div class="avatar user-display-avatar">TK</div>
+          <div class="user-info">
+            <div class="user-name user-display-name">Talha Khan</div>
+            <div class="user-role user-display-role">Nutrition Student</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      
+      <!-- Top Header -->
+      <header class="header">
+        <div class="header-left">
+          <button id="hamburgerBtn" class="hamburger" aria-label="Open Navigation Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div class="page-title">Leaderboard</div>
+        </div>
+
+        <div class="header-right">
+          <!-- Theme Toggle Switch -->
+          <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark/Light Mode"></button>
+          
+          <!-- Notifications Icon -->
+          <button class="header-icon-btn" aria-label="View Notifications">
+            <span>🔔</span>
+            <div class="notification-dot"></div>
+          </button>
+
+          <!-- Floating User Avatar -->
+          <div class="avatar user-display-avatar" onclick="window.location.href='portfolio.html'" style="cursor: pointer;">TK</div>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Content Wrapper -->
+      <div class="content-wrapper">
+        
+        <!-- Podium Top 3 Showcase Section -->
+        <section class="podium-section">
+          <div class="podium" id="podiumContainer">
+            <!-- Loaded dynamically by leaderboard.js -->
+          </div>
+        </section>
+
+        <!-- Your Rank Summary & Recent Badges -->
+        <section class="your-stats-section">
+          
+          <!-- Card 1: Your Rank Progress -->
+          <div class="your-stats-card">
+            <h2 class="your-stats-title"><span>📊</span> Your Ranking Status</h2>
+            
+            <div class="rank-display">
+              <div id="currentUserRank" class="rank-display-number">#4</div>
+              <div class="rank-display-label">Current Academic Position</div>
+            </div>
+
+            <div class="stat-row">
+              <span class="stat-row-label">🔥 Tracking Log Streak</span>
+              <span id="currentUserStreak" class="stat-row-value">7 days</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-row-label">⭐ Total Experience Points</span>
+              <span id="currentUserXp" class="stat-row-value">1,250 XP</span>
+            </div>
+
+            <!-- XP to Next Rank level -->
+            <div class="xp-to-next">
+              <div class="xp-to-next-label">
+                <span>XP Progression</span>
+                <span id="xpToNextText">450 XP to Next Level</span>
+              </div>
+              <div class="progress" style="height: 8px; background: var(--border-light); border-radius: 4px; overflow: hidden; margin-top: 4px;">
+                <div id="xpToNextFill" class="progress-bar" style="width: 0%; height: 100%; background: var(--primary); transition: width 0.8s ease;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Recent Badges Earned -->
+          <div class="your-stats-card">
+            <h2 class="your-stats-title"><span>🎖️</span> Recent Achievements</h2>
+            <div class="recent-badges-list" id="recentBadgesList">
+              <!-- Loaded dynamically by leaderboard.js -->
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Full Rank Grid Table -->
+        <section class="rankings-section">
+          <div class="rankings-card">
+            <div class="card-header">
+              <h2 class="card-title">Community Leaderboard Standings</h2>
+            </div>
+            
+            <div class="table-responsive">
+              <table class="rankings-table">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Dietitian / Student</th>
+                    <th>Academic Level</th>
+                    <th>Total XP</th>
+                    <th>Streak</th>
+                    <th>Unlocked Badges</th>
+                  </tr>
+                </thead>
+                <tbody id="leaderboardBody">
+                  <!-- Rankings loaded dynamically by leaderboard.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Badges Showcase Grid -->
+        <section class="badges-showcase">
+          <h2 class="badges-showcase-title"><span>🏆</span> Achievement Badges Catalog</h2>
+          
+          <div class="badge-category-title">Clinical Practice</div>
+          <div class="badges-grid" id="clinicalBadgesGrid">
+            <!-- Badges catalog loaded dynamically -->
+          </div>
+
+          <div class="badge-category-title">Daily Tools & Tracking</div>
+          <div class="badges-grid" id="trackingBadgesGrid">
+            <!-- Badges catalog loaded dynamically -->
+          </div>
+
+          <div class="badge-category-title">Community & Streak</div>
+          <div class="badges-grid" id="communityBadgesGrid">
+            <!-- Badges catalog loaded dynamically -->
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Shared Scripts -->
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/app.js"></script>
+  
+  <!-- Page Specific Script -->
+  <script src="assets/js/leaderboard.js"></script>
+</body>
+</html>

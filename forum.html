@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Forum | NutriVerse</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥗</text></svg>">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/forum.css">
+</head>
+<body>
+
+  <!-- Page Wrapper -->
+  <div class="page-wrapper">
+    
+    <!-- Sidebar Overlay for Mobile -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="sidebar-logo">
+          <div class="logo-icon">🥗</div>
+          <div class="logo-text">Nutri<span>Verse</span></div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <!-- Main Navigation Section -->
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-title">Main</div>
+          <a href="index.html" class="nav-item">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+        </div>
+
+        <!-- Clinical Practice Section -->
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-title">Clinical Practice</div>
+          <a href="diet-planner.html" class="nav-item">
+            <span class="nav-icon">📋</span>
+            <span>Diet Planner</span>
+          </a>
+          <a href="calculators.html" class="nav-item">
+            <span class="nav-icon">🧮</span>
+            <span>Calculators</span>
+          </a>
+          <a href="simulation.html" class="nav-item">
+            <span class="nav-icon">🏥</span>
+            <span>Case Simulation</span>
+          </a>
+        </div>
+
+        <!-- Daily Tools Section -->
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-title">Daily Tools</div>
+          <a href="meals.html" class="nav-item">
+            <span class="nav-icon">🍎</span>
+            <span>Meals & Recipes</span>
+          </a>
+          <a href="tracking.html" class="nav-item">
+            <span class="nav-icon">⏰</span>
+            <span>Daily Tracking</span>
+          </a>
+        </div>
+
+        <!-- Academic Community Section -->
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-title">Academic Community</div>
+          <a href="portfolio.html" class="nav-item">
+            <span class="nav-icon">🎓</span>
+            <span>Student Portfolio</span>
+          </a>
+          <a href="forum.html" class="nav-item active">
+            <span class="nav-icon">💬</span>
+            <span>Community Forum</span>
+          </a>
+          <a href="leaderboard.html" class="nav-item">
+            <span class="nav-icon">🏆</span>
+            <span>Leaderboard</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Sidebar User Profile Footer -->
+      <div class="sidebar-footer">
+        <div class="sidebar-user" onclick="window.location.href='portfolio.html'">
+          <div class="avatar user-display-avatar">TK</div>
+          <div class="user-info">
+            <div class="user-name user-display-name">Talha Khan</div>
+            <div class="user-role user-display-role">Nutrition Student</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      
+      <!-- Top Header -->
+      <header class="header">
+        <div class="header-left">
+          <button id="hamburgerBtn" class="hamburger" aria-label="Open Navigation Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div class="page-title">Community Forum</div>
+        </div>
+
+        <div class="header-right">
+          <!-- Theme Toggle Switch -->
+          <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark/Light Mode"></button>
+          
+          <!-- Notifications Icon -->
+          <button class="header-icon-btn" aria-label="View Notifications">
+            <span>🔔</span>
+            <div class="notification-dot"></div>
+          </button>
+
+          <!-- Floating User Avatar -->
+          <div class="avatar user-display-avatar" onclick="window.location.href='portfolio.html'" style="cursor: pointer;">TK</div>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Content Wrapper -->
+      <div class="content-wrapper">
+        
+        <!-- Standard Forum View Container -->
+        <div id="forumMainView">
+          <!-- Forum Header & Create Action -->
+          <div class="forum-header">
+            <div class="forum-header-left">
+              <div class="forum-stats">
+                <span class="forum-stat"><strong id="totalPostsVal">0</strong> topics</span>
+                <span class="forum-stat"><strong id="totalCommentsVal">0</strong> replies</span>
+              </div>
+            </div>
+            
+            <div class="forum-header-right">
+              <select id="sortSelect" class="sort-select" aria-label="Sort topics">
+                <option value="newest">Newest First</option>
+                <option value="likes">Most Popular</option>
+              </select>
+              <button id="createPostBtn" class="btn btn-primary btn-pill">✍️ Write a Post</button>
+            </div>
+          </div>
+
+          <!-- Category filter tabs -->
+          <div class="category-tabs" id="categoryTabsContainer">
+            <button class="category-tab active" data-category="All">All Categories</button>
+            <button class="category-tab" data-category="Nutrition Science">Science & Research</button>
+            <button class="category-tab" data-category="Clinical Cases">Clinical Cases</button>
+            <button class="category-tab" data-category="Education">Academic/Tutorials</button>
+            <button class="category-tab" data-category="General">General Talk</button>
+          </div>
+
+          <!-- Post Cards List Grid -->
+          <div class="post-list" id="postList">
+            <!-- Loaded dynamically by forum.js -->
+          </div>
+        </div>
+
+        <!-- Expanded Single Post Thread View (hidden by default) -->
+        <div id="postExpandedView" class="post-expanded">
+          <div class="post-expanded-card">
+            
+            <div class="post-expanded-header">
+              <button id="backToForumBtn" class="post-expanded-back">⬅ Back to Discussion List</button>
+              <span id="expandedPostCategory" class="post-category-badge">Category</span>
+            </div>
+
+            <div class="post-expanded-body">
+              <div class="post-card-header">
+                <div class="avatar lg" id="expandedPostAuthorAvatar">SA</div>
+                <div class="post-author-info">
+                  <div class="post-author-name" id="expandedPostAuthorName">Author Name</div>
+                  <div class="post-date" id="expandedPostDate">2 hours ago</div>
+                </div>
+              </div>
+
+              <h2 id="expandedPostTitle" class="post-title">Topic Title</h2>
+              <div id="expandedPostContent" class="post-full-content">Topic content body...</div>
+
+              <div class="post-expanded-actions">
+                <button id="expandedLikeBtn" class="like-btn">
+                  <span class="heart-icon">❤️</span>
+                  <span id="expandedLikeText">Like</span>
+                  <span id="expandedLikeCount">(0)</span>
+                </button>
+              </div>
+
+              <!-- Comment Thread Section -->
+              <div class="comments-section">
+                <h3 class="comments-title">Discussion & Comments (<span id="commentsCountText">0</span>)</h3>
+                
+                <div class="comments-list" id="commentsList">
+                  <!-- Comments populated here -->
+                </div>
+
+                <!-- Add Comment Form -->
+                <form id="addCommentForm" class="add-comment-form">
+                  <textarea id="commentTextInput" placeholder="Write a professional, clinical response..." required></textarea>
+                  <button type="submit" class="btn btn-primary">Add Reply</button>
+                </form>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- New Post Creation Modal Overlay -->
+  <div id="newPostModal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="card-title">Create New Discussion Topic</h2>
+        <button id="closeModalBtn" class="btn btn-ghost btn-sm" aria-label="Close modal">❌</button>
+      </div>
+      
+      <form id="newPostForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="newPostTitle">Title / Clinical Topic</label>
+            <input type="text" id="newPostTitle" class="form-control" placeholder="e.g. Best nutritional approaches to lower diabetic fasting glucose" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="newPostCategory">Category</label>
+            <select id="newPostCategory" class="form-control" required>
+              <option value="Nutrition Science">Nutrition Science & Research</option>
+              <option value="Clinical Cases">Clinical Cases</option>
+              <option value="Education">Education & Practice Guides</option>
+              <option value="General">General Discussion</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="newPostContent">Topic Content / Case Description</label>
+            <textarea id="newPostContent" class="form-control" placeholder="Describe the topic in detail. Add relevant medical citations or patient observations..." required></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancelPostBtn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Shared Scripts -->
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/app.js"></script>
+  
+  <!-- Page Specific Script -->
+  <script src="assets/js/forum.js"></script>
+</body>
+</html>

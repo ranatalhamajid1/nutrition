@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinical Patient Simulation | NutriVerse</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥗</text></svg>">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/simulation.css">
+</head>
+<body>
+
+  <!-- Page Wrapper -->
+  <div class="page-wrapper">
+    
+    <!-- Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="sidebar-logo">
+          <div class="logo-icon">🥗</div>
+          <div class="logo-text">Nutri<span>Verse</span></div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <!-- Main Section -->
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-title">Main</div>
+          <a href="index.html" class="nav-item">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+        </div>
+
+        <!-- Clinical Section -->
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-title">Clinical Practice</div>
+          <a href="diet-planner.html" class="nav-item">
+            <span class="nav-icon">📋</span>
+            <span>Diet Planner</span>
+          </a>
+          <a href="calculators.html" class="nav-item">
+            <span class="nav-icon">🧮</span>
+            <span>Calculators</span>
+          </a>
+          <a href="simulation.html" class="nav-item">
+            <span class="nav-icon">🏥</span>
+            <span>Case Simulation</span>
+          </a>
+        </div>
+
+        <!-- Daily Tools Section -->
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-title">Daily Tools</div>
+          <a href="meals.html" class="nav-item">
+            <span class="nav-icon">🍎</span>
+            <span>Meals & Recipes</span>
+          </a>
+          <a href="tracking.html" class="nav-item">
+            <span class="nav-icon">⏰</span>
+            <span>Daily Tracking</span>
+          </a>
+        </div>
+
+        <!-- Academic Section -->
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-title">Academic Community</div>
+          <a href="portfolio.html" class="nav-item">
+            <span class="nav-icon">🎓</span>
+            <span>Student Portfolio</span>
+          </a>
+          <a href="forum.html" class="nav-item">
+            <span class="nav-icon">💬</span>
+            <span>Community Forum</span>
+          </a>
+          <a href="leaderboard.html" class="nav-item">
+            <span class="nav-icon">🏆</span>
+            <span>Leaderboard</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Sidebar User Profile Footer -->
+      <div class="sidebar-footer">
+        <div class="sidebar-user" onclick="window.location.href='portfolio.html'">
+          <div class="avatar user-display-avatar">TK</div>
+          <div class="user-info">
+            <div class="user-name user-display-name">Talha Khan</div>
+            <div class="user-role user-display-role">Nutrition Student</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      
+      <!-- Top Header -->
+      <header class="header">
+        <div class="header-left">
+          <button id="hamburgerBtn" class="hamburger" aria-label="Open Navigation Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div class="page-title">Clinical Case Simulation</div>
+        </div>
+
+        <div class="header-right">
+          <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark/Light Mode"></button>
+          <button class="header-icon-btn" aria-label="View Notifications">
+            <span>🔔</span>
+            <div class="notification-dot"></div>
+          </button>
+          <div class="avatar user-display-avatar" onclick="window.location.href='portfolio.html'" style="cursor: pointer;">TK</div>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Content Wrapper -->
+      <div class="content-wrapper">
+        
+        <!-- Case Selector Panel -->
+        <div class="case-selector-panel animate-fade-in-up">
+          <div class="case-selector-header">
+            <div class="header-icon">🏥</div>
+            <div>
+              <h2>Interactive Patient Case Simulator</h2>
+              <p>Practice clinical evaluations, diagnose nutrition deficiencies, and test your knowledge.</p>
+            </div>
+          </div>
+          <div class="case-selector-controls">
+            <div class="form-group mb-0">
+              <label class="form-label" for="simCaseType">Case Category</label>
+              <select id="simCaseType" class="form-control">
+                <option value="diabetes" selected>Diabetes Mellitus Type 2</option>
+                <option value="hypertension">Essential Hypertension</option>
+                <option value="obesity">Adolescent Obesity & Insulin Resistance</option>
+                <option value="pcos">PCOS (Polycystic Ovary Syndrome)</option>
+              </select>
+            </div>
+            <div class="form-group mb-0">
+              <label class="form-label" for="simDifficulty">Difficulty Level</label>
+              <select id="simDifficulty" class="form-control">
+                <option value="beginner" selected>Beginner (Student Evaluation)</option>
+                <option value="intermediate">Intermediate (Intern/Junior Dietitian)</option>
+                <option value="advanced">Advanced (Clinical Senior Specialist)</option>
+              </select>
+            </div>
+            <button type="button" id="generateCaseBtn" class="btn-generate">
+              <span class="btn-text">🏥 Generate Case Study</span>
+              <div class="spinner-inline"></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Simulation Sections Container (Toggled via JS) -->
+        <div id="simSections" class="simulation-sections">
+          
+          <!-- Patient Case Card -->
+          <div id="patientCaseCard" class="patient-case-card">
+            <div class="case-card-banner">
+              <h3><span id="caseTitle">Diabetes Mellitus Type 2</span></h3>
+              <span id="caseId" class="case-id">CASE-1234</span>
+            </div>
+            <div class="case-card-body">
+              
+              <!-- Vitals Row -->
+              <div id="caseVitalsGrid" class="patient-vitals-grid">
+                <!-- Rendered dynamically -->
+              </div>
+
+              <!-- History & Complaint -->
+              <div class="case-details-grid">
+                <div class="case-detail-section">
+                  <h4><span class="section-icon">🩺</span> Chief Complaint</h4>
+                  <p id="caseComplaint">—</p>
+                </div>
+                <div class="case-detail-section">
+                  <h4><span class="section-icon">📜</span> Clinical History</h4>
+                  <p id="caseHistory">—</p>
+                </div>
+                <div class="case-detail-section">
+                  <h4><span class="section-icon">💊</span> Current Medications</h4>
+                  <p id="caseMeds">—</p>
+                </div>
+                <div class="case-detail-section">
+                  <h4><span class="section-icon">🥑</span> Lifestyle & Diet</h4>
+                  <p id="caseLifestyle">—</p>
+                </div>
+              </div>
+
+              <!-- Lab Values Table -->
+              <div class="lab-values-container">
+                <h4 style="font-size:14px; font-weight:bold; color:var(--text); margin-bottom:var(--space-md);">🧪 Laboratory Evaluation Reports</h4>
+                <table class="lab-values-table">
+                  <thead>
+                    <tr>
+                      <th>Investigation Test</th>
+                      <th>Observed Value</th>
+                      <th>Reference Range</th>
+                      <th>Clinical Flag</th>
+                    </tr>
+                  </thead>
+                  <tbody id="caseLabsBody">
+                    <!-- Rendered dynamically -->
+                  </tbody>
+                </table>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Diagnosis Statement Builder (PES Statement) -->
+          <div class="diagnosis-section">
+            <h3 class="section-title"><div class="title-icon">✏️</div> PES Diagnosis Builder</h3>
+            <p class="card-subtitle" style="margin-bottom:var(--space-lg);">Formulate a nutrition diagnosis using the PES model: Problem, Etiology, Signs & Symptoms.</p>
+            
+            <div class="form-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-md); margin-bottom:var(--space-lg);">
+              <div class="form-group">
+                <label class="form-label" for="pesProblem">1. Diagnostic Problem (P)</label>
+                <select id="pesProblem" class="form-control">
+                  <option value="" disabled selected>Select nutrition problem...</option>
+                  <option value="Excessive energy intake">Excessive energy intake (NI-1.3)</option>
+                  <option value="Excessive carbohydrate intake">Excessive carbohydrate intake (NI-5.8.2)</option>
+                  <option value="Inadequate mineral intake (Potassium)">Inadequate mineral intake: Potassium (NI-5.10.1)</option>
+                  <option value="Undesirable food choices">Undesirable food choices (NB-1.7)</option>
+                  <option value="Overweight/obesity">Overweight/obesity (NC-3.3)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pesEtiology">2. Related Etiology Factors (E)</label>
+                <input type="text" id="pesEtiology" class="form-control" placeholder="e.g., lack of food and nutrition-related knowledge">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="pesSigns">3. Evidenced By Signs / Symptoms (S)</label>
+              <input type="text" id="pesSigns" class="form-control" placeholder="e.g., HbA1c of 8.2% and frequent sweet intake">
+            </div>
+
+            <!-- Auto PES Statement Display -->
+            <div class="pes-statement-box">
+              <div class="pes-label">Generated PES Diagnosis</div>
+              <p class="pes-statement-text">
+                <span id="pesProblemHighlight" class="pes-highlight">[Nutrition Diagnosis]</span> related to 
+                <span id="pesEtiologyHighlight" class="pes-highlight">[Related Etiology Factors]</span> as evidenced by 
+                <span id="pesSignsHighlight" class="pes-highlight">[Signs and Symptoms Vitals/Labs]</span>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Intervention Checklist Section -->
+          <div class="intervention-section">
+            <h3 class="section-title"><div class="title-icon">📋</div> Clinical Nutrition Interventions</h3>
+            <p class="card-subtitle" style="margin-bottom:var(--space-lg);">Check off recommended actions for this patient case study.</p>
+            <ul id="interventionChecklist" class="checklist">
+              <!-- Rendered dynamically -->
+            </ul>
+          </div>
+
+          <!-- Case Quiz Section -->
+          <div class="quiz-section">
+            <h3 class="section-title"><div class="title-icon">❓</div> Knowledge Evaluation Quiz</h3>
+            
+            <!-- Quiz Panel -->
+            <div id="quizCardContainer">
+              <div class="quiz-progress-bar">
+                <div id="quizProgressInfo" class="progress-info">Question 1 of 5</div>
+                <div class="quiz-progress-track">
+                  <div id="quizProgressFill" class="quiz-progress-fill" style="width:0%;"></div>
+                </div>
+              </div>
+
+              <div id="quizQuestionCard" class="quiz-question-card">
+                <div id="quizQuestionNum" class="quiz-question-number">QUESTION 1</div>
+                <div id="quizQuestionText" class="quiz-question-text">Loading question...</div>
+                
+                <div id="quizOptions" class="quiz-options">
+                  <!-- Rendered dynamically -->
+                </div>
+
+                <div id="quizFeedback" class="quiz-feedback"></div>
+              </div>
+
+              <div id="quizNav" class="quiz-nav-buttons">
+                <!-- Navigation buttons -->
+              </div>
+            </div>
+
+            <!-- Score Result Panel (Hidden by default) -->
+            <div id="quizScoreCard" class="score-card">
+              <div class="score-emoji">🏆</div>
+              <div class="score-title">Flawless Evaluation!</div>
+              <div class="score-subtitle">You have correctly analyzed the clinical patient details.</div>
+              
+              <div class="score-stats">
+                <div class="score-stat">
+                  <div id="scoreCorrect" class="score-stat-value">5 / 5</div>
+                  <div class="score-stat-label">Correct Answers</div>
+                </div>
+                <div class="score-stat">
+                  <div id="scorePercentage" class="score-stat-value">100%</div>
+                  <div class="score-stat-label">Total Score</div>
+                </div>
+                <div class="score-stat">
+                  <div id="scoreXp" class="score-stat-value">+250 XP</div>
+                  <div class="score-stat-label">XP Awarded</div>
+                </div>
+              </div>
+              
+              <div class="xp-earned" style="margin-bottom:var(--space-xl);">🎉 Added to Student Portfolio!</div>
+              
+              <div>
+                <button type="button" id="quizRetryBtn" class="btn btn-outline">🔄 Retry Case Study</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- SOAP Clinical Notes Editor Section -->
+          <div class="notes-section">
+            <h3 class="section-title"><div class="title-icon">📝</div> SOAP Charting Notes</h3>
+            <p class="card-subtitle" style="margin-bottom:var(--space-lg);">Record clinical chart notes using the SOAP format.</p>
+            
+            <div class="notes-tabs">
+              <button type="button" class="notes-tab active" data-tab="S">Subjective (S)</button>
+              <button type="button" class="notes-tab" data-tab="O">Objective (O)</button>
+              <button type="button" class="notes-tab" data-tab="A">Assessment (A)</button>
+              <button type="button" class="notes-tab" data-tab="P">Plan (P)</button>
+            </div>
+
+            <textarea id="soapTextarea" class="notes-textarea" placeholder="Record charting details here..."></textarea>
+
+            <div class="notes-actions">
+              <button type="button" id="saveSoapBtn" class="btn btn-primary">💾 Save SOAP Chart Note</button>
+            </div>
+
+            <!-- Saved Notes List -->
+            <div class="saved-notes-list">
+              <h4 style="font-size:14px; font-weight:bold; color:var(--text); margin-bottom:var(--space-md);">📂 Recent Saved Charts</h4>
+              <div id="savedNotesList">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Shared Scripts -->
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/formulas.js"></script>
+  <script src="assets/js/app.js"></script>
+  
+  <!-- Simulation Script -->
+  <script src="assets/js/simulation.js"></script>
+</body>
+</html>
