@@ -3,392 +3,565 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NutriVerse — Nutrition & Dietetics Hub</title>
-  <meta name="description" content="NutriVerse is your comprehensive nutrition and dietetics portal. Plan diets, calculate clinical metrics, track daily nutrition, and master clinical case simulations.">
+  <title>NutriVerse Pro — AI-Powered Clinical Nutrition Platform</title>
+  <meta name="description" content="NutriVerse Pro is an AI-assisted clinical nutrition platform empowering Dietitian Maira Majid Rana with intelligent assessments, exchange diet planning, patient EHR, and health calculators.">
   
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥗</text></svg>">
   
-  <!-- CSS Stylesheets -->
+  <!-- Core Stylesheets -->
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/layout.css">
-  <link rel="stylesheet" href="assets/css/dashboard.css">
-  
-  <!-- Chart.js CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
-  <!-- Page Wrapper -->
-  <div class="page-wrapper">
-    
-    <!-- Sidebar Overlay for Mobile -->
-    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+  <!-- ═══════════════════════════════════════
+       STICKY NAVBAR
+       ═══════════════════════════════════════ -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="navbar-brand">
+        <div class="brand-badge">🥗</div>
+        <div class="brand-name">NutriVerse <span>Pro</span></div>
+      </a>
 
-    <!-- Sidebar Navigation -->
-    <aside id="sidebar" class="sidebar">
-      <div class="sidebar-header">
-        <a href="index.html" class="sidebar-logo">
-          <div class="logo-icon">🥗</div>
-          <div class="logo-text">Nutri<span>Verse</span></div>
-        </a>
-      </div>
+      <nav>
+        <ul class="navbar-nav">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          
+          <!-- Services Mega-Menu -->
+          <li class="nav-item-dropdown">
+            <a href="#services" class="nav-link">
+              Services <span class="dropdown-arrow">▼</span>
+            </a>
+            <div class="mega-menu">
+              <div>
+                <div class="mega-menu-column-title">Clinical Nutrition</div>
+                <a href="services/weight-loss.html" class="mega-menu-item">
+                  <div class="mega-menu-icon">⚖️</div>
+                  <div>
+                    <div class="mega-menu-title">Weight Loss</div>
+                    <div class="mega-menu-desc">Medical weight management</div>
+                  </div>
+                </a>
+                <a href="services/pcos.html" class="mega-menu-item">
+                  <div class="mega-menu-icon">🌸</div>
+                  <div>
+                    <div class="mega-menu-title">PCOS Management</div>
+                    <div class="mega-menu-desc">Hormonal & metabolic care</div>
+                  </div>
+                </a>
+                <a href="services/diabetes.html" class="mega-menu-item">
+                  <div class="mega-menu-icon">🩺</div>
+                  <div>
+                    <div class="mega-menu-title">Diabetes Care</div>
+                    <div class="mega-menu-desc">Glycemic control plans</div>
+                  </div>
+                </a>
+                <a href="services/womens-nutrition.html" class="mega-menu-item">
+                  <div class="mega-menu-icon">💖</div>
+                  <div>
+                    <div class="mega-menu-title">Women's Health</div>
+                    <div class="mega-menu-desc">Life stage & fertility care</div>
+                  </div>
+                </a>
+              </div>
+              <div>
+                <div class="mega-menu-column-title">Performance & Life Stages</div>
+                <a href="services/sports.html" class="mega-menu-item">
+                  <div class="mega-menu-icon">⚡</div>
+                  <div>
+                    <div class="mega-menu-title">Sports Nutrition</div>
+                    <div class="mega-menu-desc">Athletic performance & recovery</div>
+                  </div>
+                </a>
+                <a href="services/pregnancy.html" class="mega-menu-item">
+                  <div class="mega-menu-icon">👶</div>
+                  <div>
+                    <div class="mega-menu-title">Pregnancy Care</div>
+                    <div class="mega-menu-desc">Maternal & fetal wellness</div>
+                  </div>
+                </a>
+                <a href="services/child.html" class="mega-menu-item">
+                  <div class="mega-menu-icon">🍎</div>
+                  <div>
+                    <div class="mega-menu-title">Pediatric Nutrition</div>
+                    <div class="mega-menu-desc">Growth & picky eater guidance</div>
+                  </div>
+                </a>
+                <a href="services/senior.html" class="mega-menu-item">
+                  <div class="mega-menu-icon">🛡️</div>
+                  <div>
+                    <div class="mega-menu-title">Senior Care</div>
+                    <div class="mega-menu-desc">Geriatric metabolic maintenance</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </li>
 
-      <nav class="sidebar-nav">
-        <!-- Main Navigation Section -->
-        <div class="sidebar-nav-section">
-          <div class="sidebar-nav-title">Main</div>
-          <a href="index.html" class="nav-item">
-            <span class="nav-icon">📊</span>
-            <span>Dashboard</span>
-          </a>
-        </div>
-
-        <!-- Clinical Navigation Section -->
-        <div class="sidebar-nav-section">
-          <div class="sidebar-nav-title">Clinical Practice</div>
-          <a href="diet-planner.html" class="nav-item">
-            <span class="nav-icon">📋</span>
-            <span>Diet Planner</span>
-          </a>
-          <a href="calculators.html" class="nav-item">
-            <span class="nav-icon">🧮</span>
-            <span>Calculators</span>
-          </a>
-          <a href="simulation.html" class="nav-item">
-            <span class="nav-icon">🏥</span>
-            <span>Case Simulation</span>
-          </a>
-        </div>
-
-        <!-- Daily Tools Navigation Section -->
-        <div class="sidebar-nav-section">
-          <div class="sidebar-nav-title">Daily Tools</div>
-          <a href="meals.html" class="nav-item">
-            <span class="nav-icon">🍎</span>
-            <span>Meals & Recipes</span>
-          </a>
-          <a href="tracking.html" class="nav-item">
-            <span class="nav-icon">⏰</span>
-            <span>Daily Tracking</span>
-          </a>
-        </div>
-
-        <!-- Academic Community Navigation Section -->
-        <div class="sidebar-nav-section">
-          <div class="sidebar-nav-title">Academic Community</div>
-          <a href="portfolio.html" class="nav-item">
-            <span class="nav-icon">🎓</span>
-            <span>Student Portfolio</span>
-          </a>
-          <a href="forum.html" class="nav-item">
-            <span class="nav-icon">💬</span>
-            <span>Community Forum</span>
-          </a>
-          <a href="leaderboard.html" class="nav-item">
-            <span class="nav-icon">🏆</span>
-            <span>Leaderboard</span>
-          </a>
-        </div>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="calculators.html" class="nav-link">Calculators</a></li>
+          <li><a href="patient-dashboard.html" class="nav-link">Portal</a></li>
+        </ul>
       </nav>
 
-      <!-- Sidebar User Profile Footer -->
-      <div class="sidebar-footer">
-        <div class="sidebar-user" onclick="window.location.href='portfolio.html'">
-          <div class="avatar user-display-avatar">TK</div>
-          <div class="user-info">
-            <div class="user-name user-display-name">Talha Khan</div>
-            <div class="user-role user-display-role">Nutrition Student</div>
-          </div>
-        </div>
+      <div class="navbar-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">🌙</button>
+        <a href="login.html" class="btn btn-secondary">Sign In</a>
+        <a href="patient-dashboard.html" class="btn btn-primary">Book Consultation</a>
+        <button id="mobileHamburger" class="mobile-hamburger" aria-label="Open navigation menu">☰</button>
       </div>
-    </aside>
+    </div>
+  </header>
 
-    <!-- Main Content Panel -->
-    <main class="main-content">
-      
-      <!-- Top Header -->
-      <header class="header">
-        <div class="header-left">
-          <button id="hamburgerBtn" class="hamburger" aria-label="Open Navigation Menu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-          </button>
-          <div class="page-title">Dashboard</div>
-        </div>
+  <!-- Mobile Menu Drawer -->
+  <div id="mobileDrawerOverlay" class="mobile-drawer-overlay"></div>
+  <aside id="mobileDrawer" class="mobile-drawer">
+    <div>
+      <div class="mobile-drawer-header">
+        <a href="index.html" class="navbar-brand">
+          <div class="brand-badge">🥗</div>
+          <div class="brand-name">NutriVerse <span>Pro</span></div>
+        </a>
+        <button id="closeMobileDrawer" class="mobile-drawer-close" aria-label="Close menu">✕</button>
+      </div>
+      <nav class="mobile-drawer-nav">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="services/weight-loss.html" class="nav-link">Services</a>
+        <a href="calculators.html" class="nav-link">Calculators</a>
+        <a href="patient-dashboard.html" class="nav-link">Patient Portal</a>
+        <a href="admin-dashboard.html" class="nav-link">Dietitian Portal</a>
+      </nav>
+    </div>
+    <div class="mobile-drawer-actions">
+      <a href="login.html" class="btn btn-secondary w-full">Sign In</a>
+      <a href="patient-dashboard.html" class="btn btn-primary w-full">Book Consultation</a>
+    </div>
+  </aside>
 
-        <div class="header-right">
-          <!-- Theme Toggle Switch -->
-          <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark/Light Mode"></button>
-          
-          <!-- Notifications Icon -->
-          <button class="header-icon-btn" aria-label="View Notifications">
-            <span>🔔</span>
-            <div class="notification-dot"></div>
-          </button>
-
-          <!-- Floating User Avatar -->
-          <div class="avatar user-display-avatar" onclick="window.location.href='portfolio.html'" style="cursor: pointer;">TK</div>
-        </div>
-      </header>
-
-      <!-- Main Scrollable Content Wrapper -->
-      <div class="content-wrapper">
+  <!-- ═══════════════════════════════════════
+       HERO SECTION
+       ═══════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="grid-2" style="align-items: center; gap: var(--space-3xl);">
         
-        <!-- Welcome Card Greeting -->
-        <div class="welcome-card animate-fade-in-up" style="margin-bottom: var(--space-xl);">
-          <div class="welcome-content">
-            <div class="welcome-greeting">Assalam-o-Alaikum, Dietitian</div>
-            <div class="welcome-name">Welcome back, <span class="user-welcome-name">Talha</span>!</div>
-            <p class="welcome-message">Manage patient evaluations, build custom exchange-based diets, run simulations, and keep tabs on daily nutrition logs from a single dashboard.</p>
-            <div id="welcomeDate" class="welcome-date">📅 Monday, May 25, 2026</div>
+        <!-- Left Hero -->
+        <div>
+          <span class="badge badge-primary mb-sm">🩺 AI-Powered Clinical Nutrition — Lahore, Pakistan</span>
+          <h1 class="mb-lg" style="line-height: 1.12;">
+            Transform Your Health<br><span class="text-primary">One Bite at a Time</span>
+          </h1>
+          <p style="font-size: var(--font-lg); max-width: 520px;" class="mb-xl">
+            Personalized clinical nutrition care by <strong>Dietitian Maira Majid Rana</strong>, supported by intelligent tools for evidence-based assessment, exchange diet planning, and continuous health tracking.
+          </p>
+          <div class="flex gap-md flex-wrap">
+            <a href="patient-dashboard.html" class="btn btn-primary btn-lg">Book Free Consultation</a>
+            <a href="calculators.html" class="btn btn-secondary btn-lg">Explore Calculators</a>
           </div>
-          <div class="welcome-emoji">🥗</div>
         </div>
 
-        <!-- 4-Stat Cards Row -->
-        <div class="stats-row animate-fade-in-up" style="margin-bottom: var(--space-xl); animation-delay: 0.1s;">
-          
-          <!-- Calories Card -->
-          <div class="stat-card calories glass-card">
-            <div class="stat-header">
+        <!-- Right Hero — Assessment Preview -->
+        <div>
+          <div class="assessment-card">
+            <div class="assessment-header">
               <div>
-                <div class="card-subtitle">Calories Consumed</div>
-                <div class="stat-value-row">
-                  <span id="calValue" class="card-title" style="font-size: 28px; font-weight: 800;">0</span>
-                  <span class="stat-unit">kcal</span>
-                </div>
-                <div id="calTarget" class="stat-target">/ 2,000 kcal</div>
+                <div class="assessment-label">Patient Record Assessment</div>
+                <div class="assessment-patient">Ahmed Raza — 45 yrs</div>
               </div>
-              <div class="circular-progress">
-                <svg>
-                  <circle class="progress-bg" cx="28" cy="28" r="23"></circle>
-                  <circle id="calProgressRing" class="progress-value" cx="28" cy="28" r="23" stroke="var(--primary)"></circle>
-                </svg>
-                <div id="calPercent" class="progress-text">0%</div>
+              <span class="badge badge-success">AI Clinical Support</span>
+            </div>
+
+            <div class="assessment-metrics">
+              <div class="assessment-metric">
+                <div class="assessment-metric-label">BMR (Mifflin-St Jeor)</div>
+                <div class="assessment-metric-value">1,780 <span class="assessment-metric-unit">kcal/day</span></div>
               </div>
+              <div class="assessment-metric">
+                <div class="assessment-metric-label">TDEE (Sedentary)</div>
+                <div class="assessment-metric-value text-primary">2,136 <span class="assessment-metric-unit">kcal/day</span></div>
+              </div>
+              <div class="assessment-metric">
+                <div class="assessment-metric-label">BMI Status</div>
+                <div class="assessment-metric-value" style="color: var(--warning);">27.4 <span class="assessment-metric-unit">(Overweight)</span></div>
+              </div>
+              <div class="assessment-metric">
+                <div class="assessment-metric-label">Ideal Weight (Devine)</div>
+                <div class="assessment-metric-value">68.5 <span class="assessment-metric-unit">kg</span></div>
+              </div>
+            </div>
+
+            <div class="info-box">
+              💡 <strong>Clinical Decision Support:</strong> Recommended calorie target 1,636 kcal/day (-500 kcal deficit). Macro Target: 50% Carbs, 25% Protein, 25% Fat.
             </div>
           </div>
-
-          <!-- Water Card -->
-          <div class="stat-card water glass-card">
-            <div class="stat-header">
-              <div>
-                <div class="card-subtitle">Hydration Level</div>
-                <div class="stat-value-row">
-                  <span id="waterValue" class="card-title" style="font-size: 28px; font-weight: 800;">0</span>
-                  <span class="stat-unit">glasses</span>
-                </div>
-                <div id="waterTarget" class="stat-target">/ 8 glasses</div>
-              </div>
-              <div class="circular-progress">
-                <svg>
-                  <circle class="progress-bg" cx="28" cy="28" r="23"></circle>
-                  <circle id="waterProgressRing" class="progress-value" cx="28" cy="28" r="23" stroke="var(--info)"></circle>
-                </svg>
-                <div id="waterPercent" class="progress-text">0%</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Weight Card -->
-          <div class="stat-card weight glass-card">
-            <div class="stat-header" style="flex-direction: column; align-items: stretch; justify-content: flex-start;">
-              <div class="card-subtitle">Current Weight</div>
-              <div class="stat-value-row" style="margin-bottom: var(--space-sm);">
-                <span id="weightValue" class="card-title" style="font-size: 28px; font-weight: 800;">0.0</span>
-                <span class="stat-unit">kg</span>
-              </div>
-              <div style="display: flex; align-items: center; justify-content: space-between;">
-                <span id="weightTrend" class="trend-arrow stable">➡️ Stable</span>
-                <span style="font-size: 11px; color: var(--text-muted);">Scale Sync</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- BMI Card -->
-          <div class="stat-card bmi glass-card">
-            <div class="stat-header" style="flex-direction: column; align-items: stretch; justify-content: flex-start;">
-              <div class="card-subtitle">Body Mass Index</div>
-              <div class="stat-value-row">
-                <span id="bmiValue" class="card-title" style="font-size: 28px; font-weight: 800;">0.0</span>
-                <span class="stat-unit">BMI</span>
-              </div>
-              <div>
-                <span id="bmiBadge" class="bmi-badge">Normal</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Dashboard Content Grid -->
-        <div class="dashboard-content-grid animate-fade-in-up" style="animation-delay: 0.2s;">
-          
-          <!-- Column 8 (Left Panel): Calorie & Weight charts -->
-          <div class="col-8" style="display: flex; flex-direction: column; gap: var(--space-lg);">
-            
-            <!-- Calorie Intake History -->
-            <div class="dashboard-section">
-              <h3 class="section-title"><span class="section-icon">📈</span> Calorie Intake History</h3>
-              <div class="chart-container">
-                <canvas id="calorieChart"></canvas>
-              </div>
-            </div>
-
-            <!-- Weight Trend History -->
-            <div class="dashboard-section">
-              <h3 class="section-title"><span class="section-icon">⚖️</span> Weight Tracker Trend</h3>
-              <div class="chart-container">
-                <canvas id="weightChart"></canvas>
-              </div>
-            </div>
-
-            <!-- Bottom Widgets Row -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-lg);">
-              <!-- Interactive Water Widget -->
-              <div class="dashboard-section">
-                <h3 class="section-title"><span class="section-icon">💧</span> Quick Water Tracker</h3>
-                <div class="water-tracker">
-                  <div id="waterGlasses" class="water-glasses">
-                    <!-- Rendered dynamically -->
-                  </div>
-                  <button id="addWaterBtn" class="water-add-btn">
-                    ➕ Add Custom Glass (250ml)
-                  </button>
-                </div>
-              </div>
-
-              <!-- Quick Actions Grid -->
-              <div class="dashboard-section">
-                <h3 class="section-title"><span class="section-icon">⚡</span> Quick Actions</h3>
-                <div class="quick-actions-grid">
-                  <a href="diet-planner.html" class="quick-action-btn">
-                    <div class="action-icon">📋</div>
-                    <div class="action-label">Plan Diet</div>
-                  </a>
-                  <a href="calculators.html" class="quick-action-btn">
-                    <div class="action-icon">🧮</div>
-                    <div class="action-label">Calculators</div>
-                  </a>
-                  <a href="tracking.html" class="quick-action-btn">
-                    <div class="action-icon">⏰</div>
-                    <div class="action-label">Log Metrics</div>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Recent Activities -->
-            <div class="dashboard-section">
-              <h3 class="section-title"><span class="section-icon">🔔</span> Activity Log</h3>
-              <div id="activityFeed" class="activity-feed">
-                <!-- Rendered dynamically -->
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Column 4 (Right Panel): Macro distribution, water widget, actions, feed -->
-          <div class="col-4" style="display: flex; flex-direction: column; gap: var(--space-lg);">
-            
-            <!-- Macro Split (Pie & Bars) -->
-            <div class="dashboard-section">
-              <h3 class="section-title"><span class="section-icon">🥗</span> Macro Split (Today)</h3>
-              <div class="macro-chart-container" style="margin-bottom: var(--space-lg);">
-                <div class="macro-pie-wrapper">
-                  <canvas id="macroChart"></canvas>
-                </div>
-                <div class="macro-legend">
-                  <div class="macro-legend-item">
-                    <div class="macro-legend-dot" style="background: #f59e0b;"></div>
-                    <span class="macro-legend-label">Carbs</span>
-                    <span id="carbsLegendVal" class="macro-legend-value">0g (0%)</span>
-                  </div>
-                  <div class="macro-legend-item">
-                    <div class="macro-legend-dot" style="background: #ef4444;"></div>
-                    <span class="macro-legend-label">Protein</span>
-                    <span id="proteinLegendVal" class="macro-legend-value">0g (0%)</span>
-                  </div>
-                  <div class="macro-legend-item">
-                    <div class="macro-legend-dot" style="background: #3b82f6;"></div>
-                    <span class="macro-legend-label">Fat</span>
-                    <span id="fatLegendVal" class="macro-legend-value">0g (0%)</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Macro Progress Bars -->
-              <div class="macro-list">
-                <div class="macro-item">
-                  <div class="macro-header">
-                    <span class="macro-name"><span class="macro-dot" style="background: #f59e0b;"></span>Carbs</span>
-                  </div>
-                  <div class="macro-bar">
-                    <div id="carbFill" class="macro-fill carbs" style="width: 0%;"></div>
-                  </div>
-                </div>
-                <div class="macro-item">
-                  <div class="macro-header">
-                    <span class="macro-name"><span class="macro-dot" style="background: #ef4444;"></span>Protein</span>
-                  </div>
-                  <div class="macro-bar">
-                    <div id="proteinFill" class="macro-fill protein" style="width: 0%;"></div>
-                  </div>
-                </div>
-                <div class="macro-item">
-                  <div class="macro-header">
-                    <span class="macro-name"><span class="macro-dot" style="background: #3b82f6;"></span>Fat</span>
-                  </div>
-                  <div class="macro-bar">
-                    <div id="fatFill" class="macro-fill fat" style="width: 0%;"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Diet Adherence -->
-            <div class="dashboard-section">
-              <h3 class="section-title"><span class="section-icon">🎯</span> Adherence Score</h3>
-              <div class="adherence-container">
-                <div class="adherence-ring">
-                  <svg>
-                    <circle class="ring-bg" cx="80" cy="80" r="70"></circle>
-                    <circle id="adherenceRingFill" class="ring-fill" cx="80" cy="80" r="70" stroke="var(--primary)"></circle>
-                  </svg>
-                  <div class="ring-text">
-                    <span id="adherenceValue" class="ring-value">100%</span>
-                    <span class="ring-label">Average</span>
-                  </div>
-                </div>
-                <div class="adherence-details">
-                  <div class="adherence-detail-item">
-                    <span id="todayCalDiff" class="adherence-detail-value">0 kcal</span>
-                    <span id="todayCalDiffLabel" class="adherence-detail-label">Perfect</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
         </div>
 
       </div>
-    </main>
+    </div>
+  </section>
 
-  </div>
+  <!-- ═══════════════════════════════════════
+       TRUST METRICS STRIP
+       ═══════════════════════════════════════ -->
+  <section class="section-alt" style="padding: var(--space-xl) 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="metric-strip">
+        <div class="metric-strip-item">
+          <div class="metric-strip-value">500+</div>
+          <div class="metric-strip-label">Satisfied Patients</div>
+        </div>
+        <div class="metric-strip-item">
+          <div class="metric-strip-value">4.9 ★</div>
+          <div class="metric-strip-label">Average Rating</div>
+        </div>
+        <div class="metric-strip-item">
+          <div class="metric-strip-value">95%</div>
+          <div class="metric-strip-label">Diet Compliance</div>
+        </div>
+        <div class="metric-strip-item">
+          <div class="metric-strip-value">5+ Yrs</div>
+          <div class="metric-strip-label">Clinical Practice</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <!-- Shared & App Scripts -->
+  <!-- ═══════════════════════════════════════
+       CLINICAL SPECIALIZATIONS
+       ═══════════════════════════════════════ -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-primary section-badge">SPECIALIZED CARE</span>
+        <h2 class="section-title">Clinical Nutrition Specializations</h2>
+        <p class="section-desc">Evidence-based medical nutrition therapy tailored to specific health conditions and lifestyle goals.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card card-interactive service-card">
+          <div>
+            <div class="service-card-header">
+              <div class="service-card-icon">⚖️</div>
+              <div class="service-card-title">Weight Loss</div>
+            </div>
+            <p class="service-card-desc">Structured energy deficit plans using ADA food exchange lists for sustainable weight reduction.</p>
+          </div>
+          <a href="services/weight-loss.html" class="service-card-link">Learn More →</a>
+        </div>
+
+        <div class="card card-interactive service-card">
+          <div>
+            <div class="service-card-header">
+              <div class="service-card-icon">🌸</div>
+              <div class="service-card-title">PCOS Management</div>
+            </div>
+            <p class="service-card-desc">Low glycemic load nutrition targeting insulin resistance, hormone balance, and weight control.</p>
+          </div>
+          <a href="services/pcos.html" class="service-card-link">Learn More →</a>
+        </div>
+
+        <div class="card card-interactive service-card">
+          <div>
+            <div class="service-card-header">
+              <div class="service-card-icon">🩺</div>
+              <div class="service-card-title">Diabetes Care</div>
+            </div>
+            <p class="service-card-desc">Precision carbohydrate counting and distribution for optimal HbA1c control.</p>
+          </div>
+          <a href="services/diabetes.html" class="service-card-link">Learn More →</a>
+        </div>
+
+        <div class="card card-interactive service-card">
+          <div>
+            <div class="service-card-header">
+              <div class="service-card-icon">💖</div>
+              <div class="service-card-title">Women's Nutrition</div>
+            </div>
+            <p class="service-card-desc">Targeted nutrition for menstrual wellness, prenatal prep, post-partum, and menopause.</p>
+          </div>
+          <a href="services/womens-nutrition.html" class="service-card-link">Learn More →</a>
+        </div>
+
+        <div class="card card-interactive service-card">
+          <div>
+            <div class="service-card-header">
+              <div class="service-card-icon">⚡</div>
+              <div class="service-card-title">Sports Nutrition</div>
+            </div>
+            <p class="service-card-desc">Periodized macronutrient timing for athletic performance, lean muscle gain, and recovery.</p>
+          </div>
+          <a href="services/sports.html" class="service-card-link">Learn More →</a>
+        </div>
+
+        <div class="card card-interactive service-card">
+          <div>
+            <div class="service-card-header">
+              <div class="service-card-icon">👶</div>
+              <div class="service-card-title">Pregnancy Care</div>
+            </div>
+            <p class="service-card-desc">Trimester-specific energy and micronutrient plans supporting maternal & fetal development.</p>
+          </div>
+          <a href="services/pregnancy.html" class="service-card-link">Learn More →</a>
+        </div>
+
+        <div class="card card-interactive service-card">
+          <div>
+            <div class="service-card-header">
+              <div class="service-card-icon">🍎</div>
+              <div class="service-card-title">Pediatric Nutrition</div>
+            </div>
+            <p class="service-card-desc">Growth percentile monitoring and nutrient-dense meal plans for children and adolescents.</p>
+          </div>
+          <a href="services/child.html" class="service-card-link">Learn More →</a>
+        </div>
+
+        <div class="card card-interactive service-card">
+          <div>
+            <div class="service-card-header">
+              <div class="service-card-icon">🛡️</div>
+              <div class="service-card-title">Senior Care</div>
+            </div>
+            <p class="service-card-desc">Sarcopenia prevention, bone density support, and easy-to-digest nutrition for older adults.</p>
+          </div>
+          <a href="services/senior.html" class="service-card-link">Learn More →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PLATFORM FEATURES
+       ═══════════════════════════════════════ -->
+  <section class="section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-primary section-badge">PLATFORM FEATURES</span>
+        <h2 class="section-title">Clinical SaaS Capabilities</h2>
+        <p class="section-desc">Built to streamline clinical nutrition practice, documentation, and patient engagement.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card feature-card">
+          <div class="feature-icon-wrapper">🧠</div>
+          <div class="feature-card-title">AI Clinical Assessment</div>
+          <p class="feature-card-desc">Instant calculation of BMR, TDEE, IBW, fluid needs, and clinical energy targets with decision-support oversight.</p>
+        </div>
+
+        <div class="card feature-card">
+          <div class="feature-icon-wrapper">📄</div>
+          <div class="feature-card-title">One-Click PDF Reports</div>
+          <p class="feature-card-desc">Generate professional, branded clinical diet charts and progress reports ready for patient delivery.</p>
+        </div>
+
+        <div class="card feature-card">
+          <div class="feature-icon-wrapper">📅</div>
+          <div class="feature-card-title">Smart Scheduling</div>
+          <p class="feature-card-desc">Integrated consultation booking calendar with time-slot management and appointment reminders.</p>
+        </div>
+
+        <div class="card feature-card">
+          <div class="feature-icon-wrapper">📈</div>
+          <div class="feature-card-title">Progress Analytics</div>
+          <p class="feature-card-desc">Interactive weight trends, body composition charts, and adherence tracking over multi-week care periods.</p>
+        </div>
+
+        <div class="card feature-card">
+          <div class="feature-icon-wrapper">💬</div>
+          <div class="feature-card-title">Secure Messaging</div>
+          <p class="feature-card-desc">Direct patient-to-dietitian communication channel for meal queries, updates, and encouragement.</p>
+        </div>
+
+        <div class="card feature-card">
+          <div class="feature-icon-wrapper">🔒</div>
+          <div class="feature-card-title">Privacy & Security</div>
+          <p class="feature-card-desc">Healthcare-grade security practices ensuring clinical patient records remain confidential and protected.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       ABOUT DIETITIAN
+       ═══════════════════════════════════════ -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="content-grid" style="align-items: center;">
+        <div>
+          <span class="badge badge-primary mb-sm">CLINICAL LEADERSHIP</span>
+          <h2 class="mb-lg">Meet Dietitian Maira Majid Rana</h2>
+          <p class="mb-md">
+            Dietitian Maira Majid Rana is a leading Clinical Dietitian based in <strong>Lahore, Pakistan</strong>, specializing in medical nutrition therapy, PCOS metabolic recovery, diabetic glycemic control, and weight management.
+          </p>
+          <p class="mb-xl">
+            With over 5 years of clinical practice, she combines evidence-based nutrition science with intuitive digital tools to provide compassionate, personalized nutrition plans that deliver lasting results.
+          </p>
+          
+          <div class="flex gap-xl mb-xl flex-wrap">
+            <div>
+              <div style="font-weight: var(--fw-bold); font-size: var(--font-base); color: var(--primary);">Lahore, PK</div>
+              <div style="font-size: var(--font-xs); color: var(--text-muted);">Clinical Location</div>
+            </div>
+            <div>
+              <div style="font-weight: var(--fw-bold); font-size: var(--font-base); color: var(--primary);">BSc / MSc Nutrition</div>
+              <div style="font-size: var(--font-xs); color: var(--text-muted);">Academic Credential</div>
+            </div>
+          </div>
+
+          <a href="patient-dashboard.html" class="btn btn-primary">Book Consultation with Dietitian Maira</a>
+        </div>
+
+        <div>
+          <div class="card text-center" style="padding: var(--space-2xl) var(--space-lg); background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-surface) 100%); color: #FFFFFF; border: none;">
+            <div style="font-size: 52px; margin-bottom: var(--space-md);">👩‍⚕️</div>
+            <h3 style="color: #FFFFFF; margin-bottom: var(--space-xs); font-size: var(--font-xl);">Dietitian Maira Majid Rana</h3>
+            <p style="color: #71829A; font-size: var(--font-sm); margin-bottom: var(--space-lg);">Consultant Clinical Dietitian & Nutritionist</p>
+            <div class="info-box" style="background: rgba(0,182,134,0.1); border-left-color: rgba(0,182,134,0.4); color: #A7B7CC; text-align: left;">
+              "Nutrition is not about restriction — it is about nourishing your body with the exact fuel it needs to thrive."
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FAQ
+       ═══════════════════════════════════════ -->
+  <section class="section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-primary section-badge">FAQ</span>
+        <h2 class="section-title">Got Questions? We Have Answers</h2>
+        <p class="section-desc">Everything you need to know about our clinical consultation format and diet plans.</p>
+      </div>
+
+      <div class="accordion container-narrow" style="padding: 0;">
+        
+        <div class="accordion-item active">
+          <button class="accordion-header" onclick="this.parentElement.classList.toggle('active')">
+            <span>How does the clinical consultation format work?</span>
+            <span class="accordion-icon">▼</span>
+          </button>
+          <div class="accordion-content">
+            <p>Consultations are conducted both online (via secure video call) and in-clinic in Lahore. We perform a thorough dietary recall, medical history review, anthropometric analysis, and lifestyle assessment before constructing your personalized plan.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header" onclick="this.parentElement.classList.toggle('active')">
+            <span>How are diet plans delivered to patients?</span>
+            <span class="accordion-icon">▼</span>
+          </button>
+          <div class="accordion-content">
+            <p>Your plan is delivered digitally within 24-48 hours via your personal NutriVerse Patient Portal. You can also download a clean, printable PDF copy directly from your dashboard.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header" onclick="this.parentElement.classList.toggle('active')">
+            <span>Are the diet plans suitable for conditions like PCOS or Diabetes?</span>
+            <span class="accordion-icon">▼</span>
+          </button>
+          <div class="accordion-content">
+            <p>Yes. Dietitian Maira specializes in clinical medical nutrition therapy. All plans for PCOS, Diabetes, Hypertension, or thyroid disorders are structured based on clinical guidelines (ADA, ESC) using ADA food exchange lists.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header" onclick="this.parentElement.classList.toggle('active')">
+            <span>How does AI assist in the nutritional assessment process?</span>
+            <span class="accordion-icon">▼</span>
+          </button>
+          <div class="accordion-content">
+            <p>NutriVerse Pro uses intelligent computational algorithms to instantly calculate precise metabolic rates (BMR), TDEE, macronutrient distributions, and ideal body weights. All AI recommendations are reviewed and verified by Dietitian Maira before reaching the patient.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       CTA SECTION
+       ═══════════════════════════════════════ -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-inner">
+        <h2 class="cta-title">Ready for Evidence-Based Nutrition Care?</h2>
+        <p class="cta-desc">
+          Book your consultation today with Dietitian Maira Majid Rana and start your journey toward sustainable health.
+        </p>
+        <div class="cta-actions">
+          <a href="patient-dashboard.html" class="btn btn-primary btn-lg">Book Consultation Now</a>
+          <a href="https://wa.me/923068888847" target="_blank" class="btn btn-secondary btn-lg btn-cta-secondary">
+            WhatsApp: +92 306 888 8847
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-title">NutriVerse <span>Pro</span></div>
+          <p class="footer-desc">
+            AI-powered clinical nutrition platform providing personalized medical nutrition therapy, food exchange planning, and metabolic tracking.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Services</div>
+          <ul class="footer-links">
+            <li><a href="services/weight-loss.html" class="footer-link">Weight Loss</a></li>
+            <li><a href="services/pcos.html" class="footer-link">PCOS Care</a></li>
+            <li><a href="services/diabetes.html" class="footer-link">Diabetes Nutrition</a></li>
+            <li><a href="services/womens-nutrition.html" class="footer-link">Women's Health</a></li>
+            <li><a href="services/sports.html" class="footer-link">Sports Nutrition</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Tools & Portal</div>
+          <ul class="footer-links">
+            <li><a href="calculators.html" class="footer-link">Clinical Calculators</a></li>
+            <li><a href="patient-dashboard.html" class="footer-link">Patient Portal</a></li>
+            <li><a href="admin-dashboard.html" class="footer-link">Dietitian Dashboard</a></li>
+            <li><a href="login.html" class="footer-link">Sign In</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Clinical Contact</div>
+          <div class="footer-contact-item">👤 Dietitian Maira Majid Rana</div>
+          <div class="footer-contact-item">📍 Lahore, Pakistan</div>
+          <div class="footer-contact-item">📞 +92 306 888 8847</div>
+          <div class="footer-contact-item">✉️ info@mairaclinic.com</div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 NutriVerse Pro. All Rights Reserved. Clinical Decision Support Platform.</div>
+        <div class="flex gap-md">
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core Scripts -->
   <script src="assets/js/storage.js"></script>
   <script src="assets/js/utils.js"></script>
   <script src="assets/js/toast.js"></script>
-  <script src="assets/js/charts.js"></script>
-  <script src="assets/js/formulas.js"></script>
   <script src="assets/js/app.js"></script>
-  
-  <!-- Dashboard Script -->
-  <script src="assets/js/dashboard.js"></script>
 </body>
 </html>

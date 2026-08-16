@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Portal | NutriVerse Pro</title>
+  <meta name="description" content="Personal clinical patient dashboard for diet plans, water tracking, progress charts, and appointment management.">
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+  
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="navbar-brand">
+        <div class="brand-badge">🥗</div>
+        <div class="brand-name">NutriVerse <span>Pro</span></div>
+      </a>
+
+      <nav>
+        <ul class="navbar-nav">
+          <li><a href="patient-dashboard.html" class="nav-link active">Dashboard</a></li>
+          <li><a href="diet-planner.html" class="nav-link">Diet Planner</a></li>
+          <li><a href="tracking.html" class="nav-link">Daily Tracking</a></li>
+          <li><a href="meals.html" class="nav-link">Meals & Recipes</a></li>
+          <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbar-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">🌙</button>
+        <span class="badge badge-primary">Patient Mode</span>
+        <a href="login.html" class="btn btn-ghost">Sign Out</a>
+        <button id="mobileHamburger" class="mobile-hamburger" aria-label="Open navigation menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="mobileDrawerOverlay" class="mobile-drawer-overlay"></div>
+  <aside id="mobileDrawer" class="mobile-drawer">
+    <div>
+      <div class="mobile-drawer-header">
+        <a href="index.html" class="navbar-brand">
+          <div class="brand-badge">🥗</div>
+          <div class="brand-name">NutriVerse <span>Pro</span></div>
+        </a>
+        <button id="closeMobileDrawer" class="mobile-drawer-close" aria-label="Close menu">✕</button>
+      </div>
+      <nav class="mobile-drawer-nav">
+        <a href="patient-dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="diet-planner.html" class="nav-link">Diet Planner</a>
+        <a href="tracking.html" class="nav-link">Daily Tracking</a>
+        <a href="meals.html" class="nav-link">Meals & Recipes</a>
+        <a href="portfolio.html" class="nav-link">Portfolio</a>
+      </nav>
+    </div>
+    <div class="mobile-drawer-actions">
+      <a href="login.html" class="btn btn-secondary w-full">Sign Out</a>
+    </div>
+  </aside>
+
+  <!-- Main Content Workspace -->
+  <main class="section-sm">
+    <div class="container">
+      
+      <!-- Welcome Header -->
+      <div class="dashboard-header">
+        <div class="dashboard-header-inner">
+          <div>
+            <span class="badge badge-primary mb-xs">PATIENT CARE PORTAL</span>
+            <h1>Assalam-o-Alaikum, <span class="user-welcome-name">Talha</span> 👋</h1>
+            <p>Clinical Care Plan by <strong>Dietitian Maira Majid Rana</strong></p>
+          </div>
+          <div class="dashboard-header-actions">
+            <a href="diet-planner.html" class="btn btn-primary">View Diet Plan</a>
+            <a href="tracking.html" class="btn btn-secondary btn-cta-secondary">Log Daily Metrics</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Stat Cards Row -->
+      <div class="stats-row">
+        
+        <div class="card stat-card">
+          <div>
+            <div class="stat-title">Calories Consumed</div>
+            <div class="stat-value"><span id="calValue">1,450</span> <span style="font-size: var(--font-xs); color: var(--text-muted); font-weight: var(--fw-regular);">/ 1,800 kcal</span></div>
+            <div class="stat-subtitle text-primary">80% of Daily Target</div>
+          </div>
+          <div class="stat-icon">🔥</div>
+        </div>
+
+        <div class="card stat-card">
+          <div>
+            <div class="stat-title">Hydration Level</div>
+            <div class="stat-value"><span id="waterValue">6</span> <span style="font-size: var(--font-xs); color: var(--text-muted); font-weight: var(--fw-regular);">/ 8 glasses</span></div>
+            <div class="stat-subtitle text-primary">1.5 L (75%)</div>
+          </div>
+          <div class="stat-icon">💧</div>
+        </div>
+
+        <div class="card stat-card">
+          <div>
+            <div class="stat-title">Current Weight</div>
+            <div class="stat-value"><span id="weightValue">72.4</span> <span style="font-size: var(--font-xs); color: var(--text-muted); font-weight: var(--fw-regular);">kg</span></div>
+            <div class="stat-subtitle text-primary">⬇️ -1.2 kg this month</div>
+          </div>
+          <div class="stat-icon">⚖️</div>
+        </div>
+
+        <div class="card stat-card">
+          <div>
+            <div class="stat-title">Body Mass Index</div>
+            <div class="stat-value"><span id="bmiValue">23.6</span></div>
+            <div class="stat-subtitle"><span class="badge badge-success">Normal Range</span></div>
+          </div>
+          <div class="stat-icon">🩺</div>
+        </div>
+
+      </div>
+
+      <!-- Dashboard Grid -->
+      <div class="content-grid">
+        
+        <!-- Left Column -->
+        <div class="flex flex-col gap-lg">
+          
+          <!-- Upcoming Consultation -->
+          <div class="card">
+            <div class="flex justify-between items-center mb-md">
+              <h3 style="font-size: var(--font-lg);">📅 Upcoming Consultation</h3>
+              <span class="badge badge-info">Confirmed</span>
+            </div>
+            <div class="flex items-center gap-md" style="padding: var(--space-md); background: var(--bg-secondary); border-radius: var(--radius-md);">
+              <div style="font-size: 32px;">👩‍⚕️</div>
+              <div>
+                <div style="font-weight: var(--fw-bold); font-size: var(--font-base);">Dietitian Maira Majid Rana</div>
+                <div style="font-size: var(--font-sm); color: var(--text-muted);">Follow-Up Clinical Assessment & Progress Review</div>
+                <div style="font-size: var(--font-xs); color: var(--primary); font-weight: var(--fw-semibold); margin-top: 4px;">📅 Thursday, May 28, 2026 at 04:00 PM PKT</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Charts -->
+          <div class="card">
+            <h3 style="font-size: var(--font-lg); margin-bottom: var(--space-lg);">📈 Calorie & Weight Trend History</h3>
+            <div class="chart-container">
+              <canvas id="calorieChart"></canvas>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column -->
+        <div class="flex flex-col gap-lg">
+          
+          <!-- Quick Water Logger -->
+          <div class="card">
+            <h3 style="font-size: var(--font-base); margin-bottom: var(--space-xs);">💧 Quick Water Logger</h3>
+            <p style="font-size: var(--font-xs); color: var(--text-muted); margin-bottom: var(--space-md);">Tap to add a 250ml glass of water:</p>
+            <div id="waterGlassesGrid" class="flex gap-xs flex-wrap mb-md">
+              <span style="font-size: 24px; cursor: pointer;">🥛</span>
+              <span style="font-size: 24px; cursor: pointer;">🥛</span>
+              <span style="font-size: 24px; cursor: pointer;">🥛</span>
+              <span style="font-size: 24px; cursor: pointer;">🥛</span>
+              <span style="font-size: 24px; cursor: pointer;">🥛</span>
+              <span style="font-size: 24px; opacity: 0.3; cursor: pointer;">🥛</span>
+              <span style="font-size: 24px; opacity: 0.3; cursor: pointer;">🥛</span>
+              <span style="font-size: 24px; opacity: 0.3; cursor: pointer;">🥛</span>
+            </div>
+            <button class="btn btn-primary w-full" onclick="addWaterGlass()">+ Add Glass (250ml)</button>
+          </div>
+
+          <!-- Today's Macro Split -->
+          <div class="card">
+            <h3 style="font-size: var(--font-base); margin-bottom: var(--space-md);">🥗 Today's Macro Split</h3>
+            <div class="macro-list">
+              <div class="macro-item">
+                <div class="macro-header">
+                  <span class="macro-name"><span class="macro-dot" style="background: #F59E0B;"></span> Carbohydrates (50%)</span>
+                  <span class="macro-values"><span>225g</span> Target</span>
+                </div>
+                <div class="macro-bar"><div class="macro-fill carbs" style="width: 75%;"></div></div>
+              </div>
+
+              <div class="macro-item">
+                <div class="macro-header">
+                  <span class="macro-name"><span class="macro-dot" style="background: var(--danger);"></span> Protein (25%)</span>
+                  <span class="macro-values"><span>112g</span> Target</span>
+                </div>
+                <div class="macro-bar"><div class="macro-fill protein" style="width: 80%;"></div></div>
+              </div>
+
+              <div class="macro-item">
+                <div class="macro-header">
+                  <span class="macro-name"><span class="macro-dot" style="background: #3B82F6;"></span> Fat (25%)</span>
+                  <span class="macro-values"><span>50g</span> Target</span>
+                </div>
+                <div class="macro-bar"><div class="macro-fill fat" style="width: 65%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer-compact">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 NutriVerse Pro. Patient Clinical Portal.</div>
+        <div><a href="index.html" class="footer-link">Back to Public Site</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/formulas.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script>
+    function addWaterGlass() {
+      const el = document.getElementById('waterValue');
+      if (!el) return;
+      let current = parseInt(el.textContent) || 0;
+      if (current < 12) {
+        current += 1;
+        el.textContent = current;
+        if (typeof Toast !== 'undefined') Toast.success('Added 250ml water glass!');
+      }
+    }
+  </script>
+</body>
+</html>

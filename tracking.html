@@ -3,438 +3,108 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daily Tracking | NutriVerse</title>
-  
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥗</text></svg>">
-  
-  <!-- CSS Stylesheets -->
+  <title>Daily Tracking | NutriVerse Pro</title>
+  <meta name="description" content="Daily calorie, water, weight, sleep, and exercise tracking for NutriVerse Pro patients.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⏰</text></svg>">
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/tracking.css">
-  
-  <!-- Chart.js CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-
-  <!-- Page Wrapper -->
-  <div class="page-wrapper">
-    
-    <!-- Sidebar Overlay for Mobile -->
-    <div id="sidebarOverlay" class="sidebar-overlay"></div>
-
-    <!-- Sidebar Navigation -->
-    <aside id="sidebar" class="sidebar">
-      <div class="sidebar-header">
-        <a href="index.html" class="sidebar-logo">
-          <div class="logo-icon">🥗</div>
-          <div class="logo-text">Nutri<span>Verse</span></div>
-        </a>
-      </div>
-
-      <nav class="sidebar-nav">
-        <!-- Main Navigation Section -->
-        <div class="sidebar-nav-section">
-          <div class="sidebar-nav-title">Main</div>
-          <a href="index.html" class="nav-item">
-            <span class="nav-icon">📊</span>
-            <span>Dashboard</span>
-          </a>
-        </div>
-
-        <!-- Clinical Practice Section -->
-        <div class="sidebar-nav-section">
-          <div class="sidebar-nav-title">Clinical Practice</div>
-          <a href="diet-planner.html" class="nav-item">
-            <span class="nav-icon">📋</span>
-            <span>Diet Planner</span>
-          </a>
-          <a href="calculators.html" class="nav-item">
-            <span class="nav-icon">🧮</span>
-            <span>Calculators</span>
-          </a>
-          <a href="simulation.html" class="nav-item">
-            <span class="nav-icon">🏥</span>
-            <span>Case Simulation</span>
-          </a>
-        </div>
-
-        <!-- Daily Tools Section -->
-        <div class="sidebar-nav-section">
-          <div class="sidebar-nav-title">Daily Tools</div>
-          <a href="meals.html" class="nav-item">
-            <span class="nav-icon">🍎</span>
-            <span>Meals & Recipes</span>
-          </a>
-          <a href="tracking.html" class="nav-item active">
-            <span class="nav-icon">⏰</span>
-            <span>Daily Tracking</span>
-          </a>
-        </div>
-
-        <!-- Academic Community Section -->
-        <div class="sidebar-nav-section">
-          <div class="sidebar-nav-title">Academic Community</div>
-          <a href="portfolio.html" class="nav-item">
-            <span class="nav-icon">🎓</span>
-            <span>Student Portfolio</span>
-          </a>
-          <a href="forum.html" class="nav-item">
-            <span class="nav-icon">💬</span>
-            <span>Community Forum</span>
-          </a>
-          <a href="leaderboard.html" class="nav-item">
-            <span class="nav-icon">🏆</span>
-            <span>Leaderboard</span>
-          </a>
-        </div>
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="navbar-brand">
+        <div class="brand-badge">🥗</div>
+        <div class="brand-name">NutriVerse <span>Pro</span></div>
+      </a>
+      <nav>
+        <ul class="navbar-nav">
+          <li><a href="patient-dashboard.html" class="nav-link">Portal</a></li>
+          <li><a href="diet-planner.html" class="nav-link">Diet Planner</a></li>
+          <li><a href="tracking.html" class="nav-link active">Tracking</a></li>
+          <li><a href="meals.html" class="nav-link">Meals</a></li>
+          <li><a href="calculators.html" class="nav-link">Calculators</a></li>
+        </ul>
       </nav>
+      <div class="navbar-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">🌙</button>
+        <a href="login.html" class="btn btn-secondary">Sign In</a>
+        <button id="mobileHamburger" class="mobile-hamburger" aria-label="Open navigation menu">☰</button>
+      </div>
+    </div>
+  </header>
 
-      <!-- Sidebar User Profile Footer -->
-      <div class="sidebar-footer">
-        <div class="sidebar-user" onclick="window.location.href='portfolio.html'">
-          <div class="avatar user-display-avatar">TK</div>
-          <div class="user-info">
-            <div class="user-name user-display-name">Talha Khan</div>
-            <div class="user-role user-display-role">Nutrition Student</div>
-          </div>
+  <!-- Mobile Menu Drawer -->
+  <div id="mobileDrawerOverlay" class="mobile-drawer-overlay"></div>
+  <aside id="mobileDrawer" class="mobile-drawer">
+    <div>
+      <div class="mobile-drawer-header">
+        <a href="index.html" class="navbar-brand">
+          <div class="brand-badge">🥗</div>
+          <div class="brand-name">NutriVerse <span>Pro</span></div>
+        </a>
+        <button id="closeMobileDrawer" class="mobile-drawer-close" aria-label="Close menu">✕</button>
+      </div>
+      <nav class="mobile-drawer-nav">
+        <a href="patient-dashboard.html" class="nav-link">Portal</a>
+        <a href="diet-planner.html" class="nav-link">Diet Planner</a>
+        <a href="tracking.html" class="nav-link active">Tracking</a>
+        <a href="meals.html" class="nav-link">Meals</a>
+        <a href="calculators.html" class="nav-link">Calculators</a>
+      </nav>
+    </div>
+    <div class="mobile-drawer-actions">
+      <a href="login.html" class="btn btn-secondary w-full">Sign In</a>
+    </div>
+  </aside>
+
+  <main class="section-sm">
+    <div class="container">
+      <div class="card mb-xl">
+        <span class="badge badge-primary mb-xs">PATIENT METRICS</span>
+        <h2>Daily Health & Nutrition Log</h2>
+        <p style="margin-bottom: 0;">Log your meals, hydration, scale weight, sleep, and physical activity for clinical review.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div style="font-size: 32px; margin-bottom: var(--space-sm);">🍎</div>
+          <h3 style="font-size: var(--font-lg); margin-bottom: var(--space-xs);">Meal Intake</h3>
+          <p style="font-size: var(--font-sm); color: var(--text-secondary); margin-bottom: var(--space-lg);">Log breakfast, lunch, dinner, and snacks.</p>
+          <button class="btn btn-primary w-full" onclick="if(typeof Toast !== 'undefined') Toast.success('Meal log ready')">Log Meal</button>
+        </div>
+
+        <div class="card">
+          <div style="font-size: 32px; margin-bottom: var(--space-sm);">💧</div>
+          <h3 style="font-size: var(--font-lg); margin-bottom: var(--space-xs);">Water Intake</h3>
+          <p style="font-size: var(--font-sm); color: var(--text-secondary); margin-bottom: var(--space-lg);">Log glasses of water consumed today.</p>
+          <button class="btn btn-primary w-full" onclick="if(typeof Toast !== 'undefined') Toast.success('Added 250ml water')">+ 250ml Glass</button>
+        </div>
+
+        <div class="card">
+          <div style="font-size: 32px; margin-bottom: var(--space-sm);">⚖️</div>
+          <h3 style="font-size: var(--font-lg); margin-bottom: var(--space-xs);">Scale Weight</h3>
+          <p style="font-size: var(--font-sm); color: var(--text-secondary); margin-bottom: var(--space-lg);">Record morning fasting weight.</p>
+          <button class="btn btn-secondary w-full" onclick="if(typeof Toast !== 'undefined') Toast.info('Weight logger ready')">Log Weight</button>
         </div>
       </div>
-    </aside>
+    </div>
+  </main>
 
-    <!-- Main Content Panel -->
-    <main class="main-content">
-      
-      <!-- Top Header -->
-      <header class="header">
-        <div class="header-left">
-          <button id="hamburgerBtn" class="hamburger" aria-label="Open Navigation Menu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-          </button>
-          <div class="page-title">Daily Tracking</div>
-        </div>
-
-        <div class="header-right">
-          <!-- Theme Toggle Switch -->
-          <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark/Light Mode"></button>
-          
-          <!-- Notifications Icon -->
-          <button class="header-icon-btn" aria-label="View Notifications">
-            <span>🔔</span>
-            <div class="notification-dot"></div>
-          </button>
-
-          <!-- Floating User Avatar -->
-          <div class="avatar user-display-avatar" onclick="window.location.href='portfolio.html'" style="cursor: pointer;">TK</div>
-        </div>
-      </header>
-
-      <!-- Main Scrollable Content Wrapper -->
-      <div class="content-wrapper">
-        
-        <!-- Date Navigation Bar -->
-        <div class="date-nav">
-          <button id="prevDateBtn" class="date-nav-btn" aria-label="Previous Day">◀</button>
-          <div class="date-picker-wrapper">
-            <input type="date" id="trackDate">
-            <span id="todayBadge" class="today-badge" style="display: none;">Today</span>
-          </div>
-          <button id="nextDateBtn" class="date-nav-btn" aria-label="Next Day">▶</button>
-        </div>
-
-        <!-- Tracking Grid Layout -->
-        <div class="tracking-grid">
-          
-          <!-- Card 1: Calorie Tracker -->
-          <section class="tracker-card glass-card">
-            <div class="tracker-card-header">
-              <h2 class="tracker-card-title"><span class="tracker-icon">🔥</span> Calorie Tracker</h2>
-              <span class="tracker-card-badge">Daily Log</span>
-            </div>
-            
-            <div class="calorie-summary">
-              <div class="calorie-stat target">
-                <div id="calTargetNum" class="stat-number">2000</div>
-                <div class="stat-label">Target (kcal)</div>
-              </div>
-              <div class="calorie-stat consumed">
-                <div id="calConsumedNum" class="stat-number">0</div>
-                <div class="stat-label">Consumed</div>
-              </div>
-              <div class="calorie-stat remaining">
-                <div id="calRemainingNum" class="stat-number">2000</div>
-                <div id="calRemainingLabel" class="stat-label">Remaining</div>
-              </div>
-            </div>
-
-            <div class="calorie-progress">
-              <div class="progress-info">
-                <span id="calProgressPct">0% completed</span>
-              </div>
-              <div class="progress" style="height: 8px; background: var(--border-light); border-radius: 4px; overflow: hidden;">
-                <div id="calProgressBar" class="progress-bar" style="width: 0%; height: 100%; background: var(--primary); transition: width 0.4s ease;"></div>
-              </div>
-            </div>
-
-            <!-- Add Meal Form -->
-            <form id="addMealForm" class="meal-form">
-              <div class="form-group">
-                <label class="form-label" for="mealNameInput">Meal Description</label>
-                <input type="text" id="mealNameInput" class="form-control" placeholder="e.g. Egg Paratha" required>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="mealCalInput">Calories</label>
-                <input type="number" id="mealCalInput" class="form-control" placeholder="kcal" required min="1">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="mealCarbsInput">Carbs (g)</label>
-                <input type="number" id="mealCarbsInput" class="form-control" placeholder="g" min="0">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="mealProteinInput">Protein (g)</label>
-                <input type="number" id="mealProteinInput" class="form-control" placeholder="g" min="0">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="mealFatInput">Fat (g)</label>
-                <input type="number" id="mealFatInput" class="form-control" placeholder="g" min="0">
-              </div>
-              <button type="submit" class="btn btn-primary">Add</button>
-            </form>
-
-            <!-- Meal Log Table -->
-            <div class="meal-log">
-              <table class="table">
-                <thead>
-                  <tr>
-                    <th>Meal Item</th>
-                    <th>Calories</th>
-                    <th>Carbs</th>
-                    <th>Protein</th>
-                    <th>Fat</th>
-                    <th>Time</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody id="mealLogBody">
-                  <!-- Logged meals appear here -->
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <!-- Card 2: Water Tracker -->
-          <section class="tracker-card glass-card">
-            <div class="tracker-card-header">
-              <h2 class="tracker-card-title"><span class="tracker-icon">💧</span> Water Tracker</h2>
-              <span class="tracker-card-badge">Hydration</span>
-            </div>
-            
-            <div class="water-content">
-              <!-- Water Glasses Grid -->
-              <div id="waterGlassesGrid" class="water-glasses">
-                <!-- Generated by JS -->
-              </div>
-              
-              <div class="water-stats">
-                <div class="water-count">
-                  <div id="waterCountVal" class="count-value">0</div>
-                  <div class="count-label">Glasses Logged</div>
-                </div>
-                
-                <div class="progress-ring-container">
-                  <svg width="140" height="140">
-                    <circle class="ring-bg" cx="70" cy="70" r="60" stroke="var(--border-light)" stroke-width="8" fill="transparent"></circle>
-                    <circle id="waterRingFill" class="ring-fill" cx="70" cy="70" r="60" stroke="var(--info)" stroke-width="8" fill="transparent" stroke-linecap="round" transform="rotate(-90 70 70)"></circle>
-                  </svg>
-                  <div class="ring-label">
-                    <div id="waterRingPct" class="ring-percent">0%</div>
-                    <div id="waterTargetVal" class="ring-text">/ 8 glasses</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- Card 3: Sleep Tracker -->
-          <section class="tracker-card glass-card">
-            <div class="tracker-card-header">
-              <h2 class="tracker-card-title"><span class="tracker-icon">😴</span> Sleep Tracker</h2>
-              <span class="tracker-card-badge">Recovery</span>
-            </div>
-
-            <div class="sleep-today-display">
-              <div id="sleepTodayVal" class="sleep-today-value">0 hrs</div>
-              <div>
-                <div class="sleep-today-label">Sleep Quality</div>
-                <div id="sleepQualityDisplay" class="sleep-quality-display">☆☆☆☆☆</div>
-              </div>
-            </div>
-
-            <form id="sleepForm" class="sleep-form">
-              <div class="form-group">
-                <label class="form-label" for="sleepHoursInput">Hours Slept</label>
-                <input type="number" step="0.1" id="sleepHoursInput" class="form-control" placeholder="e.g. 7.5" required min="0" max="24">
-              </div>
-              
-              <div class="form-group">
-                <label class="form-label">Sleep Quality Rating</label>
-                <div class="star-rating">
-                  <input type="radio" id="star5" name="sleepRating" value="5">
-                  <label for="star5" title="5 stars">★</label>
-                  <input type="radio" id="star4" name="sleepRating" value="4">
-                  <label for="star4" title="4 stars">★</label>
-                  <input type="radio" id="star3" name="sleepRating" value="3">
-                  <label for="star3" title="3 stars">★</label>
-                  <input type="radio" id="star2" name="sleepRating" value="2">
-                  <label for="star2" title="2 stars">★</label>
-                  <input type="radio" id="star1" name="sleepRating" value="1">
-                  <label for="star1" title="1 star">★</label>
-                </div>
-              </div>
-              
-              <button type="submit" class="btn btn-primary">Save Log</button>
-            </form>
-          </section>
-
-          <!-- Card 4: Exercise Tracker -->
-          <section class="tracker-card glass-card">
-            <div class="tracker-card-header">
-              <h2 class="tracker-card-title"><span class="tracker-icon">🏃</span> Exercise Tracker</h2>
-              <span class="tracker-card-badge">Fitness</span>
-            </div>
-
-            <form id="addExerciseForm" class="exercise-form">
-              <div class="form-group">
-                <label class="form-label" for="exerciseTypeSelect">Exercise Type</label>
-                <select id="exerciseTypeSelect" class="form-control">
-                  <option value="Walking">Walking</option>
-                  <option value="Jogging">Jogging</option>
-                  <option value="Gym">Gym/Weight Training</option>
-                  <option value="Yoga">Yoga/Stretching</option>
-                  <option value="Swimming">Swimming</option>
-                  <option value="Cycling">Cycling</option>
-                  <option value="Other">Other Active Exercise</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="exerciseMinInput">Duration (minutes)</label>
-                <input type="number" id="exerciseMinInput" class="form-control" placeholder="mins" required min="1">
-              </div>
-              <button type="submit" class="btn btn-primary">Add</button>
-            </form>
-
-            <div class="calories-estimate">
-              ℹ️ Calories burned are estimated based on duration and exercise type.
-            </div>
-
-            <!-- Active Exercise List -->
-            <div id="exerciseLogList" class="exercise-log">
-              <!-- Logs populated by JS -->
-            </div>
-
-            <!-- Total Exercise Summary -->
-            <div id="exerciseTotalSection" class="exercise-total" style="display: none;">
-              <span>Total Active Time: <span id="exerciseTotalMin">0 mins</span></span>
-              <span>Est. Burned: <span id="exerciseTotalKcal">0 kcal</span></span>
-            </div>
-          </section>
-
-          <!-- Card 5: Weight Tracker -->
-          <section class="tracker-card glass-card">
-            <div class="tracker-card-header">
-              <h2 class="tracker-card-title"><span class="tracker-icon">⚖️</span> Weight Tracker</h2>
-              <span class="tracker-card-badge">Anthropometrics</span>
-            </div>
-
-            <div class="weight-display">
-              <div class="weight-current">
-                <span id="weightTodayVal" class="weight-value">Not recorded</span>
-              </div>
-              <div id="weightTrendBadge" class="weight-trend stable">
-                <span class="trend-arrow">➡️</span> Stable
-              </div>
-            </div>
-
-            <form id="weightForm" class="weight-form">
-              <div class="form-group">
-                <label class="form-label" for="weightInput">Record Weight (kg)</label>
-                <input type="number" step="0.1" id="weightInput" class="form-control" placeholder="e.g. 72.5" required min="20" max="300">
-              </div>
-              <button type="submit" class="btn btn-primary">Record</button>
-            </form>
-          </section>
-
-          <!-- Section 6: Analytics & Graphs (Full Width) -->
-          <section class="analytics-section tracker-card glass-card">
-            <div class="tracker-card-header">
-              <h2 class="tracker-card-title"><span class="tracker-icon">📊</span> Progress Analytics</h2>
-              <span class="tracker-card-badge">7-Day Averages</span>
-            </div>
-
-            <!-- 7-Day Stats Summary -->
-            <div class="analytics-summary">
-              <div class="analytics-stat calories">
-                <div class="stat-icon-bg">🔥</div>
-                <div id="avgCalVal" class="stat-value">0 kcal</div>
-                <div class="stat-label">Avg Calories</div>
-              </div>
-              
-              <div class="analytics-stat water">
-                <div class="stat-icon-bg">💧</div>
-                <div id="avgWaterVal" class="stat-value">0 glasses</div>
-                <div class="stat-label">Avg Water</div>
-              </div>
-
-              <div class="analytics-stat sleep">
-                <div class="stat-icon-bg">😴</div>
-                <div id="avgSleepVal" class="stat-value">0 hrs</div>
-                <div class="stat-label">Avg Sleep</div>
-              </div>
-
-              <div class="analytics-stat exercise">
-                <div class="stat-icon-bg">🏃</div>
-                <div id="totalExerciseVal" class="stat-value">0 mins</div>
-                <div class="stat-label">Total Active Time</div>
-              </div>
-            </div>
-
-            <!-- Analytics Charts Grid -->
-            <div class="analytics-charts">
-              <div class="analytics-chart-card">
-                <h3 class="chart-title">Weekly Calories Consumed vs Target</h3>
-                <div class="chart-container">
-                  <canvas id="analyticsCalChart"></canvas>
-                </div>
-              </div>
-
-              <div class="analytics-chart-card">
-                <h3 class="chart-title">30-Day Weight History</h3>
-                <div class="chart-container">
-                  <canvas id="analyticsWeightChart"></canvas>
-                </div>
-              </div>
-            </div>
-          </section>
-
-        </div> <!-- End Tracking Grid -->
-
+  <footer class="footer-compact">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 NutriVerse Pro. Dietitian Maira Majid Rana.</div>
+        <div><a href="index.html" class="footer-link">Back to Home</a></div>
       </div>
-    </main>
+    </div>
+  </footer>
 
-  </div>
-
-  <!-- Shared Scripts -->
   <script src="assets/js/storage.js"></script>
   <script src="assets/js/utils.js"></script>
   <script src="assets/js/toast.js"></script>
-  <script src="assets/js/charts.js"></script>
-  <script src="assets/js/formulas.js"></script>
   <script src="assets/js/app.js"></script>
-  
-  <!-- Page Specific Script -->
-  <script src="assets/js/tracking.js"></script>
 </body>
 </html>

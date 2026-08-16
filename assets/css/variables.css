@@ -1,177 +1,165 @@
 /* ============================================
-   NutriVerse — Design Tokens
+   NutriVerse Pro — Clinical Design System Tokens
+   v2.0 — Complete Product-Wide Overhaul
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
-  /* ── Primary Palette (Healthfirst Green) ── */
-  --primary: #7ab730;
-  --primary-hover: #659a27;
-  --primary-light: #dcedc8;
-  --primary-lighter: #f1f8e9;
-  --primary-dark: #558b2f;
-  --primary-gradient: linear-gradient(135deg, #7ab730 0%, #8bc34a 100%);
-  --primary-gradient-hover: linear-gradient(135deg, #659a27 0%, #7ab730 100%);
+  /* ── Light Mode Palette ── */
+  --bg: #F7F8FA;
+  --bg-secondary: #EFF1F5;
+  --surface: #FFFFFF;
+  --surface-hover: #F5F6F8;
+  --surface-elevated: #FFFFFF;
+  --surface-glass: rgba(255, 255, 255, 0.92);
+  --border: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(148, 163, 184, 0.32);
+  --border-light: rgba(148, 163, 184, 0.10);
 
-  /* ── Accent Colors ── */
-  --accent-teal: #4db6ac;
-  --accent-emerald: #81c784;
-  --accent-lime: #aed581;
-  --accent-violet: #ba68c8;
-  --accent-rose: #e57373;
-  --accent-amber: #ffb74d;
+  /* ── Brand Colors ── */
+  --primary: #00B686;
+  --primary-hover: #00A378;
+  --primary-light: #DFFAF1;
+  --primary-lighter: rgba(0, 182, 134, 0.08);
+  --primary-gradient: linear-gradient(135deg, #00B686 0%, #00D39A 100%);
+  --navy-deep: #07111F;
+  --navy-surface: #0D1728;
+  --navy-elevated: #111D30;
+  --navy-soft: #16243A;
+
+  /* ── Text Colors (Light Mode) ── */
+  --text: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --text-inverse: #F8FAFC;
+  --text-on-primary: #FFFFFF;
 
   /* ── Semantic Colors ── */
-  --success: #66bb6a;
-  --success-bg: #e8f5e9;
-  --warning: #ffa726;
-  --warning-bg: #fff3e0;
-  --danger: #ef5350;
-  --danger-bg: #ffebee;
-  --info: #29b6f6;
-  --info-bg: #e1f5fe;
+  --success: #10B981;
+  --success-bg: #DFFAF1;
+  --warning: #F59E0B;
+  --warning-bg: #FEF3C7;
+  --danger: #EF4444;
+  --danger-bg: #FEE2E2;
+  --info: #3B82F6;
+  --info-bg: #DBEAFE;
 
-  /* ── Surface & Background ── */
-  --bg: #fdfdfd;
-  --bg-secondary: #f4f7f6;
-  --surface: #ffffff;
-  --surface-hover: #f9fbf9;
-  --surface-glass: rgba(255, 255, 255, 0.85);
-  --surface-glass-strong: rgba(255, 255, 255, 0.95);
-  --border: #e0e6ed;
-  --border-light: #f1f4f8;
-  --divider: #ecf0f3;
+  /* ── Typography Scale ── */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Manrope', 'Inter', sans-serif;
+  --font-xs: 0.75rem;    /* 12px */
+  --font-sm: 0.8125rem;  /* 13px */
+  --font-base: 0.9375rem;/* 15px */
+  --font-lg: 1.0625rem;  /* 17px */
+  --font-xl: 1.25rem;    /* 20px */
+  --font-2xl: 1.5rem;    /* 24px */
+  --font-3xl: 1.875rem;  /* 30px */
+  --font-4xl: 2.5rem;    /* 40px */
+  --font-5xl: 3.25rem;   /* 52px */
 
-  /* ── Text ── */
-  --text: #333333;
-  --text-secondary: #666666;
-  --text-muted: #999999;
-  --text-inverse: #ffffff;
-  --text-on-primary: #ffffff;
-
-  /* ── Typography ── */
-  --font-family: 'Poppins', sans-serif;
-  --font-heading: 'Nunito', 'Poppins', sans-serif;
-  --font-xs: 0.75rem;
-  --font-sm: 0.875rem;
-  --font-base: 1rem;
-  --font-lg: 1.125rem;
-  --font-xl: 1.25rem;
-  --font-2xl: 1.5rem;
-  --font-3xl: 2rem;
-  --font-4xl: 2.5rem;
-  --font-5xl: 3rem;
-  --line-height: 1.7;
-  --line-height-tight: 1.3;
   --line-height-heading: 1.2;
-  --letter-spacing: 0em;
-  --letter-spacing-tight: -0.01em;
+  --line-height-body: 1.65;
+  --line-height-tight: 1.3;
+  --line-height: 1.6;
 
   /* ── Font Weights ── */
-  --fw-light: 300;
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
   --fw-bold: 700;
   --fw-extrabold: 800;
 
-  /* ── Spacing ── */
-  --space-xs: 0.35rem;
-  --space-sm: 0.75rem;
-  --space-md: 1.25rem;
-  --space-lg: 1.75rem;
-  --space-xl: 2.5rem;
-  --space-2xl: 3.5rem;
-  --space-3xl: 5rem;
+  /* ── Spacing Grid (4px base) ── */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 80px;
+  --space-5xl: 96px;
+  --space-6xl: 120px;
 
-  /* ── Border Radius (Healthfirst relies on softer borders) ── */
-  --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-lg: 20px;
-  --radius-xl: 24px;
-  --radius-2xl: 32px;
+  /* ── Section Spacing ── */
+  --section-py: var(--space-4xl);
+  --section-py-sm: var(--space-3xl);
+
+  /* ── Layout Widths ── */
+  --container-max: 1280px;
+  --container-narrow: 900px;
+  --container-wide: 1400px;
+  --header-height: 72px;
+  --sidebar-width: 260px;
+
+  /* ── Radius System ── */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
   --radius-full: 9999px;
 
-  /* ── Shadows (Softer, organic shadows) ── */
-  --shadow-xs: 0 2px 4px rgba(0, 0, 0, 0.02);
-  --shadow-sm: 0 4px 8px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 8px 16px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.08);
-  --shadow-xl: 0 24px 48px rgba(0, 0, 0, 0.1);
-  --shadow-glow: 0 0 20px rgba(122, 183, 48, 0.2);
-  --shadow-glow-strong: 0 0 40px rgba(122, 183, 48, 0.3);
-  --shadow-card: 0 10px 30px rgba(0,0,0,0.03);
-  --shadow-card-hover: 0 15px 45px rgba(122, 183, 48, 0.1);
+  /* ── Shadow System ── */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.08), 0 4px 8px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.1);
+  --shadow-glow: 0 0 20px rgba(0, 182, 134, 0.15);
+  --shadow-card: var(--shadow-sm);
+  --shadow-card-hover: var(--shadow-md);
 
   /* ── Transitions ── */
-  --transition-fast: 200ms ease-in-out;
-  --transition-base: 300ms ease-in-out;
-  --transition-slow: 500ms ease-in-out;
-  --transition-spring: 600ms cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 350ms cubic-bezier(0.16, 1, 0.3, 1);
 
   /* ── Z-Index Scale ── */
   --z-dropdown: 100;
   --z-sticky: 200;
-  --z-sidebar: 300;
-  --z-overlay: 400;
-  --z-modal: 500;
-  --z-toast: 600;
-
-  /* ── Layout ── */
-  --sidebar-width: 290px;
-  --sidebar-collapsed: 80px;
-  --header-height: 80px;
-  --max-content-width: 1400px;
-
-  /* ── Glass Effect ── */
-  --glass-blur: blur(15px);
-  --glass-border: 1px solid rgba(255, 255, 255, 0.5);
-  --glass-bg: rgba(255, 255, 255, 0.85);
+  --z-navbar: 1000;
+  --z-mega-menu: 1100;
+  --z-overlay: 1900;
+  --z-drawer: 2000;
+  --z-modal: 2500;
+  --z-toast: 3000;
 }
 
-/* ── Dark Mode Tokens (Muted Earthy Dark) ── */
+/* ── Dark Mode Overrides ── */
 [data-theme="dark"] {
-  --primary: #8bc34a;
-  --primary-hover: #9ccc65;
-  --primary-light: #33691e;
-  --primary-lighter: #1b5e20;
-  --primary-dark: #c5e1a5;
-  --primary-gradient: linear-gradient(135deg, #8bc34a 0%, #aed581 100%);
-  --primary-gradient-hover: linear-gradient(135deg, #9ccc65 0%, #c5e1a5 100%);
+  --bg: #07111F;
+  --bg-secondary: #0A1525;
+  --surface: #0D1728;
+  --surface-hover: #121E33;
+  --surface-elevated: #111D30;
+  --surface-glass: rgba(13, 23, 40, 0.92);
+  --border: rgba(148, 163, 184, 0.12);
+  --border-strong: rgba(148, 163, 184, 0.22);
+  --border-light: rgba(148, 163, 184, 0.07);
 
-  --success-bg: #1b5e20;
-  --warning-bg: #e65100;
-  --danger-bg: #b71c1c;
-  --info-bg: #01579b;
+  --primary-light: rgba(0, 182, 134, 0.12);
+  --primary-lighter: rgba(0, 182, 134, 0.06);
 
-  --bg: #121412;
-  --bg-secondary: #1a1d1a;
-  --surface: #222622;
-  --surface-hover: #2d332d;
-  --surface-glass: rgba(34, 38, 34, 0.85);
-  --surface-glass-strong: rgba(34, 38, 34, 0.95);
-  --border: #333a33;
-  --border-light: #282d28;
-  --divider: #394039;
+  --text: #F1F5F9;
+  --text-secondary: #A7B7CC;
+  --text-muted: #71829A;
+  --text-inverse: #0F172A;
 
-  --text: #e8eae8;
-  --text-secondary: #a3aba3;
-  --text-muted: #737c73;
-  --text-inverse: #121412;
+  --success-bg: rgba(16, 185, 129, 0.12);
+  --warning-bg: rgba(245, 158, 11, 0.12);
+  --danger-bg: rgba(239, 68, 68, 0.12);
+  --info-bg: rgba(59, 130, 246, 0.12);
 
-  --shadow-xs: 0 2px 4px rgba(0, 0, 0, 0.2);
-  --shadow-sm: 0 4px 8px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 8px 16px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.5);
-  --shadow-xl: 0 24px 48px rgba(0, 0, 0, 0.6);
-  --shadow-glow: 0 0 20px rgba(139, 195, 74, 0.15);
-  --shadow-glow-strong: 0 0 40px rgba(139, 195, 74, 0.25);
-  --shadow-card: 0 10px 30px rgba(0,0,0,0.3);
-  --shadow-card-hover: 0 15px 45px rgba(0,0,0,0.5);
-
-  --glass-blur: blur(15px);
-  --glass-border: 1px solid rgba(255, 255, 255, 0.05);
-  --glass-bg: rgba(34, 38, 34, 0.85);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 0 20px rgba(0, 182, 134, 0.12);
+  --shadow-card: var(--shadow-sm);
+  --shadow-card-hover: var(--shadow-md);
 }

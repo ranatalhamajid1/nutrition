@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>500 System Error | NutriVerse Pro</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚠️</text></svg>">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+</head>
+<body style="min-height: 100vh; display: flex; flex-direction: column;">
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="navbar-brand">
+        <div class="brand-badge">🥗</div>
+        <div class="brand-name">NutriVerse <span>Pro</span></div>
+      </a>
+      <div class="navbar-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">🌙</button>
+        <a href="index.html" class="btn btn-secondary">Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main style="flex: 1; display: flex; align-items: center; justify-content: center; padding: var(--space-2xl) var(--space-md);">
+    <div class="card text-center" style="max-width: 480px; width: 100%; padding: var(--space-3xl) var(--space-xl);">
+      <div style="font-size: 56px; margin-bottom: var(--space-md);">⚠️</div>
+      <span class="badge badge-warning mb-sm">ERROR 500</span>
+      <h1 style="font-size: var(--font-3xl); margin-bottom: var(--space-xs);">Something Went Wrong</h1>
+      <p style="color: var(--text-secondary); margin-bottom: var(--space-xl); font-size: var(--font-sm);">
+        A temporary server error occurred while processing your request. Please try reloading or returning to the home page.
+      </p>
+      <div class="flex gap-sm justify-center flex-wrap">
+        <button class="btn btn-secondary" onclick="window.location.reload()">Reload Page</button>
+        <a href="index.html" class="btn btn-primary">Return Home</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-compact">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 NutriVerse Pro. All Rights Reserved.</div>
+        <div><a href="index.html" class="footer-link">Home</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

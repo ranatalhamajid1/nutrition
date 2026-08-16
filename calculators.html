@@ -3,12 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculators | NutriVerse</title>
-  
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥗</text></svg>">
-  
-  <!-- CSS Stylesheets -->
+  <title>Clinical Calculators & NutriTools | NutriVerse Pro</title>
+  <meta name="description" content="Interactive medical and sports nutrition calculators including BMI, BMR (Mifflin-St Jeor), TDEE, Ideal Body Weight (Devine), Hydration, and Macros.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
@@ -17,841 +14,321 @@
 </head>
 <body>
 
-  <!-- Page Wrapper -->
-  <div class="page-wrapper">
-    
-    <!-- Sidebar Overlay -->
-    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="navbar-brand">
+        <div class="brand-badge">🥗</div>
+        <div class="brand-name">NutriVerse <span>Pro</span></div>
+      </a>
 
-    <!-- Sidebar Navigation -->
-    <aside id="sidebar" class="sidebar">
-      <div class="sidebar-header">
-        <a href="index.html" class="sidebar-logo">
-          <div class="logo-icon">🥗</div>
-          <div class="logo-text">Nutri<span>Verse</span></div>
-        </a>
-      </div>
-
-      <nav class="sidebar-nav">
-        <!-- Main Section -->
-        <div class="sidebar-nav-section">
-          <div class="sidebar-nav-title">Main</div>
-          <a href="index.html" class="nav-item">
-            <span class="nav-icon">📊</span>
-            <span>Dashboard</span>
-          </a>
-        </div>
-
-        <!-- Clinical Section -->
-        <div class="sidebar-nav-section">
-          <div class="sidebar-nav-title">Clinical Practice</div>
-          <a href="diet-planner.html" class="nav-item">
-            <span class="nav-icon">📋</span>
-            <span>Diet Planner</span>
-          </a>
-          <a href="calculators.html" class="nav-item">
-            <span class="nav-icon">🧮</span>
-            <span>Calculators</span>
-          </a>
-          <a href="simulation.html" class="nav-item">
-            <span class="nav-icon">🏥</span>
-            <span>Case Simulation</span>
-          </a>
-        </div>
-
-        <!-- Daily Tools Section -->
-        <div class="sidebar-nav-section">
-          <div class="sidebar-nav-title">Daily Tools</div>
-          <a href="meals.html" class="nav-item">
-            <span class="nav-icon">🍎</span>
-            <span>Meals & Recipes</span>
-          </a>
-          <a href="tracking.html" class="nav-item">
-            <span class="nav-icon">⏰</span>
-            <span>Daily Tracking</span>
-          </a>
-        </div>
-
-        <!-- Academic Section -->
-        <div class="sidebar-nav-section">
-          <div class="sidebar-nav-title">Academic Community</div>
-          <a href="portfolio.html" class="nav-item">
-            <span class="nav-icon">🎓</span>
-            <span>Student Portfolio</span>
-          </a>
-          <a href="forum.html" class="nav-item">
-            <span class="nav-icon">💬</span>
-            <span>Community Forum</span>
-          </a>
-          <a href="leaderboard.html" class="nav-item">
-            <span class="nav-icon">🏆</span>
-            <span>Leaderboard</span>
-          </a>
-        </div>
+      <nav>
+        <ul class="navbar-nav">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="index.html#services" class="nav-link">Services</a></li>
+          <li><a href="calculators.html" class="nav-link active">Calculators</a></li>
+          <li><a href="patient-dashboard.html" class="nav-link">Portal</a></li>
+        </ul>
       </nav>
 
-      <!-- Sidebar User Profile Footer -->
-      <div class="sidebar-footer">
-        <div class="sidebar-user" onclick="window.location.href='portfolio.html'">
-          <div class="avatar user-display-avatar">TK</div>
-          <div class="user-info">
-            <div class="user-name user-display-name">Talha Khan</div>
-            <div class="user-role user-display-role">Nutrition Student</div>
-          </div>
-        </div>
+      <div class="navbar-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">🌙</button>
+        <a href="login.html" class="btn btn-secondary">Sign In</a>
+        <a href="patient-dashboard.html" class="btn btn-primary">Book Consultation</a>
+        <button id="mobileHamburger" class="mobile-hamburger" aria-label="Open navigation menu">☰</button>
       </div>
-    </aside>
+    </div>
+  </header>
 
-    <!-- Main Content Panel -->
-    <main class="main-content">
+  <!-- Mobile Menu Drawer -->
+  <div id="mobileDrawerOverlay" class="mobile-drawer-overlay"></div>
+  <aside id="mobileDrawer" class="mobile-drawer">
+    <div>
+      <div class="mobile-drawer-header">
+        <a href="index.html" class="navbar-brand">
+          <div class="brand-badge">🥗</div>
+          <div class="brand-name">NutriVerse <span>Pro</span></div>
+        </a>
+        <button id="closeMobileDrawer" class="mobile-drawer-close" aria-label="Close menu">✕</button>
+      </div>
+      <nav class="mobile-drawer-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="services/weight-loss.html" class="nav-link">Services</a>
+        <a href="calculators.html" class="nav-link active">Calculators</a>
+        <a href="patient-dashboard.html" class="nav-link">Patient Portal</a>
+        <a href="admin-dashboard.html" class="nav-link">Dietitian Portal</a>
+      </nav>
+    </div>
+    <div class="mobile-drawer-actions">
+      <a href="login.html" class="btn btn-secondary w-full">Sign In</a>
+      <a href="patient-dashboard.html" class="btn btn-primary w-full">Book Consultation</a>
+    </div>
+  </aside>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container text-center" style="max-width: 680px; margin: 0 auto;">
+      <span class="badge badge-primary mb-sm">CLINICAL DECISION TOOLS</span>
+      <h1 class="mb-sm">Interactive Clinical Calculators</h1>
+      <p class="page-hero-desc">
+        Evidence-based metabolic equations, anthropometric indicators, and macronutrient targets calibrated for clinical nutrition assessments.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Calculator Workspace -->
+  <section class="section">
+    <div class="container">
       
-      <!-- Top Header -->
-      <header class="header">
-        <div class="header-left">
-          <button id="hamburgerBtn" class="hamburger" aria-label="Open Navigation Menu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-          </button>
-          <div class="page-title">Calculators</div>
-        </div>
+      <!-- Calculator Tabs -->
+      <div class="calc-tabs">
+        <button class="calc-tab-btn active" onclick="switchCalc(event, 'bmi')">⚖️ Body Mass Index (BMI)</button>
+        <button class="calc-tab-btn" onclick="switchCalc(event, 'bmr')">🔥 BMR (Mifflin-St Jeor)</button>
+        <button class="calc-tab-btn" onclick="switchCalc(event, 'tdee')">⚡ TDEE & Activity</button>
+        <button class="calc-tab-btn" onclick="switchCalc(event, 'ibw')">🎯 Ideal Body Weight</button>
+        <button class="calc-tab-btn" onclick="switchCalc(event, 'hydration')">💧 Hydration Target</button>
+        <button class="calc-tab-btn" onclick="switchCalc(event, 'macros')">🥗 Macro Distribution</button>
+      </div>
 
-        <div class="header-right">
-          <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark/Light Mode"></button>
-          <button class="header-icon-btn" aria-label="View Notifications">
-            <span>🔔</span>
-            <div class="notification-dot"></div>
-          </button>
-          <div class="avatar user-display-avatar" onclick="window.location.href='portfolio.html'" style="cursor: pointer;">TK</div>
-        </div>
-      </header>
-
-      <!-- Main Scrollable Content Wrapper -->
-      <div class="content-wrapper">
+      <div class="calc-container">
         
-        <!-- Header Info -->
-        <div class="calc-page-header animate-fade-in-up">
-          <h2>Clinical & Sports Nutrition Calculators</h2>
-          <p>Quick access to 15 medically accurate equations and charts for daily assessments.</p>
-        </div>
-
-        <!-- Search & Category Filters -->
-        <div class="calc-toolbar animate-fade-in-up" style="animation-delay: 0.05s;">
-          <div class="calc-search-wrap">
-            <span class="search-icon">🔍</span>
-            <input type="text" id="calcSearch" class="calc-search" placeholder="Search calculators...">
-          </div>
-          <div class="calc-filters">
-            <button type="button" class="btn btn-primary filter-btn active" data-filter="all">All</button>
-            <button type="button" class="btn btn-outline filter-btn" data-filter="clinical">Clinical</button>
-            <button type="button" class="btn btn-outline filter-btn" data-filter="macro">Macros</button>
-            <button type="button" class="btn btn-outline filter-btn" data-filter="timing">Timing & Logs</button>
-          </div>
-          <div id="calcCount" class="calc-count">Showing 15 of 15 calculators</div>
-        </div>
-
-        <!-- Calculators Grid List -->
-        <div id="calcGrid" class="calc-grid">
+        <!-- Left Input Column -->
+        <div class="card card-padded">
           
-          <!-- 1. BMI -->
-          <div class="calc-card" data-calc="bmi" data-category="clinical">
-            <div class="calc-card-header">
-              <div class="calc-card-icon bg-green">⚖️</div>
-              <div class="calc-card-info">
-                <h4 class="calc-card-title">BMI Calculator</h4>
-                <p class="calc-card-desc">Calculate body mass index and health risk category</p>
-              </div>
-              <div class="calc-card-chevron">▼</div>
+          <!-- BMI Calculator Form -->
+          <div id="calc-bmi" class="calc-form-panel">
+            <h3 class="mb-lg">Body Mass Index (BMI)</h3>
+            <div class="form-group">
+              <label for="bmi-weight" class="form-label">Weight (kg)</label>
+              <input type="number" id="bmi-weight" class="form-control" value="70" step="0.5" oninput="calculateBMI()">
             </div>
-            <div class="calc-card-body">
-              <div class="calc-layout">
-                <form class="calc-inputs-section" novalidate>
-                  <div class="form-group">
-                    <label class="form-label">Weight (kg)</label>
-                    <input type="number" id="c1_weight" class="form-control" placeholder="e.g., 72" required>
-                  </div>
-                  <div class="calc-form-row">
-                    <div class="form-group">
-                      <label class="form-label">Height (Feet)</label>
-                      <select id="c1_heightFeet" class="form-control">
-                        <option value="4">4 ft</option>
-                        <option value="5" selected>5 ft</option>
-                        <option value="6">6 ft</option>
-                        <option value="7">7 ft</option>
-                      </select>
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label">Height (Inches)</label>
-                      <select id="c1_heightInches" class="form-control">
-                        <option value="0">0 in</option>
-                        <option value="4">4 in</option>
-                        <option value="8" selected>8 in</option>
-                        <option value="10">10 in</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div class="calc-actions">
-                    <button type="button" id="reset_btn_bmi" class="btn btn-outline btn-sm">Reset</button>
-                    <button type="submit" id="calc_btn_bmi" class="btn btn-primary btn-sm">Calculate</button>
-                  </div>
-                </form>
-                <div class="calc-results-section">
-                  <div class="calc-section-label">Results</div>
-                  <div class="calc-results-placeholder">Enter inputs and tap Calculate</div>
-                  <div class="calc-results-output" style="display:none;"></div>
-                </div>
-              </div>
+            <div class="form-group">
+              <label for="bmi-height" class="form-label">Height (cm)</label>
+              <input type="number" id="bmi-height" class="form-control" value="175" step="1" oninput="calculateBMI()">
             </div>
           </div>
 
-          <!-- 2. BMR -->
-          <div class="calc-card" data-calc="bmr" data-category="clinical">
-            <div class="calc-card-header">
-              <div class="calc-card-icon bg-orange">🔥</div>
-              <div class="calc-card-info">
-                <h4 class="calc-card-title">BMR Calculator</h4>
-                <p class="calc-card-desc">Harris-Benedict & Mifflin-St Jeor formulas</p>
-              </div>
-              <div class="calc-card-chevron">▼</div>
+          <!-- BMR Calculator Form -->
+          <div id="calc-bmr" class="calc-form-panel" style="display: none;">
+            <h3 class="mb-lg">BMR (Mifflin-St Jeor)</h3>
+            <div class="form-group">
+              <label for="bmr-gender" class="form-label">Gender</label>
+              <select id="bmr-gender" class="form-control" onchange="calculateBMR()">
+                <option value="male">Male</option>
+                <option value="female" selected>Female</option>
+              </select>
             </div>
-            <div class="calc-card-body">
-              <div class="calc-layout">
-                <form class="calc-inputs-section" novalidate>
-                  <div class="calc-form-row">
-                    <div class="form-group">
-                      <label class="form-label">Weight (kg)</label>
-                      <input type="number" id="c2_weight" class="form-control" placeholder="e.g., 70" required>
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label">Height (cm)</label>
-                      <input type="number" id="c2_height" class="form-control" placeholder="e.g., 170" required>
-                    </div>
-                  </div>
-                  <div class="calc-form-row">
-                    <div class="form-group">
-                      <label class="form-label">Age (Years)</label>
-                      <input type="number" id="c2_age" class="form-control" placeholder="e.g., 28" required>
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label">Biological Gender</label>
-                      <select id="c2_gender" class="form-control">
-                        <option value="male">Male</option>
-                        <option value="female">Female</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div class="calc-actions">
-                    <button type="button" id="reset_btn_bmr" class="btn btn-outline btn-sm">Reset</button>
-                    <button type="submit" id="calc_btn_bmr" class="btn btn-primary btn-sm">Calculate</button>
-                  </div>
-                </form>
-                <div class="calc-results-section">
-                  <div class="calc-section-label">Results</div>
-                  <div class="calc-results-placeholder">Enter inputs and tap Calculate</div>
-                  <div class="calc-results-output" style="display:none;"></div>
-                </div>
-              </div>
+            <div class="form-group">
+              <label for="bmr-age" class="form-label">Age (years)</label>
+              <input type="number" id="bmr-age" class="form-control" value="28" oninput="calculateBMR()">
+            </div>
+            <div class="form-group">
+              <label for="bmr-weight" class="form-label">Weight (kg)</label>
+              <input type="number" id="bmr-weight" class="form-control" value="62" oninput="calculateBMR()">
+            </div>
+            <div class="form-group">
+              <label for="bmr-height" class="form-label">Height (cm)</label>
+              <input type="number" id="bmr-height" class="form-control" value="165" oninput="calculateBMR()">
             </div>
           </div>
 
-          <!-- 3. TDEE -->
-          <div class="calc-card" data-calc="tdee" data-category="clinical">
-            <div class="calc-card-header">
-              <div class="calc-card-icon bg-blue">⚡</div>
-              <div class="calc-card-info">
-                <h4 class="calc-card-title">TDEE Calculator</h4>
-                <p class="calc-card-desc">Total energy needs based on activity levels</p>
-              </div>
-              <div class="calc-card-chevron">▼</div>
+          <!-- TDEE Calculator Form -->
+          <div id="calc-tdee" class="calc-form-panel" style="display: none;">
+            <h3 class="mb-lg">TDEE Calculator</h3>
+            <div class="form-group">
+              <label for="tdee-bmr" class="form-label">BMR (kcal/day)</label>
+              <input type="number" id="tdee-bmr" class="form-control" value="1450" oninput="calculateTDEE()">
             </div>
-            <div class="calc-card-body">
-              <div class="calc-layout">
-                <form class="calc-inputs-section" novalidate>
-                  <div class="form-group">
-                    <label class="form-label">Basal Metabolic Rate (BMR kcal)</label>
-                    <input type="number" id="c3_bmr" class="form-control" placeholder="e.g., 1500" required>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">Activity Level</label>
-                    <select id="c3_activity" class="form-control">
-                      <option value="1.2">Sedentary (desk job, no exercise)</option>
-                      <option value="1.375">Light Activity (light exercise 1-3d/wk)</option>
-                      <option value="1.55" selected>Moderate Activity (exercise 3-5d/wk)</option>
-                      <option value="1.725">Active (heavy training 6-7d/wk)</option>
-                    </select>
-                  </div>
-                  <div class="calc-actions">
-                    <button type="button" id="reset_btn_tdee" class="btn btn-outline btn-sm">Reset</button>
-                    <button type="submit" id="calc_btn_tdee" class="btn btn-primary btn-sm">Calculate</button>
-                  </div>
-                </form>
-                <div class="calc-results-section">
-                  <div class="calc-section-label">Results</div>
-                  <div class="calc-results-placeholder">Enter inputs and tap Calculate</div>
-                  <div class="calc-results-output" style="display:none;"></div>
-                </div>
-              </div>
+            <div class="form-group">
+              <label for="tdee-activity" class="form-label">Activity Level</label>
+              <select id="tdee-activity" class="form-control" onchange="calculateTDEE()">
+                <option value="1.2">Sedentary (Little or no exercise)</option>
+                <option value="1.375" selected>Lightly Active (1-3 days/week)</option>
+                <option value="1.55">Moderately Active (3-5 days/week)</option>
+                <option value="1.725">Very Active (6-7 days/week)</option>
+                <option value="1.9">Extra Active (Intense training)</option>
+              </select>
             </div>
           </div>
 
-          <!-- 4. Water Intake -->
-          <div class="calc-card" data-calc="water" data-category="timing">
-            <div class="calc-card-header">
-              <div class="calc-card-icon bg-teal">💧</div>
-              <div class="calc-card-info">
-                <h4 class="calc-card-title">Water Intake Calculator</h4>
-                <p class="calc-card-desc">Determine daily hydration goals based on weight</p>
-              </div>
-              <div class="calc-card-chevron">▼</div>
+          <!-- IBW Calculator Form -->
+          <div id="calc-ibw" class="calc-form-panel" style="display: none;">
+            <h3 class="mb-lg">Ideal Body Weight (Devine)</h3>
+            <div class="form-group">
+              <label for="ibw-gender" class="form-label">Gender</label>
+              <select id="ibw-gender" class="form-control" onchange="calculateIBW()">
+                <option value="male" selected>Male</option>
+                <option value="female">Female</option>
+              </select>
             </div>
-            <div class="calc-card-body">
-              <div class="calc-layout">
-                <form class="calc-inputs-section" novalidate>
-                  <div class="form-group">
-                    <label class="form-label">Body Weight (kg)</label>
-                    <input type="number" id="c4_weight" class="form-control" placeholder="e.g., 75" required>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">Exercise Level</label>
-                    <select id="c4_activity" class="form-control">
-                      <option value="sedentary">Sedentary</option>
-                      <option value="moderate" selected>Moderate (30 mins daily)</option>
-                      <option value="active">Active (Heavy daily workout)</option>
-                    </select>
-                  </div>
-                  <div class="calc-actions">
-                    <button type="button" id="reset_btn_water" class="btn btn-outline btn-sm">Reset</button>
-                    <button type="submit" id="calc_btn_water" class="btn btn-primary btn-sm">Calculate</button>
-                  </div>
-                </form>
-                <div class="calc-results-section">
-                  <div class="calc-section-label">Results</div>
-                  <div class="calc-results-placeholder">Enter inputs and tap Calculate</div>
-                  <div class="calc-results-output" style="display:none;"></div>
-                </div>
-              </div>
+            <div class="form-group">
+              <label for="ibw-height" class="form-label">Height (cm)</label>
+              <input type="number" id="ibw-height" class="form-control" value="178" oninput="calculateIBW()">
             </div>
           </div>
 
-          <!-- 5. Body Fat (Navy Method) -->
-          <div class="calc-card" data-calc="bodyfat" data-category="clinical">
-            <div class="calc-card-header">
-              <div class="calc-card-icon bg-purple">📏</div>
-              <div class="calc-card-info">
-                <h4 class="calc-card-title">Body Fat % (US Navy)</h4>
-                <p class="calc-card-desc">US Navy circumference measurement method</p>
-              </div>
-              <div class="calc-card-chevron">▼</div>
-            </div>
-            <div class="calc-card-body">
-              <div class="calc-layout">
-                <form class="calc-inputs-section" novalidate>
-                  <div class="calc-form-row">
-                    <div class="form-group">
-                      <label class="form-label">Biological Gender</label>
-                      <select id="c5_gender" class="form-control">
-                        <option value="male" selected>Male</option>
-                        <option value="female">Female</option>
-                      </select>
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label">Height (cm)</label>
-                      <input type="number" id="c5_height" class="form-control" placeholder="e.g., 175" required>
-                    </div>
-                  </div>
-                  <div class="calc-form-row">
-                    <div class="form-group">
-                      <label class="form-label">Neck Circumference (cm)</label>
-                      <input type="number" id="c5_neck" class="form-control" placeholder="e.g., 38" required>
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label">Waist Circumference (cm)</label>
-                      <input type="number" id="c5_waist" class="form-control" placeholder="e.g., 85" required>
-                    </div>
-                  </div>
-                  <!-- Females only hip input -->
-                  <div class="form-group hidden" id="c5_hip_row">
-                    <label class="form-label">Hip Circumference (cm)</label>
-                    <input type="number" id="c5_hip" class="form-control" placeholder="e.g., 90">
-                  </div>
-                  <div class="calc-actions">
-                    <button type="button" id="reset_btn_bodyfat" class="btn btn-outline btn-sm">Reset</button>
-                    <button type="submit" id="calc_btn_bodyfat" class="btn btn-primary btn-sm">Calculate</button>
-                  </div>
-                </form>
-                <div class="calc-results-section">
-                  <div class="calc-section-label">Results</div>
-                  <div class="calc-results-placeholder">Enter inputs and tap Calculate</div>
-                  <div class="calc-results-output" style="display:none;"></div>
-                </div>
-              </div>
+          <!-- Hydration Form -->
+          <div id="calc-hydration" class="calc-form-panel" style="display: none;">
+            <h3 class="mb-lg">Daily Hydration Target</h3>
+            <div class="form-group">
+              <label for="hydro-weight" class="form-label">Weight (kg)</label>
+              <input type="number" id="hydro-weight" class="form-control" value="70" oninput="calculateHydration()">
             </div>
           </div>
 
-          <!-- 6. Pregnancy Calorie Calculator -->
-          <div class="calc-card" data-calc="pregnancy" data-category="clinical">
-            <div class="calc-card-header">
-              <div class="calc-card-icon bg-pink">🤰</div>
-              <div class="calc-card-info">
-                <h4 class="calc-card-title">Pregnancy Calorie Target</h4>
-                <p class="calc-card-desc">Energy adjustment demands during trimesters</p>
-              </div>
-              <div class="calc-card-chevron">▼</div>
+          <!-- Macros Form -->
+          <div id="calc-macros" class="calc-form-panel" style="display: none;">
+            <h3 class="mb-lg">Macronutrient Split</h3>
+            <div class="form-group">
+              <label for="macro-calories" class="form-label">Daily Calories (kcal)</label>
+              <input type="number" id="macro-calories" class="form-control" value="2000" oninput="calculateMacros()">
             </div>
-            <div class="calc-card-body">
-              <div class="calc-layout">
-                <form class="calc-inputs-section" novalidate>
-                  <div class="calc-form-row">
-                    <div class="form-group">
-                      <label class="form-label">Pre-Pregnancy Weight (kg)</label>
-                      <input type="number" id="c6_weight" class="form-control" placeholder="e.g., 60" required>
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label">Height (cm)</label>
-                      <input type="number" id="c6_height" class="form-control" placeholder="e.g., 160" required>
-                    </div>
-                  </div>
-                  <div class="calc-form-row">
-                    <div class="form-group">
-                      <label class="form-label">Age (Years)</label>
-                      <input type="number" id="c6_age" class="form-control" placeholder="e.g., 29" required>
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label">Trimester Stage</label>
-                      <select id="c6_trimester" class="form-control">
-                        <option value="t1" selected>Trimester 1 (+0 kcal)</option>
-                        <option value="t2">Trimester 2 (+340 kcal)</option>
-                        <option value="t3">Trimester 3 (+450 kcal)</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div class="calc-actions">
-                    <button type="button" id="reset_btn_pregnancy" class="btn btn-outline btn-sm">Reset</button>
-                    <button type="submit" id="calc_btn_pregnancy" class="btn btn-primary btn-sm">Calculate</button>
-                  </div>
-                </form>
-                <div class="calc-results-section">
-                  <div class="calc-section-label">Results</div>
-                  <div class="calc-results-placeholder">Enter inputs and tap Calculate</div>
-                  <div class="calc-results-output" style="display:none;"></div>
-                </div>
-              </div>
+            <div class="form-group">
+              <label for="macro-goal" class="form-label">Goal Ratio</label>
+              <select id="macro-goal" class="form-control" onchange="calculateMacros()">
+                <option value="balanced" selected>Balanced (50% C / 25% P / 25% F)</option>
+                <option value="weight-loss">Weight Loss (40% C / 35% P / 25% F)</option>
+                <option value="keto">Low Carb (20% C / 35% P / 45% F)</option>
+              </select>
             </div>
           </div>
 
-          <!-- 7. Child Growth Curve -->
-          <div class="calc-card" data-calc="child" data-category="clinical">
-            <div class="calc-card-header">
-              <div class="calc-card-icon bg-cyan">🧒</div>
-              <div class="calc-card-info">
-                <h4 class="calc-card-title">Child Growth Calculator</h4>
-                <p class="calc-card-desc">BMI percentile tracking for ages 2 to 20</p>
-              </div>
-              <div class="calc-card-chevron">▼</div>
-            </div>
-            <div class="calc-card-body">
-              <div class="calc-layout">
-                <form class="calc-inputs-section" novalidate>
-                  <div class="calc-form-row">
-                    <div class="form-group">
-                      <label class="form-label">Age (Years 2-20)</label>
-                      <input type="number" id="c7_age" class="form-control" placeholder="e.g., 10" step="0.5" required>
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label">Gender</label>
-                      <select id="c7_gender" class="form-control">
-                        <option value="male" selected>Boy</option>
-                        <option value="female">Girl</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div class="calc-form-row">
-                    <div class="form-group">
-                      <label class="form-label">Weight (kg)</label>
-                      <input type="number" id="c7_weight" class="form-control" placeholder="e.g., 32" required>
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label">Height (cm)</label>
-                      <input type="number" id="c7_height" class="form-control" placeholder="e.g., 135" required>
-                    </div>
-                  </div>
-                  <div class="calc-actions">
-                    <button type="button" id="reset_btn_child" class="btn btn-outline btn-sm">Reset</button>
-                    <button type="submit" id="calc_btn_child" class="btn btn-primary btn-sm">Calculate</button>
-                  </div>
-                </form>
-                <div class="calc-results-section">
-                  <div class="calc-section-label">Results</div>
-                  <div class="calc-results-placeholder">Enter inputs and tap Calculate</div>
-                  <div class="calc-results-output" style="display:none;"></div>
-                </div>
-              </div>
-            </div>
+        </div>
+
+        <!-- Right Result Panel -->
+        <div class="calc-result-panel">
+          <div class="calc-result-header">ASSESSMENT RESULT</div>
+          <div id="calc-result-val" class="calc-result-value">22.9</div>
+          <div id="calc-result-cat" class="calc-result-badge badge badge-success">Normal Weight</div>
+
+          <div id="calc-result-detail" class="calc-result-detail">
+            A BMI of 22.9 falls comfortably within the healthy reference range (18.5 – 24.9 kg/m²).
           </div>
 
-          <!-- 8. Ideal Weight Formulas -->
-          <div class="calc-card" data-calc="idealweight" data-category="clinical">
-            <div class="calc-card-header">
-              <div class="calc-card-icon bg-red">📋</div>
-              <div class="calc-card-info">
-                <h4 class="calc-card-title">Ideal Body Weight (IBW)</h4>
-                <p class="calc-card-desc">Compare Devine, Robinson, Hamwi formulas</p>
-              </div>
-              <div class="calc-card-chevron">▼</div>
-            </div>
-            <div class="calc-card-body">
-              <div class="calc-layout">
-                <form class="calc-inputs-section" novalidate>
-                  <div class="calc-form-row">
-                    <div class="form-group">
-                      <label class="form-label">Height (Feet)</label>
-                      <select id="c8_heightFeet" class="form-control">
-                        <option value="4">4 ft</option>
-                        <option value="5" selected>5 ft</option>
-                        <option value="6">6 ft</option>
-                      </select>
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label">Height (Inches)</label>
-                      <select id="c8_heightInches" class="form-control">
-                        <option value="0">0 in</option>
-                        <option value="5">5 in</option>
-                        <option value="9" selected>9 in</option>
-                        <option value="11">11 in</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">Gender</label>
-                    <select id="c8_gender" class="form-control">
-                      <option value="male" selected>Male</option>
-                      <option value="female">Female</option>
-                    </select>
-                  </div>
-                  <div class="calc-actions">
-                    <button type="button" id="reset_btn_idealweight" class="btn btn-outline btn-sm">Reset</button>
-                    <button type="submit" id="calc_btn_idealweight" class="btn btn-primary btn-sm">Calculate</button>
-                  </div>
-                </form>
-                <div class="calc-results-section">
-                  <div class="calc-section-label">Results</div>
-                  <div class="calc-results-placeholder">Enter inputs and tap Calculate</div>
-                  <div class="calc-results-output" style="display:none;"></div>
-                </div>
-              </div>
-            </div>
+          <div class="calc-disclaimer">
+            💡 <strong>Clinical Disclaimer:</strong> Anthropometric and metabolic equations are intended for clinical estimation and decision-support. Individual body composition, hydration status, and medical history must be evaluated by Dietitian Maira Majid Rana.
           </div>
-
-          <!-- 9. Calorie Deficit Timeline -->
-          <div class="calc-card" data-calc="deficit" data-category="macro">
-            <div class="calc-card-header">
-              <div class="calc-card-icon bg-lime">📉</div>
-              <div class="calc-card-info">
-                <h4 class="calc-card-title">Calorie Deficit Timeline</h4>
-                <p class="calc-card-desc">Calculate weekly weight loss rates and timelines</p>
-              </div>
-              <div class="calc-card-chevron">▼</div>
-            </div>
-            <div class="calc-card-body">
-              <div class="calc-layout">
-                <form class="calc-inputs-section" novalidate>
-                  <div class="form-group">
-                    <label class="form-label">Daily Maintenance (TDEE)</label>
-                    <input type="number" id="c9_tdee" class="form-control" placeholder="e.g., 2200" required>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">Calorie Deficit (kcal)</label>
-                    <input type="number" id="c9_deficit" class="form-control" placeholder="e.g., 500" value="500" required>
-                  </div>
-                  <div class="calc-actions">
-                    <button type="button" id="reset_btn_deficit" class="btn btn-outline btn-sm">Reset</button>
-                    <button type="submit" id="calc_btn_deficit" class="btn btn-primary btn-sm">Calculate</button>
-                  </div>
-                </form>
-                <div class="calc-results-section">
-                  <div class="calc-section-label">Results</div>
-                  <div class="calc-results-placeholder">Enter inputs and tap Calculate</div>
-                  <div class="calc-results-output" style="display:none;"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 10. Macro Calculator -->
-          <div class="calc-card" data-calc="macro" data-category="macro">
-            <div class="calc-card-header">
-              <div class="calc-card-icon bg-amber">🍕</div>
-              <div class="calc-card-info">
-                <h4 class="calc-card-title">Macro Calculator</h4>
-                <p class="calc-card-desc">Translate target energy into Carbs/Protein/Fat grams</p>
-              </div>
-              <div class="calc-card-chevron">▼</div>
-            </div>
-            <div class="calc-card-body">
-              <div class="calc-layout">
-                <form class="calc-inputs-section" novalidate>
-                  <div class="form-group">
-                    <label class="form-label">Daily Calories (kcal)</label>
-                    <input type="number" id="c10_calories" class="form-control" placeholder="e.g., 2000" required>
-                  </div>
-                  <div class="calc-form-row">
-                    <div class="form-group">
-                      <label class="form-label">Carbohydrate %</label>
-                      <input type="number" id="c10_carbs" class="form-control" value="50" required>
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label">Protein %</label>
-                      <input type="number" id="c10_protein" class="form-control" value="20" required>
-                    </div>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">Lipids / Fat %</label>
-                    <input type="number" id="c10_fat" class="form-control" value="30" required>
-                  </div>
-                  <div class="calc-actions">
-                    <button type="button" id="reset_btn_macro" class="btn btn-outline btn-sm">Reset</button>
-                    <button type="submit" id="calc_btn_macro" class="btn btn-primary btn-sm">Calculate</button>
-                  </div>
-                </form>
-                <div class="calc-results-section">
-                  <div class="calc-section-label">Results</div>
-                  <div class="calc-results-placeholder">Enter inputs and tap Calculate</div>
-                  <div class="calc-results-output" style="display:none;"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 11. Intermittent Fasting Planner -->
-          <div class="calc-card" data-calc="fasting" data-category="timing">
-            <div class="calc-card-header">
-              <div class="calc-card-icon bg-green">⏳</div>
-              <div class="calc-card-info">
-                <h4 class="calc-card-title">Intermittent Fasting Planner</h4>
-                <p class="calc-card-desc">Generate eating window and fasting timeline schedules</p>
-              </div>
-              <div class="calc-card-chevron">▼</div>
-            </div>
-            <div class="calc-card-body">
-              <div class="calc-layout">
-                <form class="calc-inputs-section" novalidate>
-                  <div class="form-group">
-                    <label class="form-label">Fasting Protocol</label>
-                    <select id="c11_method" class="form-control">
-                      <option value="16:8" selected>Leangains Protocol (16h fast / 8h feed)</option>
-                      <option value="18:6">Warrior Method (18h fast / 6h feed)</option>
-                      <option value="20:4">Fast-Five Protocol (20h fast / 4h feed)</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">Start Time (Eating Window)</label>
-                    <input type="time" id="c11_start" class="form-control" value="12:00" required>
-                  </div>
-                  <div class="calc-actions">
-                    <button type="button" id="reset_btn_fasting" class="btn btn-outline btn-sm">Reset</button>
-                    <button type="submit" id="calc_btn_fasting" class="btn btn-primary btn-sm">Calculate</button>
-                  </div>
-                </form>
-                <div class="calc-results-section">
-                  <div class="calc-section-label">Results</div>
-                  <div class="calc-results-placeholder">Enter inputs and tap Calculate</div>
-                  <div class="calc-results-output" style="display:none;"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 12. Glycemic Load -->
-          <div class="calc-card" data-calc="glycemic" data-category="macro">
-            <div class="calc-card-header">
-              <div class="calc-card-icon bg-orange">🍩</div>
-              <div class="calc-card-info">
-                <h4 class="calc-card-title">Glycemic Load (GL)</h4>
-                <p class="calc-card-desc">Evaluate the blood glucose impact of portion sizes</p>
-              </div>
-              <div class="calc-card-chevron">▼</div>
-            </div>
-            <div class="calc-card-body">
-              <div class="calc-layout">
-                <form class="calc-inputs-section" novalidate>
-                  <div class="form-group">
-                    <label class="form-label">Glycemic Index (GI Value)</label>
-                    <input type="number" id="c12_gi" class="form-control" placeholder="e.g., 70" required>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">Available Carbs per Serving (g)</label>
-                    <input type="number" id="c12_carbs" class="form-control" placeholder="e.g., 15" required>
-                  </div>
-                  <div class="calc-actions">
-                    <button type="button" id="reset_btn_glycemic" class="btn btn-outline btn-sm">Reset</button>
-                    <button type="submit" id="calc_btn_glycemic" class="btn btn-primary btn-sm">Calculate</button>
-                  </div>
-                </form>
-                <div class="calc-results-section">
-                  <div class="calc-section-label">Results</div>
-                  <div class="calc-results-placeholder">Enter inputs and tap Calculate</div>
-                  <div class="calc-results-output" style="display:none;"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 13. Protein Intake Calculator -->
-          <div class="calc-card" data-calc="protein" data-category="macro">
-            <div class="calc-card-header">
-              <div class="calc-card-icon bg-pink">🍗</div>
-              <div class="calc-card-info">
-                <h4 class="calc-card-title">Protein Intake Calculator</h4>
-                <p class="calc-card-desc">Determine protein goals by weight and athletic demands</p>
-              </div>
-              <div class="calc-card-chevron">▼</div>
-            </div>
-            <div class="calc-card-body">
-              <div class="calc-layout">
-                <form class="calc-inputs-section" novalidate>
-                  <div class="form-group">
-                    <label class="form-label">Body Weight (kg)</label>
-                    <input type="number" id="c13_weight" class="form-control" placeholder="e.g., 80" required>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">Activity Type</label>
-                    <select id="c13_activity" class="form-control">
-                      <option value="sedentary">Sedentary (0.8g/kg)</option>
-                      <option value="cardio">Endurance/Cardio (1.3g/kg)</option>
-                      <option value="hypertrophy" selected>Strength / Hypertrophy (1.8g/kg)</option>
-                      <option value="clinical">Clinical Healing/Post-Op (1.4g/kg)</option>
-                    </select>
-                  </div>
-                  <div class="calc-actions">
-                    <button type="button" id="reset_btn_protein" class="btn btn-outline btn-sm">Reset</button>
-                    <button type="submit" id="calc_btn_protein" class="btn btn-primary btn-sm">Calculate</button>
-                  </div>
-                </form>
-                <div class="calc-results-section">
-                  <div class="calc-section-label">Results</div>
-                  <div class="calc-results-placeholder">Enter inputs and tap Calculate</div>
-                  <div class="calc-results-output" style="display:none;"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 14. Meal Timing spacing -->
-          <div class="calc-card" data-calc="mealtimes" data-category="timing">
-            <div class="calc-card-header">
-              <div class="calc-card-icon bg-cyan">⏰</div>
-              <div class="calc-card-info">
-                <h4 class="calc-card-title">Meal Spacing Planner</h4>
-                <p class="calc-card-desc">Evenly space daily meals within waking hours</p>
-              </div>
-              <div class="calc-card-chevron">▼</div>
-            </div>
-            <div class="calc-card-body">
-              <div class="calc-layout">
-                <form class="calc-inputs-section" novalidate>
-                  <div class="calc-form-row">
-                    <div class="form-group">
-                      <label class="form-label">Wake Up Time</label>
-                      <input type="time" id="c14_wake" class="form-control" value="07:00" required>
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label">Sleep Time</label>
-                      <input type="time" id="c14_sleep" class="form-control" value="23:00" required>
-                    </div>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">Desired Meal Count</label>
-                    <select id="c14_count" class="form-control">
-                      <option value="3">3 Meals (No snacks)</option>
-                      <option value="4">4 Meals (3 meals + 1 snack)</option>
-                      <option value="5" selected>5 Meals (3 meals + 2 snacks)</option>
-                      <option value="6">6 Meals (Bodybuilding split)</option>
-                    </select>
-                  </div>
-                  <div class="calc-actions">
-                    <button type="button" id="reset_btn_mealtimes" class="btn btn-outline btn-sm">Reset</button>
-                    <button type="submit" id="calc_btn_mealtimes" class="btn btn-primary btn-sm">Calculate</button>
-                  </div>
-                </form>
-                <div class="calc-results-section">
-                  <div class="calc-section-label">Results</div>
-                  <div class="calc-results-placeholder">Enter inputs and tap Calculate</div>
-                  <div class="calc-results-output" style="display:none;"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 15. Nutrition Label Analyzer -->
-          <div class="calc-card" data-calc="analyzer" data-category="timing">
-            <div class="calc-card-header">
-              <div class="calc-card-icon bg-green">🏷️</div>
-              <div class="calc-card-info">
-                <h4 class="calc-card-title">Label Nutrient Density</h4>
-                <p class="calc-card-desc">Evaluate nutrient densities and health scores</p>
-              </div>
-              <div class="calc-card-chevron">▼</div>
-            </div>
-            <div class="calc-card-body">
-              <div class="calc-layout">
-                <form class="calc-inputs-section" novalidate>
-                  <div class="calc-form-row">
-                    <div class="form-group">
-                      <label class="form-label">Calories (kcal)</label>
-                      <input type="number" id="c15_cal" class="form-control" placeholder="e.g., 250" required>
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label">Carbs (g)</label>
-                      <input type="number" id="c15_carbs" class="form-control" placeholder="e.g., 30" required>
-                    </div>
-                  </div>
-                  <div class="calc-form-row">
-                    <div class="form-group">
-                      <label class="form-label">Protein (g)</label>
-                      <input type="number" id="c15_protein" class="form-control" placeholder="e.g., 8" required>
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label">Total Fat (g)</label>
-                      <input type="number" id="c15_fat" class="form-control" placeholder="e.g., 5" required>
-                    </div>
-                  </div>
-                  <div class="calc-form-row">
-                    <div class="form-group">
-                      <label class="form-label">Dietary Fiber (g)</label>
-                      <input type="number" id="c15_fiber" class="form-control" placeholder="e.g., 3" required>
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label">Sodium (mg)</label>
-                      <input type="number" id="c15_sodium" class="form-control" placeholder="e.g., 200" required>
-                    </div>
-                  </div>
-                  <div class="calc-actions">
-                    <button type="button" id="reset_btn_analyzer" class="btn btn-outline btn-sm">Reset</button>
-                    <button type="submit" id="calc_btn_analyzer" class="btn btn-primary btn-sm">Calculate</button>
-                  </div>
-                </form>
-                <div class="calc-results-section">
-                  <div class="calc-section-label">Results</div>
-                  <div class="calc-results-placeholder">Enter inputs and tap Calculate</div>
-                  <div class="calc-results-output" style="display:none;"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
         </div>
 
       </div>
-    </main>
 
-  </div>
+    </div>
+  </section>
 
-  <!-- Shared Scripts -->
+  <!-- Footer -->
+  <footer class="footer-compact">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 NutriVerse Pro. All Rights Reserved. Dietitian Maira Majid Rana.</div>
+        <div><a href="index.html" class="footer-link">Back to Home</a></div>
+      </div>
+    </div>
+  </footer>
+
   <script src="assets/js/storage.js"></script>
   <script src="assets/js/utils.js"></script>
-  <script src="assets/js/toast.js"></script>
   <script src="assets/js/formulas.js"></script>
+  <script src="assets/js/toast.js"></script>
   <script src="assets/js/app.js"></script>
-  
-  <!-- Calculators Logic -->
-  <script src="assets/js/calculators.js"></script>
+  <script>
+    function switchCalc(evt, type) {
+      document.querySelectorAll('.calc-tab-btn').forEach(btn => btn.classList.remove('active'));
+      if (evt && evt.currentTarget) {
+        evt.currentTarget.classList.add('active');
+      }
+
+      document.querySelectorAll('.calc-form-panel').forEach(p => p.style.display = 'none');
+      const target = document.getElementById('calc-' + type);
+      if (target) target.style.display = 'block';
+
+      if (type === 'bmi') calculateBMI();
+      else if (type === 'bmr') calculateBMR();
+      else if (type === 'tdee') calculateTDEE();
+      else if (type === 'ibw') calculateIBW();
+      else if (type === 'hydration') calculateHydration();
+      else if (type === 'macros') calculateMacros();
+    }
+
+    function calculateBMI() {
+      const w = parseFloat(document.getElementById('bmi-weight').value) || 0;
+      const h = parseFloat(document.getElementById('bmi-height').value) || 0;
+      if (w <= 0 || h <= 0) return;
+      const bmi = Formulas.bmi(w, h);
+      const cat = Formulas.bmiCategory(bmi);
+
+      document.getElementById('calc-result-val').textContent = bmi;
+      document.getElementById('calc-result-cat').textContent = cat.category;
+      document.getElementById('calc-result-cat').className = 'calc-result-badge badge ' + (cat.category.includes('Normal') ? 'badge-success' : 'badge-warning');
+      document.getElementById('calc-result-detail').textContent = `BMI of ${bmi} indicates ${cat.category.toLowerCase()} status. Recommended healthy reference range is 18.5 – 24.9 kg/m².`;
+    }
+
+    function calculateBMR() {
+      const g = document.getElementById('bmr-gender').value;
+      const a = parseFloat(document.getElementById('bmr-age').value) || 0;
+      const w = parseFloat(document.getElementById('bmr-weight').value) || 0;
+      const h = parseFloat(document.getElementById('bmr-height').value) || 0;
+      const bmr = Formulas.bmrMifflin(w, h, a, g);
+
+      document.getElementById('calc-result-val').textContent = bmr + ' kcal';
+      document.getElementById('calc-result-cat').textContent = 'Basal Metabolic Rate';
+      document.getElementById('calc-result-cat').className = 'calc-result-badge badge badge-primary';
+      document.getElementById('calc-result-detail').textContent = `Estimated energy expended at complete rest. You require at least ${bmr} kcal/day to maintain essential physiological function.`;
+    }
+
+    function calculateTDEE() {
+      const bmr = parseFloat(document.getElementById('tdee-bmr').value) || 0;
+      const act = parseFloat(document.getElementById('tdee-activity').value) || 1.2;
+      const tdee = Formulas.tdee(bmr, act);
+
+      document.getElementById('calc-result-val').textContent = tdee + ' kcal';
+      document.getElementById('calc-result-cat').textContent = 'Total Energy Expenditure';
+      document.getElementById('calc-result-cat').className = 'calc-result-badge badge badge-primary';
+      document.getElementById('calc-result-detail').textContent = `Total daily calorie expenditure factoring activity. Estimated maintenance target is ${tdee} kcal/day.`;
+    }
+
+    function calculateIBW() {
+      const g = document.getElementById('ibw-gender').value;
+      const h = parseFloat(document.getElementById('ibw-height').value) || 0;
+      const ibw = Formulas.ibwDevine(h, g);
+
+      document.getElementById('calc-result-val').textContent = ibw + ' kg';
+      document.getElementById('calc-result-cat').textContent = 'Ideal Body Weight (Devine)';
+      document.getElementById('calc-result-cat').className = 'calc-result-badge badge badge-success';
+      document.getElementById('calc-result-detail').textContent = `Estimated ideal body weight for a ${h} cm ${g} according to the clinical Devine equation.`;
+    }
+
+    function calculateHydration() {
+      const w = parseFloat(document.getElementById('hydro-weight').value) || 0;
+      const hydroMl = Math.round(w * 35);
+      const glasses = Math.round(hydroMl / 250);
+
+      document.getElementById('calc-result-val').textContent = (hydroMl / 1000).toFixed(1) + ' L';
+      document.getElementById('calc-result-cat').textContent = `~${glasses} Glasses (250ml)`;
+      document.getElementById('calc-result-cat').className = 'calc-result-badge badge badge-info';
+      document.getElementById('calc-result-detail').textContent = `Baseline daily fluid requirement calculated at 35ml per kg body weight (${hydroMl} ml total).`;
+    }
+
+    function calculateMacros() {
+      const cal = parseFloat(document.getElementById('macro-calories').value) || 2000;
+      const goal = document.getElementById('macro-goal').value;
+
+      let cRatio = 0.5, pRatio = 0.25, fRatio = 0.25;
+      if (goal === 'weight-loss') { cRatio = 0.4; pRatio = 0.35; fRatio = 0.25; }
+      else if (goal === 'keto') { cRatio = 0.2; pRatio = 0.35; fRatio = 0.45; }
+
+      const carbsG = Math.round((cal * cRatio) / 4);
+      const proteinG = Math.round((cal * pRatio) / 4);
+      const fatG = Math.round((cal * fRatio) / 9);
+
+      document.getElementById('calc-result-val').textContent = `${carbsG}g / ${proteinG}g / ${fatG}g`;
+      document.getElementById('calc-result-cat').textContent = 'Carbs / Protein / Fat';
+      document.getElementById('calc-result-cat').className = 'calc-result-badge badge badge-primary';
+      document.getElementById('calc-result-detail').textContent = `Target daily split: ${carbsG}g Carbs (${Math.round(cRatio*100)}%), ${proteinG}g Protein (${Math.round(pRatio*100)}%), and ${fatG}g Fat (${Math.round(fRatio*100)}%).`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      calculateBMI();
+    });
+  </script>
 </body>
 </html>

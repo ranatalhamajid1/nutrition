@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient EHR Record | NutriVerse Pro</title>
+  <meta name="description" content="Clinical Electronic Health Record (EHR) interface for Dietitian Maira Majid Rana on NutriVerse Pro.">
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📋</text></svg>">
+  
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="navbar-brand">
+        <div class="brand-badge">🥗</div>
+        <div class="brand-name">NutriVerse <span>Pro</span></div>
+      </a>
+
+      <nav>
+        <ul class="navbar-nav">
+          <li><a href="admin-dashboard.html" class="nav-link">Clinical Dashboard</a></li>
+          <li><a href="patient-ehr.html" class="nav-link active">Patient EHR</a></li>
+          <li><a href="diet-planner.html" class="nav-link">Diet Builder</a></li>
+          <li><a href="calculators.html" class="nav-link">NutriTools</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbar-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">🌙</button>
+        <a href="admin-dashboard.html" class="btn btn-secondary">Back to Roster</a>
+        <button id="mobileHamburger" class="mobile-hamburger" aria-label="Open navigation menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section-sm">
+    <div class="container">
+      
+      <!-- Patient Profile Header -->
+      <div class="card mb-xl">
+        <div class="flex justify-between items-center flex-wrap gap-md">
+          <div class="flex items-center gap-md">
+            <div style="width: 52px; height: 52px; border-radius: 50%; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: var(--fw-bold);">
+              AR
+            </div>
+            <div>
+              <span class="badge badge-warning mb-xs">Diabetes Type 2 & Hypertension</span>
+              <h2>Ahmed Raza <span style="font-size: var(--font-sm); font-weight: var(--fw-regular); color: var(--text-muted);">(ID: pat_1)</span></h2>
+              <div style="font-size: var(--font-sm); color: var(--text-muted);">45 yrs • Male • 175 cm • 82.0 kg</div>
+            </div>
+          </div>
+          <div class="flex gap-sm">
+            <a href="diet-planner.html" class="btn btn-primary">Edit Diet Plan</a>
+            <button class="btn btn-secondary" onclick="window.print()">Print EHR Report</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EHR Grid -->
+      <div class="content-grid">
+        
+        <!-- Left Column -->
+        <div class="flex flex-col gap-xl">
+          
+          <!-- Anthropometrics & Metabolic Vitals -->
+          <div class="card">
+            <h3 style="font-size: var(--font-lg); margin-bottom: var(--space-lg);">🩺 Baseline Clinical Vitals</h3>
+            <div class="grid-4" style="gap: var(--space-md);">
+              <div style="background: var(--bg-secondary); padding: var(--space-md); border-radius: var(--radius-md);">
+                <div style="font-size: var(--font-xs); color: var(--text-muted); margin-bottom: 4px;">Current BMI</div>
+                <div style="font-size: var(--font-xl); font-weight: var(--fw-bold); color: var(--warning);">26.8 <span style="font-size: 11px; font-weight: var(--fw-regular);">kg/m²</span></div>
+              </div>
+              <div style="background: var(--bg-secondary); padding: var(--space-md); border-radius: var(--radius-md);">
+                <div style="font-size: var(--font-xs); color: var(--text-muted); margin-bottom: 4px;">BMR (Mifflin)</div>
+                <div style="font-size: var(--font-xl); font-weight: var(--fw-bold);">1,720 <span style="font-size: 11px; font-weight: var(--fw-regular);">kcal</span></div>
+              </div>
+              <div style="background: var(--bg-secondary); padding: var(--space-md); border-radius: var(--radius-md);">
+                <div style="font-size: var(--font-xs); color: var(--text-muted); margin-bottom: 4px;">TDEE (Light)</div>
+                <div style="font-size: var(--font-xl); font-weight: var(--fw-bold); color: var(--primary);">2,365 <span style="font-size: 11px; font-weight: var(--fw-regular);">kcal</span></div>
+              </div>
+              <div style="background: var(--bg-secondary); padding: var(--space-md); border-radius: var(--radius-md);">
+                <div style="font-size: var(--font-xs); color: var(--text-muted); margin-bottom: 4px;">IBW (Devine)</div>
+                <div style="font-size: var(--font-xl); font-weight: var(--fw-bold);">68.5 <span style="font-size: 11px; font-weight: var(--fw-regular);">kg</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lab Results Table -->
+          <div class="card">
+            <h3 style="font-size: var(--font-lg); margin-bottom: var(--space-md);">🧪 Laboratory Biomarkers</h3>
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Biomarker</th>
+                    <th>Result Value</th>
+                    <th>Reference Range</th>
+                    <th>Clinical Interpretation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>HbA1c</td>
+                    <td><strong>7.2 %</strong></td>
+                    <td>&lt; 5.7 %</td>
+                    <td><span class="badge badge-warning">Elevated (Diabetic Range)</span></td>
+                  </tr>
+                  <tr>
+                    <td>Fasting Blood Glucose</td>
+                    <td><strong>142 mg/dL</strong></td>
+                    <td>70 – 99 mg/dL</td>
+                    <td><span class="badge badge-warning">Elevated</span></td>
+                  </tr>
+                  <tr>
+                    <td>Total Cholesterol</td>
+                    <td><strong>195 mg/dL</strong></td>
+                    <td>&lt; 200 mg/dL</td>
+                    <td><span class="badge badge-success">Desirable</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Clinical Notes -->
+          <div class="card">
+            <h3 style="font-size: var(--font-lg); margin-bottom: var(--space-md);">📝 Private Dietitian Consultation Notes</h3>
+            <textarea class="form-control" rows="4" style="margin-bottom: var(--space-md);">Patient reports good adherence to 1600 kcal carbohydrate exchange plan. Morning blood glucose averaged 135 mg/dL over last 7 days. Weight reduced by 1.2 kg in past 2 weeks. Continue current carbohydrate distribution schedule.</textarea>
+            <button class="btn btn-primary" onclick="if(typeof Toast !== 'undefined') Toast.success('Clinical note saved securely!')">Save Clinical Notes</button>
+          </div>
+
+        </div>
+
+        <!-- Right Column -->
+        <div class="flex flex-col gap-xl">
+          
+          <div class="card">
+            <h4 class="mb-md">Medical Alerts</h4>
+            <div class="badge badge-danger mb-xs" style="display: block; text-align: left; padding: 8px 12px; border-radius: var(--radius-sm);">
+              ⚠️ Allergy: Peanuts & Tree Nuts
+            </div>
+            <div class="badge badge-warning" style="display: block; text-align: left; padding: 8px 12px; border-radius: var(--radius-sm);">
+              ⚠️ Pre-Hypertension Monitoring Needed
+            </div>
+          </div>
+
+          <div class="card">
+            <h4 class="mb-md">Attending Clinician</h4>
+            <div style="font-weight: var(--fw-bold);">Dietitian Maira Majid Rana</div>
+            <div style="font-size: var(--font-xs); color: var(--text-muted); margin-top: 2px;">Consultant Clinical Dietitian</div>
+            <div style="font-size: var(--font-xs); color: var(--text-muted);">Lahore, Pakistan</div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer-compact">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 NutriVerse Pro. Clinical Health Record.</div>
+        <div><a href="admin-dashboard.html" class="footer-link">Back to Roster</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

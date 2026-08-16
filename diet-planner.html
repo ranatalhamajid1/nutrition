@@ -3,615 +3,164 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Diet Planner Wizard | NutriVerse</title>
-  
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥗</text></svg>">
-  
-  <!-- CSS Stylesheets -->
+  <title>Clinical Diet Planner | NutriVerse Pro</title>
+  <meta name="description" content="Exchange-based clinical diet planner wizard for Dietitian Maira Majid Rana.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📋</text></svg>">
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/diet-planner.css">
-  
-  <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
-  <!-- Page Wrapper -->
-  <div class="page-wrapper">
-    
-    <!-- Sidebar Overlay -->
-    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="navbar-brand">
+        <div class="brand-badge">🥗</div>
+        <div class="brand-name">NutriVerse <span>Pro</span></div>
+      </a>
 
-    <!-- Sidebar Navigation -->
-    <aside id="sidebar" class="sidebar">
-      <div class="sidebar-header">
-        <a href="index.html" class="sidebar-logo">
-          <div class="logo-icon">🥗</div>
-          <div class="logo-text">Nutri<span>Verse</span></div>
-        </a>
-      </div>
-
-      <nav class="sidebar-nav">
-        <!-- Main Section -->
-        <div class="sidebar-nav-section">
-          <div class="sidebar-nav-title">Main</div>
-          <a href="index.html" class="nav-item">
-            <span class="nav-icon">📊</span>
-            <span>Dashboard</span>
-          </a>
-        </div>
-
-        <!-- Clinical Section -->
-        <div class="sidebar-nav-section">
-          <div class="sidebar-nav-title">Clinical Practice</div>
-          <a href="diet-planner.html" class="nav-item">
-            <span class="nav-icon">📋</span>
-            <span>Diet Planner</span>
-          </a>
-          <a href="calculators.html" class="nav-item">
-            <span class="nav-icon">🧮</span>
-            <span>Calculators</span>
-          </a>
-          <a href="simulation.html" class="nav-item">
-            <span class="nav-icon">🏥</span>
-            <span>Case Simulation</span>
-          </a>
-        </div>
-
-        <!-- Daily Tools Section -->
-        <div class="sidebar-nav-section">
-          <div class="sidebar-nav-title">Daily Tools</div>
-          <a href="meals.html" class="nav-item">
-            <span class="nav-icon">🍎</span>
-            <span>Meals & Recipes</span>
-          </a>
-          <a href="tracking.html" class="nav-item">
-            <span class="nav-icon">⏰</span>
-            <span>Daily Tracking</span>
-          </a>
-        </div>
-
-        <!-- Academic Community Section -->
-        <div class="sidebar-nav-section">
-          <div class="sidebar-nav-title">Academic Community</div>
-          <a href="portfolio.html" class="nav-item">
-            <span class="nav-icon">🎓</span>
-            <span>Student Portfolio</span>
-          </a>
-          <a href="forum.html" class="nav-item">
-            <span class="nav-icon">💬</span>
-            <span>Community Forum</span>
-          </a>
-          <a href="leaderboard.html" class="nav-item">
-            <span class="nav-icon">🏆</span>
-            <span>Leaderboard</span>
-          </a>
-        </div>
+      <nav>
+        <ul class="navbar-nav">
+          <li><a href="patient-dashboard.html" class="nav-link">Portal</a></li>
+          <li><a href="diet-planner.html" class="nav-link active">Diet Planner</a></li>
+          <li><a href="calculators.html" class="nav-link">Calculators</a></li>
+          <li><a href="tracking.html" class="nav-link">Tracking</a></li>
+          <li><a href="meals.html" class="nav-link">Meals</a></li>
+        </ul>
       </nav>
 
-      <!-- Sidebar User Profile Footer -->
-      <div class="sidebar-footer">
-        <div class="sidebar-user" onclick="window.location.href='portfolio.html'">
-          <div class="avatar user-display-avatar">TK</div>
-          <div class="user-info">
-            <div class="user-name user-display-name">Talha Khan</div>
-            <div class="user-role user-display-role">Nutrition Student</div>
-          </div>
-        </div>
+      <div class="navbar-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">🌙</button>
+        <a href="admin-dashboard.html" class="btn btn-primary">Dietitian Portal</a>
+        <button id="mobileHamburger" class="mobile-hamburger" aria-label="Open navigation menu">☰</button>
       </div>
-    </aside>
+    </div>
+  </header>
 
-    <!-- Main Content Panel -->
-    <main class="main-content">
+  <!-- Mobile Menu Drawer -->
+  <div id="mobileDrawerOverlay" class="mobile-drawer-overlay"></div>
+  <aside id="mobileDrawer" class="mobile-drawer">
+    <div>
+      <div class="mobile-drawer-header">
+        <a href="index.html" class="navbar-brand">
+          <div class="brand-badge">🥗</div>
+          <div class="brand-name">NutriVerse <span>Pro</span></div>
+        </a>
+        <button id="closeMobileDrawer" class="mobile-drawer-close" aria-label="Close menu">✕</button>
+      </div>
+      <nav class="mobile-drawer-nav">
+        <a href="patient-dashboard.html" class="nav-link">Portal</a>
+        <a href="diet-planner.html" class="nav-link active">Diet Planner</a>
+        <a href="calculators.html" class="nav-link">Calculators</a>
+        <a href="tracking.html" class="nav-link">Tracking</a>
+        <a href="meals.html" class="nav-link">Meals</a>
+      </nav>
+    </div>
+    <div class="mobile-drawer-actions">
+      <a href="admin-dashboard.html" class="btn btn-primary w-full">Dietitian Portal</a>
+    </div>
+  </aside>
+
+  <!-- Content Workspace -->
+  <main class="section-sm">
+    <div class="container">
       
-      <!-- Top Header -->
-      <header class="header">
-        <div class="header-left">
-          <button id="hamburgerBtn" class="hamburger" aria-label="Open Navigation Menu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-          </button>
-          <div class="page-title">Clinical Diet Planner</div>
-        </div>
-
-        <div class="header-right">
-          <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark/Light Mode"></button>
-          <button class="header-icon-btn" aria-label="View Notifications">
-            <span>🔔</span>
-            <div class="notification-dot"></div>
-          </button>
-          <div class="avatar user-display-avatar" onclick="window.location.href='portfolio.html'" style="cursor: pointer;">TK</div>
-        </div>
-      </header>
-
-      <!-- Main Scrollable Content Wrapper -->
-      <div class="content-wrapper">
-        
-        <!-- 7-Step Stepper Component -->
-        <div class="stepper animate-fade-in-up">
-          <div class="step active" data-step="1">
-            <div class="step-circle">1</div>
-            <div class="step-label">Patient Info</div>
+      <div class="card mb-xl">
+        <div class="flex justify-between items-center flex-wrap gap-md">
+          <div>
+            <span class="badge badge-primary mb-xs">ADA EXCHANGE PROTOCOL</span>
+            <h2>Clinical Exchange Diet Builder</h2>
+            <p style="margin-bottom: 0;">Step-by-step assessment, energy calculation, exchange allocation, and PDF diet chart generation.</p>
           </div>
-          <div class="step" data-step="2">
-            <div class="step-circle">2</div>
-            <div class="step-label">Assessment</div>
-          </div>
-          <div class="step" data-step="3">
-            <div class="step-circle">3</div>
-            <div class="step-label">Energy Rx</div>
-          </div>
-          <div class="step" data-step="4">
-            <div class="step-circle">4</div>
-            <div class="step-label">Macros</div>
-          </div>
-          <div class="step" data-step="5">
-            <div class="step-circle">5</div>
-            <div class="step-label">Food Exchange</div>
-          </div>
-          <div class="step" data-step="6">
-            <div class="step-circle">6</div>
-            <div class="step-label">Meal Dist.</div>
-          </div>
-          <div class="step" data-step="7">
-            <div class="step-circle">7</div>
-            <div class="step-label">Save Plan</div>
+          <div class="flex gap-sm">
+            <button class="btn btn-secondary" onclick="window.print()">🖨️ Print / Save PDF</button>
           </div>
         </div>
-
-        <!-- Wizard Tabs Content Panels -->
-        <div class="wizard-content animate-fade-in-up" style="animation-delay: 0.1s;">
-          
-          <!-- STEP 1: Patient Info -->
-          <div class="wizard-tab active" id="step1">
-            <div class="card p-xl">
-              <h3 class="card-title" style="margin-bottom: var(--space-md); display: flex; align-items: center; gap: 8px;">
-                <span>👤</span> Patient Vitals & Demographics
-              </h3>
-              
-              <!-- Saved Patients Load Dropdown -->
-              <div class="form-group" style="max-width: 350px; margin-bottom: var(--space-lg);">
-                <label class="form-label" for="loadPatient">📁 Load Existing Patient Profile</label>
-                <select id="loadPatient" class="form-control">
-                  <!-- Seeded options rendered dynamically -->
-                </select>
-              </div>
-
-              <!-- Demographics Form -->
-              <div class="form-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-md);">
-                <div class="form-group">
-                  <label class="form-label" for="patName">Patient Name</label>
-                  <input type="text" id="patName" class="form-control" placeholder="Enter full name" required>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="patAge">Age (Years)</label>
-                  <input type="number" id="patAge" class="form-control" placeholder="e.g., 30" min="1" max="120" required>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="patGender">Biological Gender</label>
-                  <select id="patGender" class="form-control">
-                    <option value="male">Male</option>
-                    <option value="female">Female</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="patWeight">Weight (kg)</label>
-                  <input type="number" id="patWeight" class="form-control" placeholder="e.g., 70" step="0.1" required>
-                </div>
-                
-                <!-- Heights -->
-                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm);">
-                  <div>
-                    <label class="form-label" for="patHeightFeet">Height (Feet)</label>
-                    <select id="patHeightFeet" class="form-control">
-                      <option value="3">3 ft</option>
-                      <option value="4">4 ft</option>
-                      <option value="5" selected>5 ft</option>
-                      <option value="6">6 ft</option>
-                      <option value="7">7 ft</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label class="form-label" for="patHeightInches">Height (Inches)</label>
-                    <select id="patHeightInches" class="form-control">
-                      <option value="0">0 in</option>
-                      <option value="1">1 in</option>
-                      <option value="2">2 in</option>
-                      <option value="3">3 in</option>
-                      <option value="4">4 in</option>
-                      <option value="5">5 in</option>
-                      <option value="6">6 in</option>
-                      <option value="7">7 in</option>
-                      <option value="8" selected>8 in</option>
-                      <option value="9">9 in</option>
-                      <option value="10">10 in</option>
-                      <option value="11">11 in</option>
-                    </select>
-                  </div>
-                </div>
-                
-                <!-- Lifestyle details -->
-                <div class="form-group">
-                  <label class="form-label" for="patActivity">Activity Level</label>
-                  <select id="patActivity" class="form-control">
-                    <option value="sedentary">Sedentary (Little or no exercise)</option>
-                    <option value="light">Light (1-3 days/week exercise)</option>
-                    <option value="moderate">Moderate (3-5 days/week exercise)</option>
-                    <option value="active">Active (6-7 days/week exercise)</option>
-                    <option value="very_active">Very Active (Professional athlete)</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="patGoal">Primary Diet Goal</label>
-                  <select id="patGoal" class="form-control">
-                    <option value="loss">Weight Loss (Caloric Deficit)</option>
-                    <option value="gain">Weight Gain (Caloric Surplus)</option>
-                    <option value="maintenance" selected>Weight Maintenance</option>
-                  </select>
-                </div>
-                
-                <!-- Medical conditions -->
-                <div class="form-group">
-                  <label class="form-label" for="patConditions">Medical Conditions</label>
-                  <input type="text" id="patConditions" class="form-control" placeholder="e.g., Hypertension, PCOS, Diabetes">
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="patAllergies">Allergies / Intolerances</label>
-                  <input type="text" id="patAllergies" class="form-control" placeholder="e.g., Peanut, Lactose, Gluten">
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- STEP 2: Assessment Details -->
-          <div class="wizard-tab" id="step2">
-            <!-- Health Assessment Grid Cards -->
-            <div class="assessment-grid">
-              
-              <!-- BMI Card -->
-              <div class="assessment-card" id="bmiAssessCard">
-                <span class="tag" style="background: var(--primary-lighter); color: var(--primary); font-size: 11px; margin-bottom: 6px;">INDEX</span>
-                <div class="card-subtitle">Body Mass Index</div>
-                <div class="card-value" id="bmiValText">0.0</div>
-                <div id="bmiCatText" class="card-title">Normal</div>
-                <div id="bmiRiskText" style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Risk: Minimal</div>
-              </div>
-
-              <!-- BMR Card -->
-              <div class="assessment-card">
-                <span class="tag" style="background: var(--warning-bg); color: var(--warning); font-size: 11px; margin-bottom: 6px;">METABOLIC RATE</span>
-                <div class="card-subtitle">Basal Energy Needs</div>
-                <div class="card-value" id="bmrMifflinText">0 kcal</div>
-                <div class="card-title" style="font-size: 13px;">Mifflin-St Jeor Formula</div>
-                <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Harris-Benedict: <span id="bmrHarrisText">0 kcal</span></div>
-              </div>
-
-              <!-- Ideal Weight Card -->
-              <div class="assessment-card">
-                <span class="tag" style="background: var(--info-bg); color: var(--info); font-size: 11px; margin-bottom: 6px;">IDEAL VALUE</span>
-                <div class="card-subtitle">Ideal Body Weight</div>
-                <div class="card-value" id="ibwText">0 kg</div>
-                <div class="card-title" style="font-size: 13px;">Devine Formula</div>
-                <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Based on height & gender</div>
-              </div>
-
-              <!-- Body Fat Card -->
-              <div class="assessment-card">
-                <span class="tag" style="background: #fce7f3; color: #db2777; font-size: 11px; margin-bottom: 6px;">ESTIMATED %</span>
-                <div class="card-subtitle">Body Fat Percentage</div>
-                <div class="card-value" id="bodyFatText">0%</div>
-                <div class="card-title" style="font-size: 13px;">Deurenberg Method</div>
-                <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Height: <span id="heightCmText">0 cm</span></div>
-              </div>
-
-            </div>
-
-            <!-- Health Assessment warnings -->
-            <div id="assessAlerts"></div>
-          </div>
-
-          <!-- STEP 3: Energy RX -->
-          <div class="wizard-tab" id="step3">
-            <div class="card p-xl">
-              <h3 class="card-title" style="margin-bottom: var(--space-lg);">Prescribed Caloric Formula</h3>
-              
-              <div class="rx-container">
-                <div class="rx-form-panel">
-                  
-                  <!-- BMR displayed -->
-                  <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid var(--border-light); padding-bottom: 12px;">
-                    <div>
-                      <strong>Basal Metabolic Rate (BMR)</strong>
-                      <p style="font-size: 12px; color: var(--text-muted); margin: 0;">Baseline cellular caloric requirements</p>
-                    </div>
-                    <span id="rxBmrDisplay" style="font-size: 18px; font-weight: bold;">0 kcal</span>
-                  </div>
-
-                  <!-- Activity Multiplier select -->
-                  <div class="form-group">
-                    <label class="form-label" for="activityFactorSelect">📊 Activity Factor Multiplier</label>
-                    <select id="activityFactorSelect" class="form-control">
-                      <option value="1.2" selected>Sedentary (BMR × 1.2)</option>
-                      <option value="1.375">Light Activity (BMR × 1.375)</option>
-                      <option value="1.55">Moderate Activity (BMR × 1.55)</option>
-                      <option value="1.725">Active (BMR × 1.725)</option>
-                      <option value="1.9">Very Active (BMR × 1.9)</option>
-                    </select>
-                  </div>
-
-                  <!-- Stress Multiplier select -->
-                  <div class="form-group">
-                    <label class="form-label" for="stressFactorSelect">🩹 Clinical Stress Factor</label>
-                    <select id="stressFactorSelect" class="form-control">
-                      <option value="1.0" selected>Normal/Healthy (TDEE × 1.0)</option>
-                      <option value="1.2">Minor Surgery (TDEE × 1.2)</option>
-                      <option value="1.3">Skeletal Trauma (TDEE × 1.3)</option>
-                      <option value="1.4">Severe Infection (TDEE × 1.4)</option>
-                      <option value="1.5">Severe Burns / Major Injury (TDEE × 1.5)</option>
-                    </select>
-                  </div>
-
-                  <!-- Total Daily Energy Expenditure Displayed -->
-                  <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid var(--border-light); padding-bottom: 12px;">
-                    <div>
-                      <strong>Total Daily Energy Expenditure (TDEE)</strong>
-                      <p style="font-size: 12px; color: var(--text-muted); margin: 0;">Calculated maintenance calories</p>
-                    </div>
-                    <span id="rxTdeeDisplay" style="font-size: 18px; font-weight: bold;">0 kcal</span>
-                  </div>
-
-                  <!-- Diet Adjustment Surplus/Deficit -->
-                  <div class="form-group">
-                    <label class="form-label" for="calAdjustmentSelect">🎯 Target Calorie Adjustment (Goal Specific)</label>
-                    <select id="calAdjustmentSelect" class="form-control">
-                      <option value="-500">Weight Loss: Deficit of -500 kcal</option>
-                      <option value="-300">Weight Loss: Moderate Deficit of -300 kcal</option>
-                      <option value="0" selected>Maintenance: 0 kcal adjustment</option>
-                      <option value="300">Weight Gain: Moderate Surplus of +300 kcal</option>
-                      <option value="500">Weight Gain: Surplus of +500 kcal</option>
-                    </select>
-                  </div>
-
-                </div>
-
-                <!-- Final Prescription Panel -->
-                <div class="rx-display-panel">
-                  <div style="font-size: 18px; font-weight: bold; opacity: 0.9;">Prescribed Calories</div>
-                  <div id="rxFinalPrescribed" class="rx-display-val">2,000 kcal</div>
-                  <p style="font-size: 12px; opacity: 0.8; line-height: 1.4; max-width: 220px; margin: 0;">This value will serve as the energy target for macro allocations and exchange serving calculations.</p>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          <!-- STEP 4: Macros -->
-          <div class="wizard-tab" id="step4">
-            <div class="card p-xl" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xl);">
-              
-              <!-- Macros sliders panel -->
-              <div>
-                <h3 class="card-title" style="margin-bottom: var(--space-md);">Macro Nutrient Distribution</h3>
-                <p class="card-subtitle" style="margin-bottom: var(--space-lg);">Distribute prescribed calories across carbohydrates, protein, and lipids.</p>
-                
-                <!-- Macro Preset Buttons -->
-                <div class="macro-presets">
-                  <button type="button" id="preset_balanced" class="btn btn-outline btn-sm">⚖️ Balanced (50/20/30)</button>
-                  <button type="button" id="preset_high_protein" class="btn btn-outline btn-sm">🍗 High Protein (40/30/30)</button>
-                  <button type="button" id="preset_keto" class="btn btn-outline btn-sm">🥑 Keto (10/25/65)</button>
-                  <button type="button" id="preset_low_fat" class="btn btn-outline btn-sm">🍚 Low Fat (60/20/20)</button>
-                </div>
-
-                <!-- Range Sliders -->
-                <div class="macro-sliders-wrap">
-                  
-                  <!-- Carbohydrates Slider -->
-                  <div class="macro-slider-item">
-                    <div class="macro-slider-header">
-                      <span>🍚 Carbohydrates</span>
-                      <span id="carbsPctVal" class="macro-slider-val">50%</span>
-                    </div>
-                    <input type="range" id="carbsRange" class="macro-slider" min="5" max="80" step="5" value="50">
-                  </div>
-
-                  <!-- Protein Slider -->
-                  <div class="macro-slider-item">
-                    <div class="macro-slider-header">
-                      <span>🍗 Protein</span>
-                      <span id="proteinPctVal" class="macro-slider-val">20%</span>
-                    </div>
-                    <input type="range" id="proteinRange" class="macro-slider" min="5" max="50" step="5" value="20">
-                  </div>
-
-                  <!-- Fat Slider -->
-                  <div class="macro-slider-item">
-                    <div class="macro-slider-header">
-                      <span>🫒 Fats</span>
-                      <span id="fatPctVal" class="macro-slider-val">30%</span>
-                    </div>
-                    <input type="range" id="fatRange" class="macro-slider" min="5" max="80" step="5" value="30">
-                  </div>
-
-                </div>
-
-                <!-- Sum validation badge -->
-                <div style="margin-top: var(--space-lg); display: flex; align-items: center; justify-content: space-between;">
-                  <div id="macroSumDisplay" class="badge bg-success">Total: 100%</div>
-                </div>
-
-                <!-- Macro slider sum error warning -->
-                <div id="macroWarning" class="alert alert-danger" style="display: none; margin-top: var(--space-md);">
-                  <span id="macroWarningText">Percentages must sum to 100%</span>
-                </div>
-              </div>
-
-              <!-- Macro breakdown table & chart -->
-              <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; border-left: 1.5px solid var(--border-light); padding-left: var(--space-2xl);">
-                <div style="width: 100%; height: 180px; margin-bottom: var(--space-md);">
-                  <canvas id="macroPlannerChart"></canvas>
-                </div>
-                
-                <table class="table" style="width: 100%; margin-top: var(--space-sm);">
-                  <thead>
-                    <tr style="border-bottom: 2px solid var(--border);">
-                      <th>Nutrient</th>
-                      <th style="text-align: right;">Grams</th>
-                      <th style="text-align: right;">Energy</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr style="border-bottom: 1px solid var(--border-light);">
-                      <td>🌾 Carbohydrates (4 kcal/g)</td>
-                      <td id="carbsValGrams" style="text-align: right; font-weight: bold;">0g</td>
-                      <td id="carbsValKcal" style="text-align: right; color: var(--text-secondary);">0 kcal</td>
-                    </tr>
-                    <tr style="border-bottom: 1px solid var(--border-light);">
-                      <td>🍗 Protein (4 kcal/g)</td>
-                      <td id="proteinValGrams" style="text-align: right; font-weight: bold;">0g</td>
-                      <td id="proteinValKcal" style="text-align: right; color: var(--text-secondary);">0 kcal</td>
-                    </tr>
-                    <tr style="border-bottom: 1px solid var(--border-light);">
-                      <td>🫒 Lipids / Fats (9 kcal/g)</td>
-                      <td id="fatValGrams" style="text-align: right; font-weight: bold;">0g</td>
-                      <td id="fatValKcal" style="text-align: right; color: var(--text-secondary);">0 kcal</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-            </div>
-          </div>
-
-          <!-- STEP 5: Food Exchange -->
-          <div class="wizard-tab" id="step5">
-            <div class="card p-xl">
-              <h3 class="card-title" style="margin-bottom: var(--space-sm);">Food Exchange System (ADA Guidelines)</h3>
-              <p class="card-subtitle" style="margin-bottom: var(--space-lg);">Translate macro prescriptions into food exchange servings. Tap up/down to adjust servings.</p>
-              
-              <div id="exchangeTableContainer">
-                <!-- FoodExchange script renders table here -->
-              </div>
-            </div>
-          </div>
-
-          <!-- STEP 6: Meal Distribution -->
-          <div class="wizard-tab" id="step6">
-            <div class="card p-xl">
-              <h3 class="card-title" style="margin-bottom: var(--space-sm);">Distribute Servings Across Meals</h3>
-              <p class="card-subtitle" style="margin-bottom: var(--space-lg);">Distribute exchange servings across 5 daily meals. The total distributed servings must equal allowed exchange servings.</p>
-              
-              <div id="distTableContainer">
-                <!-- MealDistribution script renders table here -->
-              </div>
-            </div>
-          </div>
-
-          <!-- STEP 7: Save & Print Report -->
-          <div class="wizard-tab" id="step7">
-            <div class="summary-block no-print">
-              <h3 class="card-title" style="margin-bottom: var(--space-lg); border-bottom: 2px solid var(--border-light); padding-bottom: 10px;">📋 Diet Prescription Summary Report</h3>
-              
-              <!-- Patient Details -->
-              <div class="summary-section">
-                <div class="summary-section-title">Patient Profile</div>
-                <div class="summary-patient-grid">
-                  <div class="summary-item">
-                    <span class="summary-label">Name</span>
-                    <span id="summaryName" class="summary-val">—</span>
-                  </div>
-                  <div class="summary-item">
-                    <span class="summary-label">Age</span>
-                    <span id="summaryAge" class="summary-val">—</span>
-                  </div>
-                  <div class="summary-item">
-                    <span class="summary-label">Biological Gender</span>
-                    <span id="summaryGender" class="summary-val">—</span>
-                  </div>
-                  <div class="summary-item">
-                    <span class="summary-label">Current Weight</span>
-                    <span id="summaryWeight" class="summary-val">—</span>
-                  </div>
-                  <div class="summary-item">
-                    <span class="summary-label">Height</span>
-                    <span id="summaryHeight" class="summary-val">—</span>
-                  </div>
-                  <div class="summary-item">
-                    <span class="summary-label">Evaluation BMI</span>
-                    <span id="summaryBmi" class="summary-val">—</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Energy Prescription Summary -->
-              <div class="summary-section">
-                <div class="summary-section-title">Caloric & Macronutrient Prescription</div>
-                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-lg);">
-                  <div class="summary-item">
-                    <span class="summary-label">Target Energy Level</span>
-                    <span id="summaryCalories" class="summary-val" style="font-size: 20px; color: var(--primary);">2000 kcal</span>
-                  </div>
-                  <div class="summary-item">
-                    <span class="summary-label">Macronutrient Split</span>
-                    <span id="summaryMacros" class="summary-val">—</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Exchange Summary -->
-              <div class="summary-section">
-                <div class="summary-section-title">Exchange Groups Prescribed</div>
-                <div id="summaryExchangeContainer"></div>
-              </div>
-
-              <!-- Distribution Summary -->
-              <div class="summary-section">
-                <div class="summary-section-title">Meal Schedule Distribution</div>
-                <div id="summaryDistContainer"></div>
-              </div>
-
-              <!-- Action Buttons -->
-              <div style="margin-top: var(--space-xl); display: flex; gap: var(--space-md); justify-content: flex-end;">
-                <button type="button" id="resetPlanBtn" class="btn btn-outline">🔄 Clear Wizard</button>
-                <button type="button" id="printPlanBtn" class="btn btn-outline">🖨️ Print Prescription</button>
-                <button type="button" id="savePlanBtn" class="btn btn-primary">💾 Save Prescription</button>
-              </div>
-
-            </div>
-
-            <!-- Print View Container (Hidden in screen, visible in print media query) -->
-            <div class="print-only-summary" style="display: none;">
-              <!-- Handled by CSS @media print styling -->
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Stepper Navigation Bar -->
-        <div class="wizard-nav-bar no-print animate-fade-in-up" style="animation-delay: 0.15s;">
-          <button type="button" id="prevBtn" class="btn btn-outline" style="display: none;">⬅️ Back</button>
-          <div style="flex: 1;"></div>
-          <button type="button" id="nextBtn" class="btn btn-primary">Next ➡️</button>
-        </div>
-
       </div>
-    </main>
 
-  </div>
+      <!-- 4 Step Wizard Header -->
+      <div class="card mb-xl" style="padding: var(--space-md);">
+        <div class="grid-4 text-center">
+          <div style="padding: var(--space-sm); border-bottom: 3px solid var(--primary); font-weight: var(--fw-bold); color: var(--primary);">
+            1. Patient Vitals
+          </div>
+          <div style="padding: var(--space-sm); border-bottom: 3px solid var(--border); color: var(--text-muted);">
+            2. Energy & Targets
+          </div>
+          <div style="padding: var(--space-sm); border-bottom: 3px solid var(--border); color: var(--text-muted);">
+            3. Exchange List
+          </div>
+          <div style="padding: var(--space-sm); border-bottom: 3px solid var(--border); color: var(--text-muted);">
+            4. Meal Schedule
+          </div>
+        </div>
+      </div>
 
-  <!-- Shared Scripts -->
+      <!-- Form Card -->
+      <div class="card">
+        <h3 class="mb-lg">Step 1: Patient Anthropometrics</h3>
+        <div class="grid-3 mb-xl">
+          <div class="form-group">
+            <label class="form-label">Patient Name</label>
+            <input type="text" class="form-control" value="Ahmed Raza">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Age (Years)</label>
+            <input type="number" class="form-control" value="45">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Gender</label>
+            <select class="form-control">
+              <option value="male" selected>Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Weight (kg)</label>
+            <input type="number" class="form-control" value="82">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Height (cm)</label>
+            <input type="number" class="form-control" value="175">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Clinical Goal</label>
+            <select class="form-control">
+              <option value="loss" selected>Weight Loss (-500 kcal)</option>
+              <option value="pcos">PCOS Low Glycemic</option>
+              <option value="diabetes">Diabetes Glycemic Control</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center">
+          <button class="btn btn-secondary" disabled>Previous Step</button>
+          <button class="btn btn-primary" onclick="if(typeof Toast !== 'undefined') Toast.success('Vitals saved! Proceeding to Energy calculation.')">Calculate Energy Targets →</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer-compact">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 NutriVerse Pro. Dietitian Maira Majid Rana.</div>
+        <div><a href="index.html" class="footer-link">Back to Home</a></div>
+      </div>
+    </div>
+  </footer>
+
   <script src="assets/js/storage.js"></script>
   <script src="assets/js/utils.js"></script>
   <script src="assets/js/toast.js"></script>
-  <script src="assets/js/charts.js"></script>
   <script src="assets/js/formulas.js"></script>
-  <script src="assets/js/app.js"></script>
-  
-  <!-- Step-Specific Scripts -->
   <script src="assets/js/food-exchange.js"></script>
-  <script src="assets/js/meal-distribution.js"></script>
+  <script src="assets/js/app.js"></script>
   <script src="assets/js/diet-planner.js"></script>
 </body>
 </html>

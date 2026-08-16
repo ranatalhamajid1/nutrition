@@ -3,12 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meals & Recipes | NutriVerse</title>
-  
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥗</text></svg>">
-  
-  <!-- CSS Stylesheets -->
+  <title>Meals & Clinical Recipes | NutriVerse Pro</title>
+  <meta name="description" content="Nutrient-dense recipes and food exchange database for NutriVerse Pro.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍎</text></svg>">
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
@@ -16,194 +13,95 @@
   <link rel="stylesheet" href="assets/css/meals.css">
 </head>
 <body>
-
-  <!-- Page Wrapper -->
-  <div class="page-wrapper">
-    
-    <!-- Sidebar Overlay -->
-    <div id="sidebarOverlay" class="sidebar-overlay"></div>
-
-    <!-- Sidebar Navigation -->
-    <aside id="sidebar" class="sidebar">
-      <div class="sidebar-header">
-        <a href="index.html" class="sidebar-logo">
-          <div class="logo-icon">🥗</div>
-          <div class="logo-text">Nutri<span>Verse</span></div>
-        </a>
-      </div>
-
-      <nav class="sidebar-nav">
-        <!-- Main Section -->
-        <div class="sidebar-nav-section">
-          <div class="sidebar-nav-title">Main</div>
-          <a href="index.html" class="nav-item">
-            <span class="nav-icon">📊</span>
-            <span>Dashboard</span>
-          </a>
-        </div>
-
-        <!-- Clinical Section -->
-        <div class="sidebar-nav-section">
-          <div class="sidebar-nav-title">Clinical Practice</div>
-          <a href="diet-planner.html" class="nav-item">
-            <span class="nav-icon">📋</span>
-            <span>Diet Planner</span>
-          </a>
-          <a href="calculators.html" class="nav-item">
-            <span class="nav-icon">🧮</span>
-            <span>Calculators</span>
-          </a>
-          <a href="simulation.html" class="nav-item">
-            <span class="nav-icon">🏥</span>
-            <span>Case Simulation</span>
-          </a>
-        </div>
-
-        <!-- Daily Tools Section -->
-        <div class="sidebar-nav-section">
-          <div class="sidebar-nav-title">Daily Tools</div>
-          <a href="meals.html" class="nav-item">
-            <span class="nav-icon">🍎</span>
-            <span>Meals & Recipes</span>
-          </a>
-          <a href="tracking.html" class="nav-item">
-            <span class="nav-icon">⏰</span>
-            <span>Daily Tracking</span>
-          </a>
-        </div>
-
-        <!-- Academic Section -->
-        <div class="sidebar-nav-section">
-          <div class="sidebar-nav-title">Academic Community</div>
-          <a href="portfolio.html" class="nav-item">
-            <span class="nav-icon">🎓</span>
-            <span>Student Portfolio</span>
-          </a>
-          <a href="forum.html" class="nav-item">
-            <span class="nav-icon">💬</span>
-            <span>Community Forum</span>
-          </a>
-          <a href="leaderboard.html" class="nav-item">
-            <span class="nav-icon">🏆</span>
-            <span>Leaderboard</span>
-          </a>
-        </div>
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="navbar-brand">
+        <div class="brand-badge">🥗</div>
+        <div class="brand-name">NutriVerse <span>Pro</span></div>
+      </a>
+      <nav>
+        <ul class="navbar-nav">
+          <li><a href="patient-dashboard.html" class="nav-link">Portal</a></li>
+          <li><a href="diet-planner.html" class="nav-link">Diet Planner</a></li>
+          <li><a href="meals.html" class="nav-link active">Meals & Recipes</a></li>
+          <li><a href="calculators.html" class="nav-link">Calculators</a></li>
+        </ul>
       </nav>
+      <div class="navbar-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">🌙</button>
+        <a href="login.html" class="btn btn-secondary">Sign In</a>
+        <button id="mobileHamburger" class="mobile-hamburger" aria-label="Open navigation menu">☰</button>
+      </div>
+    </div>
+  </header>
 
-      <!-- Sidebar User Profile Footer -->
-      <div class="sidebar-footer">
-        <div class="sidebar-user" onclick="window.location.href='portfolio.html'">
-          <div class="avatar user-display-avatar">TK</div>
-          <div class="user-info">
-            <div class="user-name user-display-name">Talha Khan</div>
-            <div class="user-role user-display-role">Nutrition Student</div>
-          </div>
+  <!-- Mobile Menu Drawer -->
+  <div id="mobileDrawerOverlay" class="mobile-drawer-overlay"></div>
+  <aside id="mobileDrawer" class="mobile-drawer">
+    <div>
+      <div class="mobile-drawer-header">
+        <a href="index.html" class="navbar-brand">
+          <div class="brand-badge">🥗</div>
+          <div class="brand-name">NutriVerse <span>Pro</span></div>
+        </a>
+        <button id="closeMobileDrawer" class="mobile-drawer-close" aria-label="Close menu">✕</button>
+      </div>
+      <nav class="mobile-drawer-nav">
+        <a href="patient-dashboard.html" class="nav-link">Portal</a>
+        <a href="diet-planner.html" class="nav-link">Diet Planner</a>
+        <a href="meals.html" class="nav-link active">Meals & Recipes</a>
+        <a href="calculators.html" class="nav-link">Calculators</a>
+      </nav>
+    </div>
+    <div class="mobile-drawer-actions">
+      <a href="login.html" class="btn btn-secondary w-full">Sign In</a>
+    </div>
+  </aside>
+
+  <main class="section-sm">
+    <div class="container">
+      <div class="card mb-xl">
+        <span class="badge badge-primary mb-xs">FOOD DATABASE</span>
+        <h2>Clinical Recipes & Meal Database</h2>
+        <p style="margin-bottom: 0;">Explore dietitian-approved Pakistani & international recipes categorized by macronutrient breakdown and exchange lists.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card card-interactive">
+          <div style="font-size: 36px; margin-bottom: var(--space-sm);">🥣</div>
+          <h4>High-Protein Lentil & Quinoa Bowl</h4>
+          <p style="font-size: var(--font-sm); color: var(--text-muted); margin: var(--space-xs) 0 var(--space-md);">380 kcal | 22g Protein | 48g Carbs | 10g Fat</p>
+          <span class="badge badge-success">ADA Exchange Verified</span>
+        </div>
+
+        <div class="card card-interactive">
+          <div style="font-size: 36px; margin-bottom: var(--space-sm);">🥗</div>
+          <h4>PCOS Glycemic Support Salad</h4>
+          <p style="font-size: var(--font-sm); color: var(--text-muted); margin: var(--space-xs) 0 var(--space-md);">320 kcal | 18g Protein | 25g Carbs | 16g Fat</p>
+          <span class="badge badge-primary">Low GI</span>
+        </div>
+
+        <div class="card card-interactive">
+          <div style="font-size: 36px; margin-bottom: var(--space-sm);">🍗</div>
+          <h4>Grilled Chicken & Veggie Skewers</h4>
+          <p style="font-size: var(--font-sm); color: var(--text-muted); margin: var(--space-xs) 0 var(--space-md);">420 kcal | 42g Protein | 15g Carbs | 12g Fat</p>
+          <span class="badge badge-info">High Protein</span>
         </div>
       </div>
-    </aside>
+    </div>
+  </main>
 
-    <!-- Main Content Panel -->
-    <main class="main-content">
-      
-      <!-- Top Header -->
-      <header class="header">
-        <div class="header-left">
-          <button id="hamburgerBtn" class="hamburger" aria-label="Open Navigation Menu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-          </button>
-          <div class="page-title">Meals & Recipes</div>
-        </div>
-
-        <div class="header-right">
-          <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark/Light Mode"></button>
-          <button class="header-icon-btn" aria-label="View Notifications">
-            <span>🔔</span>
-            <div class="notification-dot"></div>
-          </button>
-          <div class="avatar user-display-avatar" onclick="window.location.href='portfolio.html'" style="cursor: pointer;">TK</div>
-        </div>
-      </header>
-
-      <!-- Main Scrollable Content Wrapper -->
-      <div class="content-wrapper">
-        
-        <!-- Hero Banner Section -->
-        <div class="meals-hero">
-          <h2>Diet Plans & Culinary Database</h2>
-          <p>Browse structured clinical diet templates or log portion-controlled recipes directly into your daily tracking journal.</p>
-          <div class="meals-hero-stats">
-            <div class="meals-hero-stat">
-              <span class="stat-num">8</span>
-              <span class="stat-lbl">Categories</span>
-            </div>
-            <div class="meals-hero-stat">
-              <span class="stat-num">7</span>
-              <span class="stat-lbl">Diet Templates</span>
-            </div>
-            <div class="meals-hero-stat">
-              <span class="stat-num">10+</span>
-              <span class="stat-lbl">Recipes</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Search Bar Toolbar -->
-        <div class="meals-search-bar">
-          <div class="search-wrapper">
-            <span class="search-icon">🔍</span>
-            <input type="text" id="mealsSearch" placeholder="Search diets, recipes, or ingredients (e.g. Lentils)...">
-          </div>
-        </div>
-
-        <!-- Category Filters -->
-        <div class="filter-tabs">
-          <button class="filter-tab active" data-filter="all">All</button>
-          <button class="filter-tab" data-filter="pakistani"><span class="tab-emoji">🇵🇰</span> Pakistani</button>
-          <button class="filter-tab" data-filter="indian"><span class="tab-emoji">🇮🇳</span> Indian</button>
-          <button class="filter-tab" data-filter="mediterranean"><span class="tab-emoji">🫒</span> Mediterranean</button>
-          <button class="filter-tab" data-filter="keto"><span class="tab-emoji">🥑</span> Keto</button>
-          <button class="filter-tab" data-filter="diabetic"><span class="tab-emoji">🩸</span> Diabetic</button>
-          <button class="filter-tab" data-filter="weight-loss"><span class="tab-emoji">🥗</span> Weight Loss</button>
-          <button class="filter-tab" data-filter="muscle-gain"><span class="tab-emoji">💪</span> Muscle Gain</button>
-        </div>
-
-        <!-- Section: Structured Meal Plans -->
-        <div class="section-title-row" id="plansGridHeader">
-          <h3>📋 Structured Clinical Diet Plans</h3>
-          <span class="section-count">Pre-planned daily targets</span>
-        </div>
-        <div id="mealPlansContainer" class="meal-plans-grid">
-          <!-- Rendered dynamically -->
-        </div>
-
-        <!-- Section: Healthy Recipes Database -->
-        <div class="section-title-row" id="recipesGridHeader">
-          <h3>🍽️ Healthy Recipes Database</h3>
-          <span class="section-count">Portion-controlled foods</span>
-        </div>
-        <div id="recipesContainer" class="recipes-grid">
-          <!-- Rendered dynamically -->
-        </div>
-
-        <!-- No Results Found view -->
-        <div id="noResultsView" class="no-results" style="display:none;">
-          <div class="no-results-icon">🍽️</div>
-          <h3>No matching meals found</h3>
-          <p>Try searching for other ingredients or clearing your text input.</p>
-        </div>
-
+  <footer class="footer-compact">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 NutriVerse Pro. Dietitian Maira Majid Rana.</div>
+        <div><a href="index.html" class="footer-link">Back to Home</a></div>
       </div>
-    </main>
+    </div>
+  </footer>
 
-  </div>
-
-  <!-- Shared Scripts -->
   <script src="assets/js/storage.js"></script>
   <script src="assets/js/utils.js"></script>
-  <script src="assets/js/toast.js"></script>
   <script src="assets/js/app.js"></script>
-  
-  <!-- Page Scripts -->
-  <script src="assets/js/meals.js"></script>
 </body>
 </html>

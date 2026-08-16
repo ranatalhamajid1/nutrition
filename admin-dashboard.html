@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dietitian Clinical Portal | NutriVerse Pro</title>
+  <meta name="description" content="Professional clinical dietitian portal for Dietitian Maira Majid Rana — patient management, EHR records, and assessment tools.">
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🩺</text></svg>">
+  
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="navbar-brand">
+        <div class="brand-badge">🥗</div>
+        <div class="brand-name">NutriVerse <span>Pro</span></div>
+      </a>
+
+      <nav>
+        <ul class="navbar-nav">
+          <li><a href="admin-dashboard.html" class="nav-link active">Clinical Dashboard</a></li>
+          <li><a href="patient-ehr.html" class="nav-link">Patient EHR</a></li>
+          <li><a href="diet-planner.html" class="nav-link">Diet Builder</a></li>
+          <li><a href="calculators.html" class="nav-link">NutriTools</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbar-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">🌙</button>
+        <span class="badge badge-primary">Dietitian Mode</span>
+        <a href="login.html" class="btn btn-ghost">Sign Out</a>
+        <button id="mobileHamburger" class="mobile-hamburger" aria-label="Open navigation menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="mobileDrawerOverlay" class="mobile-drawer-overlay"></div>
+  <aside id="mobileDrawer" class="mobile-drawer">
+    <div>
+      <div class="mobile-drawer-header">
+        <a href="index.html" class="navbar-brand">
+          <div class="brand-badge">🥗</div>
+          <div class="brand-name">NutriVerse <span>Pro</span></div>
+        </a>
+        <button id="closeMobileDrawer" class="mobile-drawer-close" aria-label="Close menu">✕</button>
+      </div>
+      <nav class="mobile-drawer-nav">
+        <a href="admin-dashboard.html" class="nav-link active">Clinical Dashboard</a>
+        <a href="patient-ehr.html" class="nav-link">Patient EHR</a>
+        <a href="diet-planner.html" class="nav-link">Diet Builder</a>
+        <a href="calculators.html" class="nav-link">NutriTools</a>
+      </nav>
+    </div>
+    <div class="mobile-drawer-actions">
+      <a href="login.html" class="btn btn-secondary w-full">Sign Out</a>
+    </div>
+  </aside>
+
+  <!-- Content Workspace -->
+  <main class="section-sm">
+    <div class="container">
+      
+      <!-- Welcome Header -->
+      <div class="dashboard-header">
+        <div class="dashboard-header-inner">
+          <div>
+            <span class="badge badge-primary mb-xs">CLINICAL PRACTICE DASHBOARD</span>
+            <h1>Dietitian Maira Majid Rana</h1>
+            <p>Lead Clinical Dietitian — Lahore, Pakistan</p>
+          </div>
+          <div class="dashboard-header-actions">
+            <a href="diet-planner.html" class="btn btn-primary">+ Create Diet Plan</a>
+            <a href="patient-ehr.html" class="btn btn-secondary btn-cta-secondary">View Patient EHR</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Stat Cards Row -->
+      <div class="stats-row">
+        <div class="card stat-card">
+          <div>
+            <div class="stat-title">Active Patients</div>
+            <div class="stat-value">48</div>
+            <div class="stat-subtitle text-primary">Active Clinical Records</div>
+          </div>
+          <div class="stat-icon">👥</div>
+        </div>
+
+        <div class="card stat-card">
+          <div>
+            <div class="stat-title">Today's Appointments</div>
+            <div class="stat-value">5</div>
+            <div class="stat-subtitle text-primary">3 Completed, 2 Pending</div>
+          </div>
+          <div class="stat-icon">📅</div>
+        </div>
+
+        <div class="card stat-card">
+          <div>
+            <div class="stat-title">Pending Diet Plans</div>
+            <div class="stat-value">3</div>
+            <div class="stat-subtitle text-primary">Ready for Review</div>
+          </div>
+          <div class="stat-icon">📋</div>
+        </div>
+
+        <div class="card stat-card">
+          <div>
+            <div class="stat-title">Issued EHR Reports</div>
+            <div class="stat-value">142</div>
+            <div class="stat-subtitle text-primary">PDF Reports Exported</div>
+          </div>
+          <div class="stat-icon">📄</div>
+        </div>
+      </div>
+
+      <!-- Patient Roster Table -->
+      <div class="card">
+        <div class="flex justify-between items-center mb-lg flex-wrap gap-md">
+          <h3 style="font-size: var(--font-xl);">Active Patient Roster</h3>
+          <div class="flex gap-sm items-center">
+            <input type="text" class="form-control" placeholder="Search patients..." style="width: 200px; height: 38px;">
+            <button class="btn btn-primary btn-sm">+ Add Patient</button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Patient Name</th>
+                <th>Age / Gender</th>
+                <th>Condition / Goal</th>
+                <th>Last Visit</th>
+                <th>Adherence Status</th>
+                <th>Next Consultation</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div style="font-weight: var(--fw-bold);">Ahmed Raza</div>
+                  <div style="font-size: var(--font-xs); color: var(--text-muted);">pat_1</div>
+                </td>
+                <td>45 yrs / Male</td>
+                <td><span class="badge badge-warning">Diabetes Type 2</span></td>
+                <td>May 20, 2026</td>
+                <td><span class="badge badge-success">Good (85%)</span></td>
+                <td>May 28, 2026</td>
+                <td>
+                  <a href="patient-ehr.html" class="btn btn-secondary btn-sm">View EHR</a>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="font-weight: var(--fw-bold);">Fatima Noor</div>
+                  <div style="font-size: var(--font-xs); color: var(--text-muted);">pat_2</div>
+                </td>
+                <td>28 yrs / Female</td>
+                <td><span class="badge badge-info">PCOS Care</span></td>
+                <td>May 22, 2026</td>
+                <td><span class="badge badge-success">Optimal (92%)</span></td>
+                <td>June 02, 2026</td>
+                <td>
+                  <a href="patient-ehr.html" class="btn btn-secondary btn-sm">View EHR</a>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="font-weight: var(--fw-bold);">Ali Hassan</div>
+                  <div style="font-size: var(--font-xs); color: var(--text-muted);">pat_3</div>
+                </td>
+                <td>22 yrs / Male</td>
+                <td><span class="badge badge-primary">Sports Hypertrophy</span></td>
+                <td>May 24, 2026</td>
+                <td><span class="badge badge-warning">Moderate (70%)</span></td>
+                <td>June 05, 2026</td>
+                <td>
+                  <a href="patient-ehr.html" class="btn btn-secondary btn-sm">View EHR</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer-compact">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 NutriVerse Pro. Dietitian Portal.</div>
+        <div><a href="index.html" class="footer-link">Public Site</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

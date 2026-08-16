@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | NutriVerse Pro</title>
+  <meta name="description" content="Register for patient portal on NutriVerse Pro clinical nutrition platform.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📝</text></svg>">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+</head>
+<body>
+  <div class="auth-page">
+    
+    <!-- Left Sidebar -->
+    <div class="auth-sidebar">
+      <div>
+        <a href="index.html" class="auth-sidebar-brand">
+          <div class="brand-badge">🥗</div>
+          NutriVerse <span>Pro</span>
+        </a>
+      </div>
+      <div class="auth-sidebar-content">
+        <span class="auth-sidebar-badge">JOIN NUTRIVERSE</span>
+        <h2 class="auth-sidebar-title">Start Your Personal Clinical Care</h2>
+        <p class="auth-sidebar-desc">Access personalized food exchange diet plans, track water and calories, and message your dietitian directly.</p>
+      </div>
+      <div class="auth-sidebar-footer">© 2026 NutriVerse Pro.</div>
+    </div>
+
+    <!-- Right Form Workspace -->
+    <div class="auth-form-container">
+      <div class="auth-form-card">
+        <div class="auth-header">
+          <h1 class="auth-title">Create an Account</h1>
+          <p class="auth-subtitle">Register to start your personalized nutrition plan</p>
+        </div>
+
+        <form id="registerForm" onsubmit="event.preventDefault(); window.location.href='patient-dashboard.html';">
+          <div class="form-group">
+            <label for="regName" class="form-label">Full Name</label>
+            <input type="text" id="regName" class="form-control" placeholder="e.g. Fatima Noor" required>
+          </div>
+          <div class="form-group">
+            <label for="regEmail" class="form-label">Email Address</label>
+            <input type="email" id="regEmail" class="form-control" placeholder="name@example.com" autocomplete="email" required>
+          </div>
+          <div class="form-group">
+            <label for="regPassword" class="form-label">Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="regPassword" class="form-control" placeholder="Minimum 8 characters" autocomplete="new-password" required oninput="checkStrength(this.value)">
+              <button type="button" class="password-toggle" onclick="togglePassword('regPassword')" aria-label="Toggle password visibility">👁️</button>
+            </div>
+            <div class="password-strength">
+              <div class="strength-bar" id="str1"></div>
+              <div class="strength-bar" id="str2"></div>
+              <div class="strength-bar" id="str3"></div>
+              <div class="strength-bar" id="str4"></div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg w-full" style="margin-top: var(--space-md);">Register Account</button>
+        </form>
+
+        <div class="auth-footer-text">
+          Already have an account? <a href="login.html">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script>
+    function togglePassword(id) {
+      const input = document.getElementById(id);
+      if (input) {
+        input.type = input.type === 'password' ? 'text' : 'password';
+      }
+    }
+    function checkStrength(val) {
+      const s1 = document.getElementById('str1');
+      const s2 = document.getElementById('str2');
+      const s3 = document.getElementById('str3');
+      const s4 = document.getElementById('str4');
+      [s1, s2, s3, s4].forEach(b => b.className = 'strength-bar');
+      if (val.length > 0) s1.classList.add('active', 'strength-1');
+      if (val.length >= 6) s2.classList.add('active', 'strength-2');
+      if (val.length >= 8) s3.classList.add('active', 'strength-3');
+      if (val.length >= 10 && /[A-Z]/.test(val) && /[0-9]/.test(val)) s4.classList.add('active', 'strength-4');
+    }
+  </script>
+</body>
+</html>
