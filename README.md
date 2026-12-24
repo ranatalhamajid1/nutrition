@@ -2,19 +2,27 @@
 
 The website of dietitian Maira Majid Rana in Lahore.
 
-- **A plate you can build.** Put roti, daal, palak and other foods on a plate, drag them around, and see energy, carbohydrate, protein and fat. A ring round the plate shows how it is shared between vegetables, grains and protein.
-- **Eight service pages**, each with an example plate you can change.
-- **Calculators** for BMI (with the World Health Organization's cut-offs for Asian adults), daily energy and water.
-- **Booking** that writes a WhatsApp message for you. You press send yourself.
+- **An open tiffin** on the home page. Its boxes lift apart and the food floats out. It follows the pointer a little, and stays still for people who ask for reduced motion.
+- **Five plans**, from one talk to three months. Each plan adds a box to the tiffin and holds everything in the ones before it.
+- **28 calculators**: BMI on the South Asian and world scales, body fat, calories, macros, protein, water, pregnancy, children, blood sugar, HbA1c, cholesterol, Ramadan water and more. Heights work in feet and inches, cm, m or inches, and weights in kg, lb or stone. Blood values work in mg/dL or mmol/L. A converter also covers tola, pao, ser and mann.
+- **A plate you can build** from twelve foods, with energy, carbohydrate, protein and fat.
+- **Eight service pages**, and **booking** that writes a WhatsApp message for you. You press send yourself.
 
 ## How it is made
 
 Plain HTML, CSS and JavaScript with no libraries. `build.mjs` writes the pages into `dist/`.
 
-- Every food, the block-printed cloth and the pomegranate mark are drawn in code in `src/data/drawings.js`.
-- `src/js/plate.js` has a small physics loop: food drops, pushes its neighbours and stays inside the rim. It stops running when nothing moves, and skips the animation for people who ask for reduced motion.
-- Portions are counted in food exchanges (`src/data/foods.js`), and the sums are tested.
-- There is no account, cookie, tracker or database. A strict Content Security Policy blocks inline code and other sites.
+| File | What it holds |
+| --- | --- |
+| `src/data/plans.js` | Plan names, prices and what each one has |
+| `src/data/calculators.js` | Every calculator: its fields, its answer and where the numbers come from |
+| `src/data/formulas.js`, `units.js` | The sums and the unit changes |
+| `src/js/hero.js`, `tiffin.js`, `plate.js` | Movement: springs, one shared animation loop, and a loop that sleeps when nothing moves |
+| `src/js/calc.js` | The calculator screen |
+
+The food and the tiffin are 3D models made for this site and saved as pictures. No stock photos.
+
+There is no account, cookie, tracker or database. What you type stays in the open tab and is gone when you close it. A strict Content Security Policy blocks inline code and other sites, apart from Google Fonts for the headline font.
 
 ## Run it
 
@@ -25,4 +33,4 @@ npm test
 
 It is hosted as a static site: build command `node build.mjs`, publish folder `dist`.
 
-Fonts: Rozha One and Mukta, both under the SIL Open Font License (see `src/fonts`).
+Fonts: Libre Caslon Condensed (from Google Fonts) and Mukta, both under the SIL Open Font License.

@@ -1,16 +1,17 @@
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { SITE, SERVICES } from './src/data/site.js';
-import { sprite, cloth, border, mark } from './src/data/drawings.js';
+import { PLANS, rupees } from './src/data/plans.js';
+import { CALCULATORS, GROUPS } from './src/data/calculators.js';
 import { food } from './src/data/foods.js';
 
 const out = 'dist';
-const version = createHash('sha256').update(['src/css/site.css', 'src/js/plate.js', 'src/js/site.js'].map((f) => readFileSync(f)).join('')).digest('hex').slice(0, 8);
+const version = createHash('sha256').update(['src/css/site.css', ...readdirSync('src/js').map((f) => `src/js/${f}`), ...readdirSync('src/data').map((f) => `src/data/${f}`)].map((f) => readFileSync(f)).join('')).digest('hex').slice(0, 8);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const pic = (id, cls = '') => `<svg viewBox="0 0 100 100" aria-hidden="true"${cls ? ` class="${cls}"` : ''}><use href="/img/food.svg#${id}"/></svg>`;
+const pic = (id, cls = '') => `<img src="/img/food/${id}.webp" alt="" width="260" height="260" loading="lazy"${cls ? ` class="${cls}"` : ''}>`;
 const whatsapp = (text) => `${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
-const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'";
+const CSP = "default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self'; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; base-uri 'none'; form-action 'none'";
 
 const plate = ({ tray = true, start, id, example = '' }) => `
 <div class="plate" data-plate data-start="${start.join(',')}"${example ? ` data-example="${esc(example)}"` : ''} id="${id}">
@@ -44,10 +45,11 @@ const page = ({ path, title, description, body, cls = '', index = true }) => {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content="noindex">'}
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE.url}/img/share.png"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#A80F3C">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE.url}/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EFF1EA">
 <link rel="icon" href="/img/mark.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/rozha-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:ital,wght@0,400..700;1,400..700&amp;display=swap">
 <link rel="stylesheet" href="/css/site.css?v=${version}">
 <script type="module" src="/js/site.js?v=${version}"></script>
 </head>
@@ -56,7 +58,7 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 <header class="top">
   <a class="brand" href="/"><img src="/img/mark.svg" alt="" width="40" height="40"><span>${SITE.brand}<small>Dietitian ${SITE.name}</small></span></a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Main">${link('/#help', 'What she helps with')}${link('/calculators.html', 'Calculators')}${link('/#maira', 'About')}<a class="button" href="/book.html"${path === 'book.html' ? ' aria-current="page"' : ''}>Book a consultation</a></nav>
+  <nav id="nav" aria-label="Main">${link('/#help', 'Services')}${link('/plans.html', 'Plans')}${link('/calculators.html', 'Calculators')}${link('/#maira', 'About')}<a class="button" href="/book.html"${path === 'book.html' ? ' aria-current="page"' : ''}>Book a consultation</a></nav>
 </header>
 <main id="main">
 ${body}
@@ -72,44 +74,57 @@ ${body}
 </html>`;
 };
 
+const planList = (open) => `<div class="plans" data-plans>
+  <div class="plans-show"><div class="tiffin" data-tiffin="${PLANS.map((p) => p.box).join(',')}" aria-hidden="true"></div></div>
+  <div class="plans-list">${PLANS.map((p, i) => `<details name="plan" data-plan="${i + 1}"${p.id === open ? ' open' : ''}>
+    <summary><span class="plan-name">${p.name}</span><span class="plan-price">${rupees(p.price)}<small> ${p.per}</small></span></summary>
+    <div class="plan-body"><p>${p.line}</p>${i ? `<p class="plan-plus">Everything in ${PLANS[i - 1].name === 'First talk' ? 'the first talk' : `${PLANS[i - 1].name === 'Condition care' ? '' : 'the '}${PLANS[i - 1].name.toLowerCase()}`}, and</p>` : ''}<ul class="ticks">${p.adds.map((x) => `<li>${x}</li>`).join('')}</ul><p><a class="button" href="/book.html?plan=${p.id}">Ask for this plan</a></p></div>
+  </details>`).join('')}
+  <p class="small">Prices are in Pakistani rupees. Maira confirms the price and how to pay on WhatsApp before anything starts.</p></div>
+</div>`;
+
+const FACE = { 'weight-loss': 'salad', pcos: 'chana', diabetes: 'daal', 'womens-nutrition': 'palak', pregnancy: 'dahi', child: 'seb', sports: 'murgh', senior: 'khajoor' };
+const letters = [['S', -13, 1], ['E', 7, 2], ['H', 15, 3], ['A', -9, 4], ['T', 11, 5]];
 const home = `
-<section class="cloth hero">
-  <div class="hero-in">
-    <div class="hero-text">
-      <h1>Your own food, in the right amounts</h1>
-      <p class="lead">${SITE.name} is a dietitian in ${SITE.city}. She plans meals around roti, daal and sabzi, so the plan works at your own table.</p>
-      <p class="actions"><a class="button light" href="/book.html">Book a consultation</a> <a class="plain" href="#plate">Build your plate</a></p>
+<section class="hero">
+  <div class="stage" data-hero aria-hidden="true">${letters.map(([l, turn, i]) => `<span class="big-letter l${i}" data-letter="${turn}">${l}</span>`).join('')}</div>
+  <div class="hero-say">
+    <h1>Ghar ka <em>khana</em></h1>
+    <div class="hero-low">
+      <div><p class="lead">Meal plans built on the food you already cook, from ${SITE.name}, a dietitian in ${SITE.city}.</p>
+      <p class="actions"><a class="button" href="/book.html">Book a consultation</a> <a href="/plans.html">See the plans</a></p></div>
+      <ul class="rows">${[['weight-loss', 'salad'], ['diabetes', 'daal'], ['pcos', 'chana'], ['pregnancy', 'dahi']].map(([slug, f]) => `<li><a href="/services/${slug}.html">${SERVICES.find((s) => s.slug === slug).name}${pic(f)}</a></li>`).join('')}</ul>
     </div>
-    ${plate({ id: 'plate', start: ['roti', 'daal', 'salad', 'palak', 'dahi'] })}
   </div>
 </section>
 <section class="help" id="help">
   <h2>What do you need help with?</h2>
-  <ul class="katoris">${SERVICES.map((s) => `<li><a href="/services/${s.slug}.html"><span class="mini">${s.plate.slice(0, 4).map((f, i) => pic(f, `m${i}`)).join('')}</span><strong>${s.name}</strong><span>${s.line}</span></a></li>`).join('')}</ul>
+  <ul class="help-list">${SERVICES.map((s) => `<li><a href="/services/${s.slug}.html">${pic(FACE[s.slug])}<span><strong>${s.name}</strong>${s.line}</span></a></li>`).join('')}</ul>
+</section>
+<section class="table" aria-labelledby="table-h"><div class="table-in">
+  <div class="table-say"><h2 id="table-h">Build your plate</h2><p class="lead">Tap a food to put it down. Drag it around, or tap it again to take it off. The ring shows how the plate is shared.</p></div>
+  ${plate({ id: 'plate', start: ['roti', 'daal', 'salad', 'palak', 'dahi'] })}
+</div></section>
+<section class="plans-part" id="plans">
+  <div class="part-head"><h2>Five plans, one tiffin</h2><p class="lead">Each plan adds a box to the one before it. Start small and add more when you need it.</p></div>
+  ${planList('monthly')}
+</section>
+<section class="count" aria-labelledby="count-h">
+  <div class="part-head"><h2 id="count-h">Work out your numbers</h2><p class="lead">${CALCULATORS.length} calculators, in feet or centimetres, kilos or pounds. Try the first one here.</p></div>
+  <div class="calc" data-calc="bmi" data-small></div>
+  <ul class="calc-more">${['calories', 'weight-goal', 'macros', 'protein', 'pregnancy-weight', 'hba1c', 'ramadan-water', 'units'].map((c) => `<li><a href="/calculators/${c}.html">${CALCULATORS.find((x) => x.slug === c).name}</a></li>`).join('')}<li><a class="button" href="/calculators.html">All ${CALCULATORS.length} calculators</a></li></ul>
+</section>
+<section class="about" id="maira">
+  <div class="about-pic" aria-hidden="true"><img src="/img/tiffin/anar.webp" alt="" width="359" height="363" loading="lazy" class="a1"><img src="/img/tiffin/mint.webp" alt="" width="221" height="291" loading="lazy" class="a2"><img src="/img/tiffin/lemon.webp" alt="" width="363" height="362" loading="lazy" class="a3"></div>
+  <div><h2>${SITE.name}</h2><p class="lead">Maira is a dietitian based in ${SITE.city}. She works with people who have diabetes, PCOS or weight to lose, and with mothers, children, athletes and older adults.</p><p>Her degree is in ${SITE.degree}, and she has ${SITE.experience} of experience.</p><p>She sees people in ${SITE.city} and online. Plans are written in food exchanges, a method dietitians use so that one food can be traded for another without counting every calorie.</p><p class="actions"><a class="button" href="/book.html">Book with Maira</a></p></div>
 </section>
 <section class="steps" aria-labelledby="steps-h">
   <h2 id="steps-h">How a consultation goes</h2>
-  <div class="thread" data-thread>
-    <svg viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="sewn" maskUnits="userSpaceOnUse" x="-20" y="0" width="1040" height="220"><path data-reveal d="M-10 60C120 -20 220 160 340 90S560 20 670 100S880 190 1010 70" pathLength="1"/></mask></defs><path class="stitch" mask="url(#sewn)" d="M-10 60C120 -20 220 160 340 90S560 20 670 100S880 190 1010 70"/></svg>
-    <ol>
-      <li><h3>Send a message</h3><p>Tell Maira what you need help with and which days suit you. It goes straight to her WhatsApp.</p></li>
-      <li><h3>Talk about what you eat</h3><p>In person or on a call. Bring recent lab reports if you have them, and be honest about the biscuits.</p></li>
-      <li><h3>Get your plan</h3><p>A meal plan in rotis, cups and spoons, with swaps. You check in, and it changes when your week does.</p></li>
-    </ol>
-  </div>
-</section>
-<section class="count">
-  <div><h2>Work out your numbers</h2><p>Healthy weight for your height, daily energy and water. The weight ranges are the ones for South Asian adults, which are lower than the usual chart.</p><p><a class="button" href="/calculators.html">Open the calculators</a></p></div>
-  <ul class="swap" aria-label="Foods with about the same carbohydrate">
-    <li>${pic('roti')}<span>1 medium roti</span></li><li class="eq" aria-hidden="true">=</li>
-    <li>${pic('chawal')}<span>two thirds of a cup of rice</span></li><li class="eq" aria-hidden="true">=</li>
-    <li>${pic('seb')}${pic('seb')}<span>2 small apples</span></li>
-    <li class="swap-note">Each has about 30 g of carbohydrate, or two exchanges.</li>
-  </ul>
-</section>
-<section class="about" id="maira">
-  <div class="about-mark"><img src="/img/mark.svg" alt="" width="260" height="260" loading="lazy"></div>
-  <div><h2>${SITE.name}</h2><p class="lead">Maira is a dietitian based in ${SITE.city}. She works with people who have diabetes, PCOS or weight to lose, and with mothers, children, athletes and older adults.</p><p>Her degree is in ${SITE.degree}, and she has ${SITE.experience} of experience.</p><p>She sees people in ${SITE.city} and online. Plans are written in food exchanges, a method dietitians use so that one food can be traded for another without counting every calorie.</p><p><a class="button" href="/book.html">Book with Maira</a></p></div>
+  <ol>
+    <li><h3>Send a message</h3><p>Tell Maira what you need help with and which days suit you. It goes straight to her WhatsApp.</p></li>
+    <li><h3>Talk about what you eat</h3><p>In person or on a call. Bring recent lab reports if you have them, and be honest about the biscuits.</p></li>
+    <li><h3>Get your plan</h3><p>A meal plan in rotis, cups and spoons, with swaps. You check in, and it changes when your week does.</p></li>
+  </ol>
 </section>
 <section class="faq">
   <h2>Before you book</h2>
@@ -121,47 +136,57 @@ const home = `
   ].map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}
 </section>`;
 
+const yes = '<span class="yes">Yes</span>', no = '<span class="no">No</span>';
+const compare = [['Talk with Maira', yes, yes, yes, yes, yes], ['Meal plan', no, '14 days', 'Whole month', 'Whole month, renewed every 2 weeks', '3 months, renewed every 2 weeks'], ['Check-ins', no, 'One', 'Every week', 'Every week', 'Every week'], ['Questions on WhatsApp', no, no, yes, yes, yes], ['Lab reports read', no, no, no, yes, yes], ['Ramadan, weddings, travel', no, no, no, no, yes]];
+const plansPage = `
+<section class="page-head"><h1>Five plans, <em>one tiffin</em></h1><p class="lead">Each plan adds a box to the one before it. Open one to see what goes in.</p></section>
+<section class="plans-part">${planList('first-talk')}</section>
+<section class="compare" aria-labelledby="compare-h"><h2 id="compare-h">Side by side</h2>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="compare-h"><table><thead><tr><th scope="col"><span class="hidden">What you get</span></th>${PLANS.map((p) => `<th scope="col">${p.name}<small>${rupees(p.price)} ${p.per}</small></th>`).join('')}</tr></thead><tbody>${compare.map(([h, ...c]) => `<tr><th scope="row">${h}</th>${c.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
+<section class="faq"><h2>About the plans</h2>${[
+  ['Which one should I pick?', 'If you are not sure, start with the first talk. Maira will tell you if you need more, and if you do not.'],
+  ['Can I move to a bigger plan later?', 'Yes. Tell Maira on WhatsApp and she will work out the change with you.'],
+  ['I have diabetes, PCOS or I am pregnant.', 'Choose condition care or three months, so that your reports and medicine times are part of the plan. Keep seeing your doctor.'],
+].map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
+
 const list = (xs) => `<ul class="ticks">${xs.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+const TOOLS = { 'weight-loss': ['weight-goal', 'calories', 'bmi', 'waist'], pcos: ['waist', 'glycemic-load', 'calories', 'fibre'], diabetes: ['hba1c', 'blood-sugar', 'glycemic-load', 'waist'], 'womens-nutrition': ['nutrients', 'protein', 'caffeine', 'body-fat'], pregnancy: ['pregnancy-weight', 'pregnancy-calories', 'caffeine', 'nutrients'], child: ['child-calories', 'child-arm', 'units', 'water'], sports: ['macros', 'protein', 'exercise', 'water'], senior: ['protein', 'nutrients', 'cholesterol', 'salt'] };
 const service = (s, i) => {
   const next = SERVICES[(i + 1) % SERVICES.length];
+  const say = s.name === 'PCOS' ? 'PCOS' : s.name.toLowerCase();
+  const tools = (TOOLS[s.slug] || []).map((c) => CALCULATORS.find((x) => x.slug === c));
   return `
-<section class="cloth service-top"><div class="hero-in"><div class="hero-text"><p class="back"><a href="/#help">All services</a></p><h1>${s.name}</h1><p class="lead">${s.line}</p><p class="actions"><a class="button light" href="/book.html?for=${s.slug}">Book a consultation</a></p></div>${plate({ id: 'plate', start: s.plate, example: `An example plate for ${s.name === 'PCOS' ? 'PCOS' : s.name.toLowerCase()}. Add or take off food to see what changes.` })}</div></section>
+<section class="table service-top"><div class="table-in"><div class="table-say"><p class="back"><a href="/#help">All services</a></p><h1>${s.name}</h1><p class="lead">${s.line}</p><p class="actions"><a class="button light" href="/book.html?for=${s.slug}">Book a consultation</a></p></div>${plate({ id: 'plate', start: s.plate, example: `An example plate for ${say}. Add or take off food to see what changes.` })}</div></section>
 <section class="service-text">
   <p class="plate-note"><strong>About this plate.</strong> ${s.plateNote} It is an example. Yours will depend on you.</p>
   <p class="intro">${s.intro}</p>
   <div class="two"><div><h2>What Maira looks at</h2>${list(s.looks)}</div><div><h2>What your plan has</h2>${list(s.plan)}</div></div>
+  <div class="tools"><h2>Calculators for this</h2><ul class="help-list">${tools.map((c) => `<li><a href="/calculators/${c.slug}.html"><span><strong>${c.name}</strong>${c.line}</span></a></li>`).join('')}</ul></div>
   <p class="care"><strong>Please note.</strong> ${s.care}</p>
-  <p class="next"><a class="button" href="/book.html?for=${s.slug}">Book for ${s.name === 'PCOS' ? 'PCOS' : s.name.toLowerCase()}</a> <a href="/services/${next.slug}.html">Next: ${next.name}</a></p>
+  <p class="actions"><a class="button" href="/book.html?for=${s.slug}">Book for ${say}</a> <a href="/plans.html">See the plans</a> <a href="/services/${next.slug}.html">Next: ${next.name}</a></p>
 </section>`;
 };
 
 const field = (id, label, extra, hint = '') => `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${id}" ${extra}>${hint ? `<small>${hint}</small>` : ''}<p class="error" id="${id}-error" hidden></p></div>`;
-const calculators = `
-<section class="tool-head"><h1>Work out your numbers</h1><p class="lead">For adults who are not pregnant. The sums happen on your own phone or computer and are not saved.</p></section>
-<section class="tool">
-  <form id="calc" novalidate>
-    <fieldset class="pick"><legend>Sex</legend><label><input type="radio" name="sex" value="female" checked> Female</label><label><input type="radio" name="sex" value="male"> Male</label></fieldset>
-    ${field('age', 'Age', 'type="number" inputmode="numeric" min="18" max="100" value="30"')}
-    ${field('height', 'Height in cm', 'type="number" inputmode="decimal" min="120" max="220" step="0.1" value="160"', '5 feet 3 inches is 160 cm')}
-    ${field('weight', 'Weight in kg', 'type="number" inputmode="decimal" min="30" max="250" step="0.1" value="60"')}
-    <div class="field"><label for="activity">How active are you?</label><select id="activity" name="activity"><option value="low">Mostly sitting</option><option value="light" selected>Light exercise, 1 to 3 days a week</option><option value="moderate">Exercise 3 to 5 days a week</option><option value="high">Hard exercise most days</option></select></div>
-  </form>
-  <div class="results" id="results" aria-live="polite">
-    <div class="tape"><p class="big"><span>BMI</span> <strong data-out="bmi">0</strong></p><p data-out="band"></p>
-      <div class="ruler" data-ruler aria-hidden="true"><div class="ruler-strip"></div><i class="ruler-pin"></i></div></div>
-    <dl><div><dt>Usual weight for your height</dt><dd data-out="range"></dd></div><div><dt>Energy to stay at this weight</dt><dd data-out="energy"></dd></div><div><dt>Energy at complete rest</dt><dd data-out="rest"></dd></div><div><dt>Water, including food and chai</dt><dd data-out="water"></dd></div></dl>
-    <p class="small">BMI cannot tell muscle from fat, and these are averages. Do not cut your food based on them alone.</p>
-    <p><a class="button" data-out="send" href="/book.html">Ask Maira about these</a></p>
-  </div>
-</section>
-<section class="how"><h2>Where the numbers come from</h2><p>Energy uses the Mifflin-St Jeor equation times an activity factor. Weight ranges use the World Health Organization's 2004 cut-offs for Asian adults: 18.5 to 22.9 is usual, 23 and over is raised, 27.5 and over is high. Water is about 33 ml for each kilogram.</p></section>`;
+const calcIndex = `
+<section class="page-head"><h1>Work out <em>your numbers</em></h1><p class="lead">${CALCULATORS.length} calculators in metric and imperial units. The sums happen on your own phone or computer and are not saved.</p>
+  <div class="find"><label for="find">Find a calculator</label><input id="find" type="search" placeholder="sugar, weight, pregnancy" autocomplete="off"></div></section>
+<section class="calc-index" data-index>${GROUPS.map((g) => `<div data-group><h2>${g}</h2><ul class="help-list">${CALCULATORS.filter((c) => c.group === g).map((c) => `<li><a href="/calculators/${c.slug}.html"><span><strong>${c.name}</strong>${c.line}</span></a></li>`).join('')}</ul></div>`).join('')}<p data-none hidden>Nothing by that name. Try a shorter word.</p></section>`;
+const calcPage = (c) => `
+<section class="calc-page">
+  <nav class="calc-nav" aria-label="Calculators"><details data-calc-nav><summary>All calculators</summary>${GROUPS.map((g) => `<h2>${g}</h2><ul>${CALCULATORS.filter((x) => x.group === g).map((x) => `<li><a data-calc-link href="/calculators/${x.slug}.html"${x === c ? ' aria-current="page"' : ''}>${x.name}</a></li>`).join('')}</ul>`).join('')}</details></nav>
+  <div class="calc-main"><h1 data-calc-name>${c.name}</h1><p class="lead" data-calc-line>${c.line}</p>
+    <div class="calc" data-calc="${c.slug}"><noscript><p>This calculator needs JavaScript to run.</p></noscript></div>
+    <div class="calc-foot"><p data-calc-care${c.care ? '' : ' hidden'}>${c.care || ''}</p><p class="small"><strong>Where this comes from.</strong> <span data-calc-source>${c.source}</span></p></div></div>
+</section>`;
 
 const book = `
-<section class="tool-head"><h1>Book a consultation</h1><p class="lead">Fill this in and WhatsApp opens with your message ready. Maira replies there to agree a time.</p></section>
+<section class="page-head"><h1>Book a <em>consultation</em></h1><p class="lead">Fill this in and WhatsApp opens with your message ready. Maira replies there to agree a time.</p></section>
 <section class="tool book">
   <form id="book" novalidate>
     ${field('name', 'Your name', 'type="text" autocomplete="name" maxlength="60" required')}
     <div class="field"><label for="for">What do you need help with?</label><select id="for" name="for">${SERVICES.map((s) => `<option value="${s.slug}">${s.name}</option>`).join('')}<option value="other">Something else</option></select></div>
+    <div class="field"><label for="plan">Which plan?</label><select id="plan" name="plan"><option value="">Not sure yet</option>${PLANS.map((p) => `<option value="${p.id}">${p.name}, ${rupees(p.price)} ${p.per}</option>`).join('')}</select></div>
     <fieldset class="pick"><legend>How would you like to meet?</legend><label><input type="radio" name="how" value="online" checked> Online</label><label><input type="radio" name="how" value="in person in ${SITE.city}"> In person, ${SITE.city}</label></fieldset>
     <fieldset class="pick days"><legend>Days that suit you</legend>${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => `<label><input type="checkbox" name="day" value="${d}"> ${d}</label>`).join('')}</fieldset>
     <div class="field"><label for="note">Anything she should know? (optional)</label><textarea id="note" name="note" rows="4" maxlength="500"></textarea><small>Leave out private medical details here. You can share them when you talk.</small></div>
@@ -169,19 +194,20 @@ const book = `
   <div class="bubble-side"><h2>Your message</h2><p class="bubble" id="preview" aria-live="polite"></p><p><a class="button" id="send" href="${SITE.whatsapp}" target="_blank" rel="noopener">Open WhatsApp</a></p><p class="small">You press send in WhatsApp yourself. This site keeps no copy.</p></div>
 </section>`;
 
-const missing = `<section class="cloth lost"><div class="hero-in"><div class="hero-text"><h1>This plate is empty</h1><p class="lead">There is no page at this address.</p><p class="actions"><a class="button light" href="/">Go to the home page</a></p></div><div class="empty-plate" aria-hidden="true"></div></div></section>`;
+const missing = `<section class="page-head lost"><h1>This tiffin is <em>empty</em></h1><p class="lead">There is no page at this address.</p><p class="actions"><a class="button" href="/">Go to the home page</a></p><img src="/img/tiffin/lid.webp" alt="" width="640" height="392"></section>`;
 
 await rm(out, { recursive: true, force: true });
 await mkdir(`${out}/services`, { recursive: true });
-await mkdir(`${out}/data`, { recursive: true });
+await mkdir(`${out}/calculators`, { recursive: true });
 await Promise.all([cp('src/css', `${out}/css`, { recursive: true }), cp('src/js', `${out}/js`, { recursive: true }), cp('src/fonts', `${out}/fonts`, { recursive: true }), cp('src/img', `${out}/img`, { recursive: true })]);
-await Promise.all([cp('src/data/foods.js', `${out}/data/foods.js`), cp('src/data/formulas.js', `${out}/data/formulas.js`)]);
-await Promise.all(Object.entries({ food: sprite(), cloth: cloth(), border: border(), mark: mark() }).map(([k, v]) => writeFile(`${out}/img/${k}.svg`, v)));
+await cp('src/data', `${out}/data`, { recursive: true });
 
 for (const s of SERVICES) s.plate.forEach((id) => { if (!food(id)) throw new Error(`${s.slug}: no food called ${id}`); });
 const pages = [
   { path: 'index.html', title: `${SITE.name}, dietitian in ${SITE.city} | ${SITE.brand}`, description: `Meal plans around roti, daal and sabzi from dietitian ${SITE.name}, ${SITE.city}. Build a plate, check your numbers and book on WhatsApp.`, body: home, cls: 'home' },
-  { path: 'calculators.html', title: `Healthy weight, energy and water calculators | ${SITE.brand}`, description: 'BMI with South Asian ranges, daily energy and water, worked out on your own device.', body: calculators },
+  { path: 'plans.html', title: `Diet plans and prices | ${SITE.brand}`, description: `Five diet plans from dietitian ${SITE.name}, from ${rupees(PLANS[0].price)}. See what each one has.`, body: plansPage },
+  { path: 'calculators.html', title: `${CALCULATORS.length} nutrition calculators in kg, lb, feet and cm | ${SITE.brand}`, description: 'BMI with South Asian ranges, calories, macros, protein, body fat, pregnancy, blood sugar, HbA1c and a unit converter.', body: calcIndex },
+  ...CALCULATORS.map((c) => ({ path: `calculators/${c.slug}.html`, title: `${c.name} calculator | ${SITE.brand}`, description: c.line, body: calcPage(c) })),
   { path: 'book.html', title: `Book a consultation with ${SITE.name} | ${SITE.brand}`, description: `Book dietitian ${SITE.name} online or in ${SITE.city} through WhatsApp.`, body: book },
   { path: '404.html', title: `Page not found | ${SITE.brand}`, description: 'There is no page here.', body: missing, index: false },
   ...SERVICES.map((s, i) => ({ path: `services/${s.slug}.html`, title: `${s.name}: dietitian in ${SITE.city} | ${SITE.brand}`, description: s.line, body: service(s, i) })),
