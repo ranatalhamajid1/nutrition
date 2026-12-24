@@ -109,7 +109,7 @@ const home = `
 </section>
 <section class="about" id="maira">
   <div class="about-mark"><img src="/img/mark.svg" alt="" width="260" height="260" loading="lazy"></div>
-  <div><h2>${SITE.name}</h2><p class="lead">Maira is a dietitian based in ${SITE.city}. She works with people who have diabetes, PCOS or weight to lose, and with mothers, children, athletes and older adults.</p><p>She sees people in ${SITE.city} and online. Plans are written in food exchanges, a method dietitians use so that one food can be traded for another without counting every calorie.</p><p><a class="button" href="/book.html">Book with Maira</a></p></div>
+  <div><h2>${SITE.name}</h2><p class="lead">Maira is a dietitian based in ${SITE.city}. She works with people who have diabetes, PCOS or weight to lose, and with mothers, children, athletes and older adults.</p><p>Her degree is in ${SITE.degree}, and she has ${SITE.experience} of experience.</p><p>She sees people in ${SITE.city} and online. Plans are written in food exchanges, a method dietitians use so that one food can be traded for another without counting every calorie.</p><p><a class="button" href="/book.html">Book with Maira</a></p></div>
 </section>
 <section class="faq">
   <h2>Before you book</h2>
