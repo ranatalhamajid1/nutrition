@@ -3,7 +3,7 @@
   "version": "3.0.0",
   "private": true,
   "type": "module",
-  "description": "Website for dietitian Maira Majid Rana, Lahore: a plate you can build, body calculators and booking on WhatsApp.",
+  "description": "Website for dietitian Maira Majid Rana, Multan: plans, nutrition calculators, a plate you can build and booking.",
   "scripts": {
     "build": "node build.mjs",
     "test": "node --test tests/*.test.mjs",

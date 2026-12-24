@@ -1,6 +1,6 @@
 # NutriVerse
 
-The website of dietitian Maira Majid Rana in Lahore.
+The website of dietitian Maira Majid Rana in Multan.
 
 - **An open tiffin** on the home page. Its boxes lift apart and the food floats out. It follows the pointer a little, and stays still for people who ask for reduced motion.
 - **Five plans**, from one talk to three months. Each plan adds a box to the tiffin and holds everything in the ones before it.
