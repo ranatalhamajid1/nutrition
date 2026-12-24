@@ -95,6 +95,16 @@ test('calculators refuse unsafe answers', () => {
   assert.ok(Object.keys(check(CALCULATORS[0], { ...startValues(), height: NaN }, startUnits())).includes('height'));
 });
 
+test('contact goes to Instagram and LinkedIn only', () => {
+  for (const page of pages) {
+    const html = readFileSync(`dist/${page}`, 'utf8');
+    assert.doesNotMatch(html, /whatsapp|wa\.me|6474183|tel:/i, page);
+    assert.ok(html.includes('https://www.instagram.com/dietitian_maira_/') && html.includes('https://www.linkedin.com/in/maira-majid-2b8652400'), page);
+  }
+  assert.match(readFileSync('dist/book.html', 'utf8'), /https:\/\/ig\.me\/m\/dietitian_maira_/);
+  for (const d of ['js', 'data']) for (const f of readdirSync(`dist/${d}`)) assert.doesNotMatch(readFileSync(`dist/${d}/${f}`, 'utf8'), /whatsapp|wa\.me|6474183/i, f);
+});
+
 test('five plans, each costing more and adding something', () => {
   assert.equal(PLANS.length, 5);
   PLANS.forEach((p, i) => { assert.ok(p.adds.length && existsSync(`src/img/tiffin/${p.box}.webp`)); if (i) assert.ok(p.price > PLANS[i - 1].price); });

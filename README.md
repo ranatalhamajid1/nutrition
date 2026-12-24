@@ -6,7 +6,7 @@ The website of dietitian Maira Majid Rana in Lahore.
 - **Five plans**, from one talk to three months. Each plan adds a box to the tiffin and holds everything in the ones before it.
 - **28 calculators**: BMI on the South Asian and world scales, body fat, calories, macros, protein, water, pregnancy, children, blood sugar, HbA1c, cholesterol, Ramadan water and more. Heights work in feet and inches, cm, m or inches, and weights in kg, lb or stone. Blood values work in mg/dL or mmol/L. A converter also covers tola, pao, ser and mann.
 - **A plate you can build** from twelve foods, with energy, carbohydrate, protein and fat.
-- **Eight service pages**, and **booking** that writes a WhatsApp message for you. You press send yourself.
+- **Eight service pages**, and **booking** that writes a message for you, copies it and opens Maira's Instagram chat or LinkedIn. You press send yourself.
 
 ## How it is made
 

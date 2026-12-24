@@ -3,7 +3,6 @@ import { $, $$, calm } from './dom.js';
 import { hero } from './hero.js';
 import { Tiffin } from './tiffin.js';
 import { Calc, calcPages, CALCULATORS } from './calc.js';
-const WHATSAPP = 'https://wa.me/923016474183';
 
 const menu = $('.menu');
 menu?.addEventListener('click', () => {
@@ -74,13 +73,27 @@ if (book) {
   };
   const show = () => {
     $('#preview').textContent = text();
-    $('#send').href = `${WHATSAPP}?text=${encodeURIComponent(text())}`;
+    $('#sent').textContent = '';
     if ($('#name').value.trim()) { $('#name-error').hidden = true; $('#name').removeAttribute('aria-invalid'); }
   };
   book.addEventListener('input', show);
-  book.addEventListener('submit', (e) => { e.preventDefault(); $('#send').click(); });
-  $('#send').addEventListener('click', (e) => {
-    if ($('#name').value.trim()) return;
+  book.addEventListener('submit', (e) => { e.preventDefault(); $('[data-send]').click(); });
+  // Neither app lets a site fill in a message, so it is copied before the chat opens.
+  const copy = () => {
+    const put = (e) => { e.clipboardData.setData('text/plain', text()); e.preventDefault(); };
+    getSelection().selectAllChildren($('#preview'));
+    document.addEventListener('copy', put);
+    const done = document.execCommand('copy');
+    document.removeEventListener('copy', put);
+    if (done) getSelection().removeAllRanges();
+    return done;
+  };
+  for (const button of $$('[data-send]')) button.addEventListener('click', (e) => {
+    if ($('#name').value.trim()) {
+      const where = button.dataset.send;
+      $('#sent').textContent = copy() ? `Copied. Paste it in Maira's ${where} chat and press send.` : `Your message is selected above. Copy it, then paste it in Maira's ${where} chat.`;
+      return;
+    }
     e.preventDefault();
     const err = $('#name-error');
     err.textContent = 'Please write your name so Maira knows who is asking.';
