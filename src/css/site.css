@@ -179,6 +179,8 @@ input[aria-invalid=true] { border: 2px solid var(--tamatar); }
 .pick label:has(:checked) { background: var(--palak); border-color: var(--palak); color: #fff; } .pick label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
 .bubble-side { position: sticky; top: 100px; padding: clamp(24px, 3vw, 40px); background: var(--sage); border-radius: 30px; } .bubble-side h2 { font-size: 2.3rem; margin-bottom: 18px; }
 .bubble { white-space: pre-wrap; overflow-wrap: anywhere; padding: 18px 22px; margin-bottom: 22px; border-radius: 4px 18px 18px 18px; background: #fff; }
+.send { display: flex; flex-wrap: wrap; gap: 12px; } .button.line { background: none; color: var(--deep); box-shadow: inset 0 0 0 2px var(--deep); } .button.line:hover { background: var(--deep); color: #fff; } .sent { margin: 14px 0; font-weight: 700; min-height: 1.6em; }
+.social a { margin-right: 24px; }
 .lost img { width: min(90%, 460px); height: auto; margin-top: 40px; transform: rotate(-9deg); }
 
 .foot { margin-top: clamp(80px, 11vw, 150px); background: var(--deep); color: #fff; }

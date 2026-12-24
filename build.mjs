@@ -10,7 +10,8 @@ const out = 'dist';
 const version = createHash('sha256').update(['src/css/site.css', ...readdirSync('src/js').map((f) => `src/js/${f}`), ...readdirSync('src/data').map((f) => `src/data/${f}`)].map((f) => readFileSync(f)).join('')).digest('hex').slice(0, 8);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const pic = (id, cls = '') => `<img src="/img/food/${id}.webp" alt="" width="260" height="260" loading="lazy"${cls ? ` class="${cls}"` : ''}>`;
-const whatsapp = (text) => `${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
+const newTab = 'target="_blank" rel="noopener"';
+const social = `<a href="${SITE.instagram}" ${newTab}>Instagram</a> <a href="${SITE.linkedin}" ${newTab}>LinkedIn</a>`;
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self'; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; base-uri 'none'; form-action 'none'";
 
 const plate = ({ tray = true, start, id, example = '' }) => `
@@ -65,9 +66,9 @@ ${body}
 </main>
 <footer class="foot">
   <div class="foot-in">
-    <div><p class="foot-name">${SITE.name}</p><p>Dietitian, ${SITE.city}. Consultations in person and online.</p><p><a href="${whatsapp('Assalam-o-alaikum Maira, I would like to book a consultation.')}" target="_blank" rel="noopener">WhatsApp ${SITE.phone}</a></p></div>
+    <div><p class="foot-name">${SITE.name}</p><p>Dietitian, ${SITE.city}. Consultations in person and online.</p><p class="social">${social}</p></div>
     <nav aria-label="Services"><ul>${SERVICES.map((s) => `<li><a href="/services/${s.slug}.html">${s.name}</a></li>`).join('')}</ul></nav>
-    <p class="small">This site gives general information. It does not replace advice from your doctor. Nothing you type or build here is saved or sent until you send it yourself on WhatsApp.</p>
+    <p class="small">This site gives general information. It does not replace advice from your doctor. Nothing you type or build here is saved or sent until you send it yourself.</p>
   </div>
 </footer>
 </body>
@@ -80,7 +81,7 @@ const planList = (open) => `<div class="plans" data-plans>
     <summary><span class="plan-name">${p.name}</span><span class="plan-price">${rupees(p.price)}<small> ${p.per}</small></span></summary>
     <div class="plan-body"><p>${p.line}</p>${i ? `<p class="plan-plus">Everything in ${PLANS[i - 1].name === 'First talk' ? 'the first talk' : `${PLANS[i - 1].name === 'Condition care' ? '' : 'the '}${PLANS[i - 1].name.toLowerCase()}`}, and</p>` : ''}<ul class="ticks">${p.adds.map((x) => `<li>${x}</li>`).join('')}</ul><p><a class="button" href="/book.html?plan=${p.id}">Ask for this plan</a></p></div>
   </details>`).join('')}
-  <p class="small">Prices are in Pakistani rupees. Maira confirms the price and how to pay on WhatsApp before anything starts.</p></div>
+  <p class="small">Prices are in Pakistani rupees. Maira confirms the price and how to pay by message before anything starts.</p></div>
 </div>`;
 
 const FACE = { 'weight-loss': 'salad', pcos: 'chana', diabetes: 'daal', 'womens-nutrition': 'palak', pregnancy: 'dahi', child: 'seb', sports: 'murgh', senior: 'khajoor' };
@@ -116,12 +117,12 @@ const home = `
 </section>
 <section class="about" id="maira">
   <div class="about-pic" aria-hidden="true"><img src="/img/tiffin/anar.webp" alt="" width="359" height="363" loading="lazy" class="a1"><img src="/img/tiffin/mint.webp" alt="" width="221" height="291" loading="lazy" class="a2"><img src="/img/tiffin/lemon.webp" alt="" width="363" height="362" loading="lazy" class="a3"></div>
-  <div><h2>${SITE.name}</h2><p class="lead">Maira is a dietitian based in ${SITE.city}. She works with people who have diabetes, PCOS or weight to lose, and with mothers, children, athletes and older adults.</p><p>Her degree is in ${SITE.degree}, and she has ${SITE.experience} of experience.</p><p>She sees people in ${SITE.city} and online. Plans are written in food exchanges, a method dietitians use so that one food can be traded for another without counting every calorie.</p><p class="actions"><a class="button" href="/book.html">Book with Maira</a></p></div>
+  <div><h2>${SITE.name}</h2><p class="lead">Maira is a dietitian based in ${SITE.city}. She works with people who have diabetes, PCOS or weight to lose, and with mothers, children, athletes and older adults.</p><p>Her degree is in ${SITE.degree}, and she has ${SITE.experience} of experience.</p><p>She sees people in ${SITE.city} and online. Plans are written in food exchanges, a method dietitians use so that one food can be traded for another without counting every calorie.</p><p class="actions"><a class="button" href="/book.html">Book with Maira</a> ${social}</p></div>
 </section>
 <section class="steps" aria-labelledby="steps-h">
   <h2 id="steps-h">How a consultation goes</h2>
   <ol>
-    <li><h3>Send a message</h3><p>Tell Maira what you need help with and which days suit you. It goes straight to her WhatsApp.</p></li>
+    <li><h3>Send a message</h3><p>Tell Maira what you need help with and which days suit you. You send it to her on Instagram or LinkedIn.</p></li>
     <li><h3>Talk about what you eat</h3><p>In person or on a call. Bring recent lab reports if you have them, and be honest about the biscuits.</p></li>
     <li><h3>Get your plan</h3><p>A meal plan in rotis, cups and spoons, with swaps. You check in, and it changes when your week does.</p></li>
   </ol>
@@ -137,7 +138,7 @@ const home = `
 </section>`;
 
 const yes = '<span class="yes">Yes</span>', no = '<span class="no">No</span>';
-const compare = [['Talk with Maira', yes, yes, yes, yes, yes], ['Meal plan', no, '14 days', 'Whole month', 'Whole month, renewed every 2 weeks', '3 months, renewed every 2 weeks'], ['Check-ins', no, 'One', 'Every week', 'Every week', 'Every week'], ['Questions on WhatsApp', no, no, yes, yes, yes], ['Lab reports read', no, no, no, yes, yes], ['Ramadan, weddings, travel', no, no, no, no, yes]];
+const compare = [['Talk with Maira', yes, yes, yes, yes, yes], ['Meal plan', no, '14 days', 'Whole month', 'Whole month, renewed every 2 weeks', '3 months, renewed every 2 weeks'], ['Check-ins', no, 'One', 'Every week', 'Every week', 'Every week'], ['Questions by message', no, no, yes, yes, yes], ['Lab reports read', no, no, no, yes, yes], ['Ramadan, weddings, travel', no, no, no, no, yes]];
 const plansPage = `
 <section class="page-head"><h1>Five plans, <em>one tiffin</em></h1><p class="lead">Each plan adds a box to the one before it. Open one to see what goes in.</p></section>
 <section class="plans-part">${planList('first-talk')}</section>
@@ -145,7 +146,7 @@ const plansPage = `
   <div class="scroll" tabindex="0" role="region" aria-labelledby="compare-h"><table><thead><tr><th scope="col"><span class="hidden">What you get</span></th>${PLANS.map((p) => `<th scope="col">${p.name}<small>${rupees(p.price)} ${p.per}</small></th>`).join('')}</tr></thead><tbody>${compare.map(([h, ...c]) => `<tr><th scope="row">${h}</th>${c.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
 <section class="faq"><h2>About the plans</h2>${[
   ['Which one should I pick?', 'If you are not sure, start with the first talk. Maira will tell you if you need more, and if you do not.'],
-  ['Can I move to a bigger plan later?', 'Yes. Tell Maira on WhatsApp and she will work out the change with you.'],
+  ['Can I move to a bigger plan later?', 'Yes. Send Maira a message and she will work out the change with you.'],
   ['I have diabetes, PCOS or I am pregnant.', 'Choose condition care or three months, so that your reports and medicine times are part of the plan. Keep seeing your doctor.'],
 ].map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
 
@@ -181,7 +182,7 @@ const calcPage = (c) => `
 </section>`;
 
 const book = `
-<section class="page-head"><h1>Book a <em>consultation</em></h1><p class="lead">Fill this in and WhatsApp opens with your message ready. Maira replies there to agree a time.</p></section>
+<section class="page-head"><h1>Book a <em>consultation</em></h1><p class="lead">Fill this in and your message is written for you. Send it to Maira on Instagram or LinkedIn, and she replies there to agree a time.</p></section>
 <section class="tool book">
   <form id="book" novalidate>
     ${field('name', 'Your name', 'type="text" autocomplete="name" maxlength="60" required')}
@@ -191,7 +192,7 @@ const book = `
     <fieldset class="pick days"><legend>Days that suit you</legend>${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => `<label><input type="checkbox" name="day" value="${d}"> ${d}</label>`).join('')}</fieldset>
     <div class="field"><label for="note">Anything she should know? (optional)</label><textarea id="note" name="note" rows="4" maxlength="500"></textarea><small>Leave out private medical details here. You can share them when you talk.</small></div>
   </form>
-  <div class="bubble-side"><h2>Your message</h2><p class="bubble" id="preview" aria-live="polite"></p><p><a class="button" id="send" href="${SITE.whatsapp}" target="_blank" rel="noopener">Open WhatsApp</a></p><p class="small">You press send in WhatsApp yourself. This site keeps no copy.</p></div>
+  <div class="bubble-side"><h2>Your message</h2><p class="bubble" id="preview" aria-live="polite"></p><div class="send"><a class="button" data-send="Instagram" href="${SITE.instagramChat}" ${newTab}>Copy and open Instagram</a><a class="button line" data-send="LinkedIn" href="${SITE.linkedin}" ${newTab}>Copy and open LinkedIn</a></div><p class="sent" id="sent" role="status"></p><p class="small">The button copies your message. Paste it in the chat and press send. This site keeps no copy.</p></div>
 </section>`;
 
 const missing = `<section class="page-head lost"><h1>This tiffin is <em>empty</em></h1><p class="lead">There is no page at this address.</p><p class="actions"><a class="button" href="/">Go to the home page</a></p><img src="/img/tiffin/lid.webp" alt="" width="640" height="392"></section>`;
@@ -204,11 +205,11 @@ await cp('src/data', `${out}/data`, { recursive: true });
 
 for (const s of SERVICES) s.plate.forEach((id) => { if (!food(id)) throw new Error(`${s.slug}: no food called ${id}`); });
 const pages = [
-  { path: 'index.html', title: `${SITE.name}, dietitian in ${SITE.city} | ${SITE.brand}`, description: `Meal plans around roti, daal and sabzi from dietitian ${SITE.name}, ${SITE.city}. Build a plate, check your numbers and book on WhatsApp.`, body: home, cls: 'home' },
+  { path: 'index.html', title: `${SITE.name}, dietitian in ${SITE.city} | ${SITE.brand}`, description: `Meal plans around roti, daal and sabzi from dietitian ${SITE.name}, ${SITE.city}. Build a plate, check your numbers and book a consultation.`, body: home, cls: 'home' },
   { path: 'plans.html', title: `Diet plans and prices | ${SITE.brand}`, description: `Five diet plans from dietitian ${SITE.name}, from ${rupees(PLANS[0].price)}. See what each one has.`, body: plansPage },
   { path: 'calculators.html', title: `${CALCULATORS.length} nutrition calculators in kg, lb, feet and cm | ${SITE.brand}`, description: 'BMI with South Asian ranges, calories, macros, protein, body fat, pregnancy, blood sugar, HbA1c and a unit converter.', body: calcIndex },
   ...CALCULATORS.map((c) => ({ path: `calculators/${c.slug}.html`, title: `${c.name} calculator | ${SITE.brand}`, description: c.line, body: calcPage(c) })),
-  { path: 'book.html', title: `Book a consultation with ${SITE.name} | ${SITE.brand}`, description: `Book dietitian ${SITE.name} online or in ${SITE.city} through WhatsApp.`, body: book },
+  { path: 'book.html', title: `Book a consultation with ${SITE.name} | ${SITE.brand}`, description: `Book dietitian ${SITE.name} online or in ${SITE.city}, on Instagram or LinkedIn.`, body: book },
   { path: '404.html', title: `Page not found | ${SITE.brand}`, description: 'There is no page here.', body: missing, index: false },
   ...SERVICES.map((s, i) => ({ path: `services/${s.slug}.html`, title: `${s.name}: dietitian in ${SITE.city} | ${SITE.brand}`, description: s.line, body: service(s, i) })),
 ];

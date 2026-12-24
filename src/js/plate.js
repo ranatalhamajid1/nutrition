@@ -20,7 +20,6 @@ export class Plate {
       macros: root.querySelector('[data-macros]'),
       advice: root.querySelector('[data-advice]'),
       list: root.querySelector('[data-list]'),
-      send: root.querySelector('[data-send]'),
     };
     this.shown = 0;
     this.tick = this.tick.bind(this);
@@ -236,10 +235,6 @@ export class Plate {
     const example = this.root.dataset.example && [...ids].sort().join() === this.root.dataset.start.split(',').sort().join();
     if (this.out.advice) this.out.advice.textContent = example ? this.root.dataset.example : advice(ids);
     if (this.out.list) this.out.list.textContent = ids.length ? `On the plate: ${ids.map((i) => food(i).name).join(', ')}.` : '';
-    if (this.out.send) {
-      const text = `Assalam-o-alaikum Maira, this is what my plate looks like: ${ids.map((i) => `${food(i).name} (${food(i).portion})`).join(', ')}. I would like to book a consultation.`;
-      this.out.send.href = `${this.out.send.dataset.send}?text=${encodeURIComponent(ids.length ? text : 'Assalam-o-alaikum Maira, I would like to book a consultation.')}`;
-    }
     this.arcs(shares(ids));
     this.wake();
   }

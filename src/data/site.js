@@ -4,8 +4,9 @@ export const SITE = {
   city: 'Lahore',
   degree: 'Human Nutrition and Dietetics',
   experience: 'one year',
-  phone: '+92 301 6474183',
-  whatsapp: 'https://wa.me/923016474183',
+  instagram: 'https://www.instagram.com/dietitian_maira_/',
+  instagramChat: 'https://ig.me/m/dietitian_maira_',
+  linkedin: 'https://www.linkedin.com/in/maira-majid-2b8652400',
   url: process.env.SITE_URL || 'https://nutriverse-maira.onrender.com',
 };
 
