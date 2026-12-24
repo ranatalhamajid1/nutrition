@@ -1,28 +1,13 @@
 import { FOODS, food, nutrition, shares, advice } from '/data/foods.js';
+import { calm, make, picture as img } from './dom.js';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const R = 100; // the plate, in its own units
 const INNER = 78; // where food may sit
 const HOME = { veg: [-38, -6], grain: [36, -32], protein: [36, 32], side: [-4, 54] };
 const RING = [['veg', '#3F9548'], ['grain', '#F5B301'], ['protein', '#D9486E']];
 const MAX = 9;
-const NS = 'http://www.w3.org/2000/svg';
 
-const make = (tag, attrs = {}, ...kids) => {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) k === 'text' ? (el.textContent = v) : el.setAttribute(k, v);
-  el.append(...kids);
-  return el;
-};
-export function picture(id) {
-  const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('viewBox', '0 0 100 100');
-  svg.setAttribute('aria-hidden', 'true');
-  const use = document.createElementNS(NS, 'use');
-  use.setAttribute('href', `/img/food.svg#${id}`);
-  svg.append(use);
-  return svg;
-}
+const picture = (id) => img(`/img/food/${id}.webp`, 260);
 
 export class Plate {
   constructor(root) {
