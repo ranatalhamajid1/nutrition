@@ -1,7 +1,7 @@
 export const SITE = {
   brand: 'NutriVerse',
   name: 'Maira Majid Rana',
-  city: 'Lahore',
+  city: 'Multan',
   degree: 'Human Nutrition and Dietetics',
   experience: 'one year',
   instagram: 'https://www.instagram.com/dietitian_maira_/',
