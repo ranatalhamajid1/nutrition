@@ -3,7 +3,7 @@ import * as F from '/data/formulas.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const WHATSAPP = 'https://wa.me/923068888847';
+const WHATSAPP = 'https://wa.me/923016474183';
 
 const menu = $('.menu');
 menu?.addEventListener('click', () => {

@@ -2,8 +2,10 @@ export const SITE = {
   brand: 'NutriVerse',
   name: 'Maira Majid Rana',
   city: 'Lahore',
-  phone: '+92 306 888 8847',
-  whatsapp: 'https://wa.me/923068888847',
+  degree: 'Human Nutrition and Dietetics',
+  experience: 'one year',
+  phone: '+92 301 6474183',
+  whatsapp: 'https://wa.me/923016474183',
   url: process.env.SITE_URL || 'https://nutriverse-maira.onrender.com',
 };
 
