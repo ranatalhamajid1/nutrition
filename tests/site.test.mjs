@@ -10,7 +10,7 @@ import { SERVICES } from '../src/data/site.js';
 import * as F from '../src/data/formulas.js';
 
 execFileSync('node', ['build.mjs']);
-const pages = ['index.html', 'plans.html', 'calculators.html', 'book.html', '404.html', ...['services', 'calculators'].flatMap((d) => readdirSync(`dist/${d}`).map((f) => `${d}/${f}`))];
+const pages = ['index.html', 'plans.html', 'calculators.html', 'book.html', 'privacy.html', '404.html', ...['services', 'calculators'].flatMap((d) => readdirSync(`dist/${d}`).map((f) => `${d}/${f}`))];
 const near = (a, b, by = 0.01) => assert.ok(Math.abs(a - b) <= by, `${a} is not ${b}`);
 
 test('every food has a picture and a portion', () => {
@@ -124,14 +124,18 @@ test('every link and file on every page exists', () => {
   }
 });
 
-test('pages work under the strict content policy and keep no data', () => {
+test('pages work under the strict content policy, and only a chosen send leaves them', () => {
   for (const page of pages) {
     const html = readFileSync(`dist/${page}`, 'utf8');
     assert.match(html, /Content-Security-Policy/);
     assert.doesNotMatch(html, /\son\w+=|\sstyle=|<style|javascript:/i, page);
     assert.equal((html.match(/<h1/g) || []).length, 1, page);
   }
-  const code = readdirSync('dist/js').map((f) => readFileSync(`dist/js/${f}`, 'utf8')).join('');
-  assert.doesNotMatch(code, /localStorage|sessionStorage|fetch\(|innerHTML|document\.cookie/);
+  for (const f of readdirSync('dist/js')) {
+    const code = readFileSync(`dist/js/${f}`, 'utf8');
+    assert.doesNotMatch(code, /localStorage|sessionStorage|innerHTML|document\.cookie|sendBeacon|XMLHttpRequest/, f);
+    if (f !== 'send.js') assert.doesNotMatch(code, /fetch\(/, f);
+  }
+  assert.match(readFileSync('dist/privacy.html', 'utf8'), /One year/);
   assert.equal(SERVICES.length, 8);
 });

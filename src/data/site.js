@@ -7,7 +7,8 @@ export const SITE = {
   instagram: 'https://www.instagram.com/dietitian_maira_/',
   instagramChat: 'https://ig.me/m/dietitian_maira_',
   linkedin: 'https://www.linkedin.com/in/maira-majid-2b8652400',
-  url: process.env.SITE_URL || 'https://nutriverse-maira.onrender.com',
+  records: 'https://nutriverse-records.onrender.com',
+  url: 'https://nutriverse-maira.onrender.com',
 };
 
 export const SERVICES = [

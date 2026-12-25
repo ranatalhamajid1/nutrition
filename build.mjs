@@ -5,6 +5,7 @@ import { SITE, SERVICES } from './src/data/site.js';
 import { PLANS, rupees } from './src/data/plans.js';
 import { CALCULATORS, GROUPS } from './src/data/calculators.js';
 import { food } from './src/data/foods.js';
+import { KEEP_DAYS } from './src/data/send.js';
 
 const out = 'dist';
 const version = createHash('sha256').update(['src/css/site.css', ...readdirSync('src/js').map((f) => `src/js/${f}`), ...readdirSync('src/data').map((f) => `src/data/${f}`)].map((f) => readFileSync(f)).join('')).digest('hex').slice(0, 8);
@@ -12,7 +13,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const pic = (id, cls = '') => `<img src="/img/food/${id}.webp" alt="" width="260" height="260" loading="lazy"${cls ? ` class="${cls}"` : ''}>`;
 const newTab = 'target="_blank" rel="noopener"';
 const social = `<a href="${SITE.instagram}" ${newTab}>Instagram</a> <a href="${SITE.linkedin}" ${newTab}>LinkedIn</a>`;
-const CSP = "default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self'; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; base-uri 'none'; form-action 'none'";
+const CSP = `default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self'; font-src 'self' https://fonts.gstatic.com; connect-src ${SITE.records}; base-uri 'none'; form-action 'none'`;
 
 const plate = ({ tray = true, start, id, example = '' }) => `
 <div class="plate" data-plate data-start="${start.join(',')}"${example ? ` data-example="${esc(example)}"` : ''} id="${id}">
@@ -68,7 +69,7 @@ ${body}
   <div class="foot-in">
     <div><p class="foot-name">${SITE.name}</p><p>Dietitian, ${SITE.city}. Consultations in person and online.</p><p class="social">${social}</p></div>
     <nav aria-label="Services"><ul>${SERVICES.map((s) => `<li><a href="/services/${s.slug}.html">${s.name}</a></li>`).join('')}</ul></nav>
-    <p class="small">This site gives general information. It does not replace advice from your doctor. Nothing you type or build here is saved or sent until you send it yourself.</p>
+    <p class="small">This site gives general information. It does not replace advice from your doctor. Nothing you type or build here is saved unless you send it yourself. <a href="/privacy.html">How your details are kept</a></p>
   </div>
 </footer>
 </body>
@@ -170,7 +171,7 @@ const service = (s, i) => {
 
 const field = (id, label, extra, hint = '') => `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${id}" ${extra}>${hint ? `<small>${hint}</small>` : ''}<p class="error" id="${id}-error" hidden></p></div>`;
 const calcIndex = `
-<section class="page-head"><h1>Work out <em>your numbers</em></h1><p class="lead">${CALCULATORS.length} calculators in metric and imperial units. The sums happen on your own phone or computer and are not saved.</p>
+<section class="page-head"><h1>Work out <em>your numbers</em></h1><p class="lead">${CALCULATORS.length} calculators in metric and imperial units. The sums happen on your own phone or computer. Nothing is saved unless you choose to send a result to Maira.</p>
   <div class="find"><label for="find">Find a calculator</label><input id="find" type="search" placeholder="sugar, weight, pregnancy" autocomplete="off"></div></section>
 <section class="calc-index" data-index>${GROUPS.map((g) => `<div data-group><h2>${g}</h2><ul class="help-list">${CALCULATORS.filter((c) => c.group === g).map((c) => `<li><a href="/calculators/${c.slug}.html"><span><strong>${c.name}</strong>${c.line}</span></a></li>`).join('')}</ul></div>`).join('')}<p data-none hidden>Nothing by that name. Try a shorter word.</p></section>`;
 const calcPage = (c) => `
@@ -195,6 +196,18 @@ const book = `
   <div class="bubble-side"><h2>Your message</h2><p class="bubble" id="preview" aria-live="polite"></p><div class="send"><a class="button" data-send="Instagram" href="${SITE.instagramChat}" ${newTab}>Copy and open Instagram</a><a class="button line" data-send="LinkedIn" href="${SITE.linkedin}" ${newTab}>Copy and open LinkedIn</a></div><p class="sent" id="sent" role="status"></p><p class="small">The button copies your message. Paste it in the chat and press send. This site keeps no copy.</p></div>
 </section>`;
 
+const privacy = `
+<section class="page-head"><h1>How your details <em>are kept</em></h1><p class="lead">You can use every page and calculator without giving your name. Nothing is saved unless you press “Send to Maira”.</p></section>
+<section class="plain-text">
+  <h2>What is saved when you send</h2>${list(['Your name', 'Your Instagram name or phone number', 'The numbers you typed in that calculator, and its result', 'The day and time, and that you agreed'])}
+  <h2>What it is for</h2><p>Maira uses it to talk to you about your numbers. It is not used for adverts.</p>
+  <h2>Who can see it</h2><p>Maira, on a private page behind a password. The person who looks after this website can also reach the records, only to keep them working. They are held by two hosting companies, Render and MongoDB Atlas, on servers that may be outside Pakistan.</p>
+  <h2>How long it is kept</h2><p>${KEEP_DAYS === 365 ? 'One year' : `${KEEP_DAYS} days`}. After that it is deleted by itself.</p>
+  <h2>How to have it deleted sooner</h2><p>Message Maira on <a href="${SITE.instagramChat}" ${newTab}>Instagram</a> or <a href="${SITE.linkedin}" ${newTab}>LinkedIn</a> with the name and contact you sent. You can also ask her what she has about you, or ask her to correct it.</p>
+  <h2>Children</h2><p>If the numbers belong to a child, a parent or guardian should send them.</p>
+  <h2>Other things to know</h2><p>This site sets no cookies and has no adverts or visitor counters. The headline font comes from Google, so Google sees that your browser asked for it. Booking messages go through Instagram or LinkedIn, under their own rules.</p>
+</section>`;
+
 const missing = `<section class="page-head lost"><h1>This tiffin is <em>empty</em></h1><p class="lead">There is no page at this address.</p><p class="actions"><a class="button" href="/">Go to the home page</a></p><img src="/img/tiffin/lid.webp" alt="" width="640" height="392"></section>`;
 
 await rm(out, { recursive: true, force: true });
@@ -210,6 +223,7 @@ const pages = [
   { path: 'calculators.html', title: `${CALCULATORS.length} nutrition calculators in kg, lb, feet and cm | ${SITE.brand}`, description: 'BMI with South Asian ranges, calories, macros, protein, body fat, pregnancy, blood sugar, HbA1c and a unit converter.', body: calcIndex },
   ...CALCULATORS.map((c) => ({ path: `calculators/${c.slug}.html`, title: `${c.name} calculator | ${SITE.brand}`, description: c.line, body: calcPage(c) })),
   { path: 'book.html', title: `Book a consultation with ${SITE.name} | ${SITE.brand}`, description: `Book dietitian ${SITE.name} online or in ${SITE.city}, on Instagram or LinkedIn.`, body: book },
+  { path: 'privacy.html', title: `How your details are kept | ${SITE.brand}`, description: 'What is saved when you send a calculator result to Maira, who sees it and how to have it deleted.', body: privacy },
   { path: '404.html', title: `Page not found | ${SITE.brand}`, description: 'There is no page here.', body: missing, index: false },
   ...SERVICES.map((s, i) => ({ path: `services/${s.slug}.html`, title: `${s.name}: dietitian in ${SITE.city} | ${SITE.brand}`, description: s.line, body: service(s, i) })),
 ];

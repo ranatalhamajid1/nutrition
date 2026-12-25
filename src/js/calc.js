@@ -1,8 +1,10 @@
 import { $, $$, make, calm } from './dom.js';
 import { CALCULATORS, calculator, check, startUnits, startValues } from '/data/calculators.js';
 import { KINDS, unitOf, toBase, fromBase } from '/data/units.js';
+import { canSend } from '/data/send.js';
+import { Send } from './send.js';
 
-// What you type carries over from one calculator to the next while the tab is open. It is never stored.
+// What you type carries over from one calculator to the next while the tab is open. It is never stored here.
 const units = startUnits(), values = startValues();
 const STEP = 74; // px between two numbers on the tape
 let uid = 0;
@@ -10,6 +12,7 @@ let uid = 0;
 export class Calc {
   constructor(root, slug) {
     this.root = root;
+    this.send = 'small' in root.dataset ? null : new Send();
     this.show(slug);
   }
 
@@ -21,7 +24,7 @@ export class Calc {
     this.fields = this.c.fields.map((f) => this.field(f));
     this.form.append(...this.fields.map((x) => x.el));
     this.form.addEventListener('submit', (e) => e.preventDefault());
-    this.root.replaceChildren(this.form, this.out);
+    this.root.replaceChildren(...[this.form, this.out, this.send?.el].filter(Boolean));
     this.tape = null;
     this.run();
   }
@@ -81,6 +84,7 @@ export class Calc {
     for (const x of this.fields) { const t = wrong[x.f.key]; x.error.hidden = !t; x.error.textContent = t || ''; for (const i of x.inputs) t ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); }
     const bad = Object.keys(wrong).length > 0;
     this.out.classList.toggle('waiting', bad);
+    this.send?.update(this.c.slug, bad ? null : values, units);
     if (bad) return;
     const r = this.c.run(values, units);
     const small = 'small' in this.root.dataset;
@@ -94,7 +98,11 @@ export class Calc {
   }
 
   ask() {
-    return make('p', { class: 'actions' }, make('a', { class: 'button light', href: `/book.html?about=${this.c.slug}`, text: 'Ask Maira about this' }));
+    const book = (cls, text) => make('a', { class: cls, href: `/book.html?about=${this.c.slug}`, text });
+    if (!this.send || !canSend(this.c.slug)) return make('p', { class: 'actions' }, book('button light', 'Ask Maira about this'));
+    const send = make('button', { type: 'button', class: 'button light', 'aria-controls': 'send', text: 'Send this to Maira' });
+    send.addEventListener('click', () => this.send.open());
+    return make('p', { class: 'actions' }, send, book('', 'Book a consultation'));
   }
 
   // A tailor's tape that slides under a pin.
