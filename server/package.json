@@ -1,0 +1,10 @@
+{
+  "name": "nutriverse-records",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Keeps the results that visitors choose to send to Maira, and shows them to her on a private page.",
+  "scripts": { "start": "node index.mjs" },
+  "engines": { "node": ">=22" },
+  "dependencies": { "mongodb": "7.9.1" }
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Results sent to Maira</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/page.css">
+<script type="module" src="/page.js"></script>
+</head>
+<body>
+<header><img src="/mark.svg" alt="" width="36" height="36"><span>NutriVerse</span><button id="out" type="button" hidden>Sign out</button></header>
+<main>
+  <p id="wait" role="status">Opening…</p>
+  <form id="login" hidden>
+    <h1>Maira's page</h1>
+    <p>This page is for Maira. It shows the results people chose to send her.</p>
+    <input type="text" name="username" value="Maira" autocomplete="username" hidden>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required aria-describedby="login-error">
+    <p class="error" id="login-error" role="alert"></p>
+    <button type="submit">Sign in</button>
+  </form>
+  <section id="list" hidden>
+    <h1>Results sent to you</h1>
+    <div class="tools" role="group" aria-label="Which results to show"><button type="button" data-show="all" aria-pressed="true">All</button><button type="button" data-show="new" aria-pressed="false">Not replied yet</button><button type="button" id="again">Check for new</button></div>
+    <p id="none" hidden></p>
+    <div id="rows"></div>
+    <button id="more" type="button" hidden>Show older results</button>
+    <p class="error" id="list-error" role="alert"></p>
+    <p class="quiet">Results are deleted by themselves after one year. Please do not share them with anyone else.</p>
+  </section>
+</main>
+</body>
+</html>
