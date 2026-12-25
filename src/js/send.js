@@ -77,7 +77,7 @@ export class Send {
     this.busy = false; this.button.disabled = false; this.button.textContent = 'Send to Maira';
     if (error) { this.note.replaceChildren(`${error} You can also `, make('a', { href: SITE.instagramChat, target: '_blank', rel: 'noopener', text: 'message her on Instagram' }), '.'); return; }
     this.note.textContent = '';
-    this.done.replaceChildren(make('h2', { text: 'Sent to Maira' }), make('p', { text: `She can now see your ${was.name} result and will reach you at ${showContact(contact(given.contact))}.` }), was.result.urgent && make('p', { class: 'send-now', text: 'Do not wait for her reply. Do what your result says now.' }) || '', make('p', { class: 'small' }, make('a', { href: '/privacy.html', text: 'How to have it deleted' })));
+    this.done.replaceChildren(make('h2', { text: 'Sent to Maira' }), make('p', { text: `She can now see your ${was.name} result and can reach you at ${showContact(contact(given.contact))}.` }), was.result.urgent && make('p', { class: 'send-now', text: 'Do not wait for her reply. Do what your result says now.' }) || '', make('p', { class: 'small' }, make('a', { href: '/privacy.html', text: 'How to have it deleted' })));
     this.form.hidden = true; this.done.hidden = false; this.done.focus({ preventScroll: true }); this.el.scrollIntoView({ block: 'nearest' });
   }
 }
