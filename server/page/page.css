@@ -14,7 +14,7 @@ button:hover, button[aria-pressed=true], .go, form button { background: var(--de
 .plain { border-color: transparent; color: var(--tamatar); } .plain:hover { background: var(--tamatar); }
 form { max-width: 420px; } label { display: block; margin-bottom: 6px; font-weight: 700; }
 input { width: 100%; min-height: 52px; padding: 10px 14px; border: 1px solid #6b7a5c; border-radius: 10px; background: #fff; color: inherit; font: inherit; }
-.error { margin: 10px 0; color: var(--tamatar); font-weight: 700; } .error:empty { margin: 9px 0; }
+.error { margin: 10px 0; color: var(--tamatar); font-weight: 700; } .error:empty { margin: 0 0 18px; }
 .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; } #again { margin-left: auto; }
 details { border-top: 1px solid var(--line); } details:last-child { border-bottom: 1px solid var(--line); }
 summary { display: grid; grid-template-columns: 1.1fr 1.3fr 90px; gap: 4px 20px; align-items: center; padding: 16px 0; cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; }
