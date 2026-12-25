@@ -22,13 +22,25 @@ Plain HTML, CSS and JavaScript with no libraries. `build.mjs` writes the pages i
 
 The food and the tiffin are 3D models made for this site and saved as pictures. No stock photos.
 
-There is no account, cookie, tracker or database. What you type stays in the open tab and is gone when you close it. A strict Content Security Policy blocks inline code and other sites, apart from Google Fonts for the headline font.
+The site has no account, cookie or tracker. What you type stays in the open tab and is gone when you close it, unless you press **Send to Maira** under a result. A strict Content Security Policy blocks inline code and other sites, apart from Google Fonts for the headline font.
+
+## Results sent to Maira
+
+Under each result a visitor can choose to send it. They give a name and an Instagram name or phone number, and tick a box to agree. `server/` checks it, works the result out again and keeps it in MongoDB. Maira reads, marks and deletes results on a private page behind a password. Everything is deleted after one year. `src/data/send.js` holds the rules both sides share, and `privacy.html` tells visitors about it.
+
+| Setting on the server | What it is |
+| --- | --- |
+| `MONGODB_URI` | The database address |
+| `MAIRA_PASSWORD` | Her password, 12 characters or more. Changing it signs everyone out |
+| `SITE_ORIGIN` | The only site that may send results. Default: the live site |
+
+It runs with `npm ci --prefix server` and `node server/index.mjs`.
 
 ## Run it
 
 ```
 npm run dev     # builds and serves http://localhost:4321
-npm test
+npm test        # set TEST_MONGODB_URI to test the database too
 ```
 
 It is hosted as a static site: build command `node build.mjs`, publish folder `dist`.
